@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1643">
+<link rel="canonical" href="https://inscience-lab.github.io/light/earth-sky/sunset/">
+<meta name="description" content="Інтерактив Science Kids: порівняй час заходу Сонця в містах України й досліди, як обертання Землі змінює освітлення.">
+<title>Коли заходить Сонце? · INSCIENCE Lab</title>
+<style>
+@font-face{font-family:NAMU;src:url(../../../assets/namu-1850.otf) format('opentype');font-display:swap}
+@font-face{font-family:AdLib;src:url(../../../assets/adlib.ttf) format('truetype');font-display:swap}
+:root{
+  --blue:#054ff0;--orange:#ff4e29;--ink:#151a43;--deep:#10183b;--muted:#4b5572;
+  --paper:#f7f8ff;--line:#dce3f4;--day:#ffe286;--twilight:#b596e3;--after:#1e3672;
+  --white:#fff;--display:AdLib,NAMU,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.47 NAMU,Arial,sans-serif}
+main,section{scroll-margin-top:1rem}
+h1,h2,h3,p{margin:0}
+h2,h3{font-family:var(--display);line-height:1.12}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+a{color:inherit}
+.wrap{width:min(100% - 80px,1280px);margin-inline:auto}
+.top{border-bottom:1px solid #e1e6f7;background:var(--white)}
+.top-inner{display:flex;gap:22px;justify-content:space-between;align-items:center;min-height:71px}
+.brand{display:flex;width:160px;align-items:center;text-decoration:none}
+.brand img{max-width:100%;height:auto;display:block}
+nav{display:flex;gap:32px;align-items:center}
+nav a{color:var(--ink);font-weight:bold;text-decoration:none}
+nav a:hover,.page-foot a:hover{color:var(--blue);text-decoration:underline}
+.science-kids{background:#edf2ff;border:1px solid #d7e3ff;color:#063ba7;font-weight:bold;border-radius:100px;padding:.35rem .88rem;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.16fr .84fr;align-items:center;position:relative;overflow:hidden;min-height:342px;margin-top:27px;border-radius:28px;background:radial-gradient(ellipse at 78% 57%,#243f8a 0%,#15285b 33%,#0d163c 72%);color:#fff}
+.hero-copy{z-index:1;padding:38px 0 39px 53px}
+.hero-topic{display:flex;align-items:center;gap:9px;letter-spacing:.06em;text-transform:uppercase;color:#f6cba9;font-size:.88rem;font-weight:bold}
+.hero-topic span,.earth-time>span:first-child{width:8px;height:8px;border-radius:50%;background:#ff704d;box-shadow:0 0 12px #ff684e8c}
+h1{font-family:var(--display);font-size:clamp(3.35rem,6.3vw,6.2rem);font-weight:400;line-height:.98;letter-spacing:-.025em;margin:10px 0 14px}
+h1 em{font-style:normal;color:#ff7352}
+.hero-copy>p:last-child{max-width:28rem;color:#e0eaff;font-size:clamp(1rem,1.7vw,1.19rem);line-height:1.45}
+.space-scene{position:relative;align-self:stretch;isolation:isolate;min-height:320px}
+.stars{position:absolute;inset:0;background:radial-gradient(circle at 8% 34%,#a7d0ff 0 1px,transparent 2px),radial-gradient(circle at 25% 14%,#fff 0 1px,transparent 2px),radial-gradient(circle at 33% 83%,#a7d0ff 0 1px,transparent 2px),radial-gradient(circle at 79% 72%,#fff 0 1px,transparent 2px),radial-gradient(circle at 88% 21%,#a7d0ff 0 1px,transparent 2px),radial-gradient(circle at 95% 63%,#a7d0ff 0 1px,transparent 2px),radial-gradient(circle at 66% 91%,#a7d0ff 0 1px,transparent 2px),radial-gradient(circle at 15% 69%,#a7d0ff 0 1px,transparent 2px)}
+.ellipse{position:absolute;left:48%;top:49%;width:min(88%,420px);height:125px;transform:translate(-50%,-50%) rotate(-24deg);border:1px solid #a7c4ff55;border-radius:50%}
+.earth-wrap{position:absolute;width:min(61%,271px);aspect-ratio:1;left:48%;top:49%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(115deg,#457bd0,#0b173e 80%);box-shadow:-12px -1px 49px #8ebdff32,0 0 4px #a6ccff90}
+.earth-wrap canvas{display:block;width:100%;height:100%;border-radius:50%}
+.star{position:absolute;color:#ffd28e;line-height:1}
+.star-one{font-size:34px;top:20%;left:13%}
+.star-two{font-size:26px;top:24%;right:17%;color:#c3d9ff}
+.star-three{font-size:16px;right:16%;bottom:25%}
+.earth-time{position:absolute;right:6%;bottom:8%;display:flex;align-items:center;gap:7px;padding:.3rem .68rem;border:1px solid #a7c4ff54;border-radius:99px;background:#101d49;color:#e4edff;font-size:.81rem;font-variant-numeric:tabular-nums}
+.earth-time>span:first-child{width:6px;height:6px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 14px}
+.section-head h2{font-size:clamp(1.86rem,3.4vw,2.65rem);font-weight:400;letter-spacing:-.013em}
+.section-head p{margin-top:4px;color:var(--muted)}
+.simulation,.comparison,.why{margin-top:35px}
+.timezone{font-size:.88rem;color:#214685;background:#eaf0ff;border-radius:100px;padding:.38rem .75rem;white-space:nowrap}
+.sim-layout{display:grid;grid-template-columns:minmax(0,2.22fr) minmax(285px,1fr);gap:16px;align-items:start}
+.map-card,.controls,.city-list,.why-grid article,.method{border:1px solid var(--line);border-radius:21px;background:#fff}
+.map-card{padding:12px}
+.map-frame{position:relative;border-radius:14px;background:#edf3ff;overflow:hidden}
+.map-clock{position:absolute;z-index:1;top:13px;left:15px;display:flex;align-items:baseline;gap:7px 11px;flex-wrap:wrap;pointer-events:none}
+.map-clock time{font-size:clamp(1.5rem,3.3vw,2.5rem);line-height:1;font-weight:bold;color:#193d86;font-variant-numeric:tabular-nums}
+.map-clock span{font-size:.84rem;color:var(--muted)}
+#map{display:block;width:100%;height:auto;user-select:none}
+.map-land{fill:var(--after)}
+.map-day{fill:var(--day)}
+.map-twilight{fill:var(--twilight)}
+.map-border{fill:none;stroke:#263e73;stroke-width:1.65;stroke-linejoin:round;pointer-events:none}
+.map-sunset-edge{fill:none;stroke:#e84d2d;stroke-width:3.8;pointer-events:none}
+.map-twilight-edge{fill:none;stroke:#dfd4fa;stroke-width:1.4;stroke-dasharray:5 4;pointer-events:none}
+.map-grid-line{stroke:#cfdcf6;stroke-width:1;stroke-dasharray:3 6}
+.north text,.map-sea{font-size:13px;fill:#5b6d95;letter-spacing:.025em}
+.north text{text-anchor:middle;font-weight:bold}
+.north path{stroke:#5b6d95;fill:none;stroke-width:1.5;stroke-linecap:round}
+.city{cursor:pointer;outline:none}
+.city .hit{fill:transparent}
+.city .pin{fill:#1a2853;stroke:#fff;stroke-width:2}
+.city .ring{fill:none;stroke:transparent;stroke-width:2}
+.city.active .pin{fill:var(--orange);stroke:#fff}
+.city.active .ring,.city:hover .ring{stroke:#aa3829}
+.city:focus-visible .ring{stroke:#054ff0;stroke-width:3.5}
+.city text{font-size:15px;fill:#14234b;font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.city.active text{fill:#852413}
+.map-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.38rem .93rem;padding:.68rem .24rem .13rem;font-size:.875rem;color:#2b385b}
+.map-legend>span{display:flex;align-items:center;gap:6px}
+.legend-color,.legend-line{display:block;width:13px;height:13px;border-radius:4px;border:1px solid #12265340;flex:none}
+.legend-color.day{background:var(--day)}
+.legend-color.twilight{background:var(--twilight)}
+.legend-color.after{background:var(--after)}
+.legend-line{border:0;border-radius:0;height:3px;background:#e84d2d}
+.controls{padding:19px;display:grid;gap:15px}
+.control-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.control-heading label{font-weight:bold;font-size:1.08rem}
+.text-button{color:#053ca6;font-weight:bold;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
+.text-button:hover{color:#022465}
+.date-field{position:relative}
+.date-field input{font-variant-numeric:tabular-nums}
+.date-field:not(:focus-within):has(#dateDisplay:not(:empty)) input{color:transparent}
+.date-field input::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
+#dateDisplay{position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none;font-variant-numeric:tabular-nums}
+.date-field:focus-within #dateDisplay{visibility:hidden}
+input[type=date]{width:100%;min-height:44px;background:#fff;border:1px solid #c4d0ed;border-radius:9px;padding:7px 10px;line-height:1.3}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.presets button,.reset{min-height:37px;border:1px solid #d6dff3;border-radius:8px;background:#f8faff;font-size:.875rem;white-space:nowrap;padding:4px 6px}
+.presets button:hover,.reset:hover{border-color:#7c9fe7}
+.presets button[aria-pressed=true]{background:#e6eeff;border-color:#80a5fb;color:#06398e;font-weight:bold}
+.time-block{border-top:1px solid var(--line);padding-top:13px}
+#timeValue{font-size:1.28rem;color:#063cae;font-weight:bold;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color:var(--blue);cursor:ew-resize}
+.time-bounds{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.control-actions{display:grid;grid-template-columns:1fr 44px;gap:8px;margin-top:10px}
+.primary{display:flex;justify-content:center;align-items:center;gap:9px;min-height:43px;border:1px solid transparent;border-radius:9px;background:var(--blue);color:white;font-weight:bold}
+.primary:hover{background:#053dbb}
+.play-icon{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}
+.play-icon.pause{width:8px;height:10px;border:0;border-inline:2px solid currentColor}
+.reset{font:1.5rem/1 Arial,sans-serif;color:#153c90}
+.selected-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 11px;border-radius:12px;background:#fff1e9;padding:10px 12px}
+.selected-card strong{display:block;font-size:1.04rem;line-height:1.18}
+.selected-card small{display:block;color:#694435;font-size:.82rem;margin-top:2px}
+#selectedSunset{color:#8a2e19;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.selected-card .text-button{grid-column:1/-1;justify-self:start;color:#842a17}
+.compare-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:16px;align-items:start}
+.city-list{overflow:hidden}
+.city-list-head,.city-row{width:100%;display:grid;grid-template-columns:minmax(110px,1.05fr) minmax(130px,1fr) 70px;align-items:center;gap:9px;text-align:left;padding:8px 16px}
+.city-list-head{font-size:.86rem;font-weight:bold;color:#435377;background:#edf2ff}
+.city-list-head>span:last-child,.city-row>time{text-align:right}
+.city-row{background:#fff;border:0;border-top:1px solid #e8edf8;min-height:45px}
+.city-row:hover,.city-row[aria-pressed=true]{background:#f0f5ff}
+.city-row:focus-visible{outline-offset:-4px}
+.city-row .city-name{font-weight:bold;overflow-wrap:anywhere}
+.city-row .city-state{display:flex;align-items:center;gap:7px;font-size:.88rem;color:#495678;line-height:1.2}
+.city-state::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--phase,var(--day));border:1px solid #23396535;flex:none}
+.city-row time{font-weight:bold;color:#073cab;font-variant-numeric:tabular-nums}
+.explore-side{display:grid;gap:13px}
+.spread-card,.experiment{border-radius:20px;padding:19px 22px}
+.spread-card{background:var(--blue);color:#fff}
+.spread-card p{font-size:.92rem}
+.spread-card strong{display:block;font-family:var(--display);font-weight:400;font-size:2.5rem;line-height:1.25}
+.spread-names{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #a9c3ff;padding-top:7px;margin-top:7px;font-size:.88rem}
+.experiment{background:#ffe1d4;color:#512717}
+.experiment h3,.why-grid h3{font-size:1.27rem;font-weight:400;margin-bottom:7px}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.why-grid article{padding:17px 18px}
+.why-grid p,.method p{color:#3b4665}
+.method{margin-top:12px;padding:12px 17px}
+.method summary{cursor:pointer;font-weight:bold;color:#153f9c}
+.method p{margin-top:9px}
+.method a{color:#0645be}
+.page-foot{margin-top:27px;border-top:1px solid var(--line);padding:16px 0 22px;color:var(--muted);font-size:.9rem}
+.page-foot .wrap{display:flex;justify-content:space-between;gap:10px}
+.script-note{padding:10px 20px;color:#842a17}
+.sr-only,.skip:not(:focus){position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{display:block;padding:8px 12px;background:white}
+@media(max-width:930px){
+  .wrap{width:calc(100% - 44px)}
+  .hero-copy{padding-left:32px}
+  .sim-layout{grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr)}
+  .controls{padding:13px}
+  .map-clock{top:9px;left:10px}
+}
+@media(max-width:740px){
+  .sim-layout,.compare-layout{grid-template-columns:minmax(0,1fr)}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;align-items:start}
+  .selected-card{grid-column:1/-1}
+  .time-block{padding-top:0;border:0}
+  .why-grid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1.12fr .88fr;min-height:269px}
+  .space-scene{min-height:250px}
+  .earth-wrap{width:72%}
+  .star-one{left:8%;font-size:25px}
+  .star-two{right:10%}
+  .top-inner{min-height:60px}
+  .brand{width:127px}
+  nav{gap:14px;font-size:.91rem}
+}
+@media(max-width:530px){
+  .wrap{width:calc(100% - 24px)}
+  .top-inner{gap:5px 10px;flex-wrap:wrap;padding-top:9px}
+  .science-kids{font-size:.85rem;padding:.23rem .65rem}
+  nav{order:3;width:100%;justify-content:center;padding:7px 0;gap:24px}
+  .hero{margin-top:13px;border-radius:18px;min-height:256px;grid-template-columns:1fr}
+  .hero-copy{padding:23px 13px 17px 15px}
+  h1{font-size:clamp(2.62rem,10.2vw,3.35rem);margin:9px 0 10px}
+  .hero-copy>p:last-child{max-width:225px;font-size:.98rem}
+  .hero-topic{font-size:.8rem}
+  .space-scene{position:absolute;right:-34px;top:92px;width:195px;height:199px;min-height:0}
+  .earth-wrap{width:131px;top:42%;left:56%}
+  .ellipse{left:59%;top:42%;height:57px}
+  .star-one{top:4%;left:40%;font-size:17px}
+  .star-two,.star-three,.earth-time{display:none}
+  .simulation,.comparison,.why{margin-top:25px}
+  .section-head{gap:5px;align-items:flex-start;flex-direction:column}
+  .timezone{padding:.15rem .55rem;font-size:.82rem;margin-top:3px}
+  .map-card{padding:7px;border-radius:15px}
+  .map-clock{top:6px;left:7px;gap:4px 6px}
+  .map-clock span{font-size:.73rem}
+  .map-legend{gap:.3rem .7rem;padding:.5rem .14rem .1rem;font-size:.81rem}
+  .city text{font-size:21px;stroke-width:5.5px}
+  .city.minor:not(.active) text{display:none}
+  .map-sea,.north text{font-size:18px}
+  .controls{padding:12px;gap:12px}
+  .presets button{font-size:.78rem}
+  .control-heading label{font-size:.96rem}
+  .text-button{font-size:.82rem}
+  .city-list-head,.city-row{grid-template-columns:minmax(94px,1fr) minmax(100px,1fr) 46px;padding-inline:11px;gap:5px}
+  .city-row .city-state{font-size:.82rem}
+}
+@media(max-width:400px){
+  .controls{grid-template-columns:1fr}
+  .time-block{border-top:1px solid var(--line);padding-top:10px}
+}
+@media(max-width:365px){
+  .space-scene{right:-64px;top:99px}
+  nav{gap:16px}
+}
+.why-grid article{display:flex;flex-direction:column}
+.why-grid h3{min-height:2.24em;display:flex;align-items:center;margin-bottom:10px}
+.why-demo{margin:0 0 13px;display:flex;flex-direction:column;gap:7px}
+.why-scene{width:100%;height:auto;display:block;border-radius:12px;background:#edf2ff}
+.tilt-scene{background:#eef3ff}
+.twilight-scene{background:#172751}
+.scene-text,.scene-note{font-family:NAMU,Arial,sans-serif;font-size:13px;fill:#234077}
+.scene-text{font-weight:bold}
+.scene-note{font-size:12px}
+.scene-light{fill:#edf2ff}
+.demo-caption{display:flex;justify-content:space-between;align-content:center;align-items:center;gap:3px 9px;flex-wrap:wrap;min-height:2.68rem;font-size:.88rem;line-height:1.25;color:#2a416e;padding:0 2px}
+.demo-cities>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.demo-pin{width:8px;height:8px;border-radius:50%;flex:none}
+.demo-pin-west{background:#1665e8}
+.demo-pin-east{background:#e55830}
+.demo-caption b{font-weight:bold}
+.tilt-caption{align-content:center}
+.tilt-bar{height:6px;width:100%;border-radius:8px;background:#283e79;overflow:hidden}
+.tilt-bar i{width:33.333%;height:100%;display:block;background:#ffca6d}
+.demo-controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.demo-play{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #c5d6fa;border-radius:8px;background:#eef3ff;color:#063b9f;min-width:116px;min-height:37px;padding:4px 8px;font-size:.88rem;font-weight:bold}
+.demo-play:hover{background:#e1ebff;border-color:#84a6eb}
+.demo-controls input[type=range]{min-width:0;min-height:37px;width:100%}
+@media(max-width:740px){.why-grid h3{min-height:0}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.lab-back{display:inline-block;margin-top:12px;color:#073ca7;font-weight:bold;text-underline-offset:3px}
+.lab-back+.hero{margin-top:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#simulation">До симуляції</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../../?lang=uk" aria-label="Головна INSCIENCE Lab">
+      <img width="210" height="42" src="../../../assets/inscience-lab.png" alt="INSCIENCE Lab">
+    </a>
+    <nav aria-label="Розділи сайту">
+      <a href="#simulation">Симуляція</a>
+      <a href="#cities-section">Міста</a>
+      <a href="#why">Чому так?</a>
+    </nav>
+    <span class="science-kids">Science Kids</span>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <a class="lab-back" href="../../?lang=uk#earth-sky">До рубрики «Земля й небо»</a>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="hero-topic"><span></span> Земля й Сонце</p>
+      <h1 id="title">Коли заходить<br><em>Сонце?</em></h1>
+      <p>Обери дату й простеж, як вечір рухається Україною. Де Сонце сховається за горизонтом першим?</p>
+    </div>
+    <div class="space-scene" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="ellipse"></div>
+      <span class="star star-one">✦</span><span class="star star-two">✧</span><span class="star star-three">✦</span>
+      <div class="earth-wrap"><canvas id="earth" width="352" height="352"></canvas></div>
+      <span class="earth-time"><span></span><span id="earthTime">--:--</span> за Києвом</span>
+    </div>
+  </section>
+
+  <section class="simulation" id="simulation" aria-labelledby="simTitle">
+    <div class="section-head">
+      <div><h2 id="simTitle">Вечір над Україною</h2><p>Натисни на місто на мапі, щоб дізнатися час заходу.</p></div>
+      <span class="timezone" id="timezone">Київський час</span>
+    </div>
+    <div class="sim-layout">
+      <div class="map-card">
+        <p id="mapDescription" class="sr-only">Мапа показує освітлену частину України, цивільні сутінки та території після цивільних сутінків. Міста можна вибирати клавішами Enter або Пробіл.</p>
+        <div class="map-frame">
+          <div class="map-clock">
+            <time id="mapTime">--:--</time>
+            <span id="mapDate"></span>
+          </div>
+          <svg id="map" viewBox="0 0 800 493" role="group" aria-label="Інтерактивна мапа України" aria-describedby="mapDescription">
+            <defs><clipPath id="ukraine-clip"><path id="mapClip"/></clipPath></defs>
+            <g id="mapGrid" aria-hidden="true"></g>
+            <path id="mapLand" class="map-land"/>
+            <g clip-path="url(#ukraine-clip)">
+              <path id="mapTwilight" class="map-twilight"/>
+              <path id="mapDay" class="map-day"/>
+              <path id="mapTwilightEdge" class="map-twilight-edge"/>
+              <path id="mapSunsetEdge" class="map-sunset-edge"/>
+            </g>
+            <path id="mapBorder" class="map-border"/>
+            <g id="mapCities"></g>
+            <g class="north" transform="translate(39 427)" aria-hidden="true">
+              <text x="0" y="-21">Пн</text>
+              <path d="M0 16V-10M-6 -1L0 -10L6 -1"/>
+            </g>
+            <text x="542" y="461" class="map-sea" aria-hidden="true">Чорне море</text>
+          </svg>
+        </div>
+        <div class="map-legend" aria-label="Легенда мапи">
+          <span><i class="legend-color day"></i>День</span>
+          <span><i class="legend-line"></i>Межа заходу</span>
+          <span><i class="legend-color twilight"></i>Цивільні сутінки</span>
+          <span><i class="legend-color after"></i>Після цивільних сутінків</span>
+        </div>
+      </div>
+
+      <aside class="controls" aria-label="Керування симуляцією">
+        <div class="date-block">
+          <div class="control-heading"><label for="date">Обери дату</label><button id="today" class="text-button" type="button">Сьогодні</button></div>
+          <div class="date-field">
+            <input id="date" type="date" min="2000-01-01" max="2099-12-31" required>
+            <span id="dateDisplay" aria-hidden="true"></span>
+          </div>
+          <div class="presets" role="group" aria-label="Приклади дат у різні пори року">
+            <button data-day="03-20" type="button" aria-pressed="false">20 березня</button>
+            <button data-day="06-21" type="button" aria-pressed="false">21 червня</button>
+            <button data-day="09-22" type="button" aria-pressed="false">22 вересня</button>
+            <button data-day="12-21" type="button" aria-pressed="false">21 грудня</button>
+          </div>
+        </div>
+        <div class="time-block">
+          <div class="control-heading"><label for="time">Прокрути час</label><output for="time" id="timeValue">--:--</output></div>
+          <input id="time" type="range" min="900" max="1100" value="960" step="1">
+          <div class="time-bounds"><span id="timeMin"></span><span id="timeMax"></span></div>
+          <div class="control-actions">
+            <button id="play" class="primary" type="button"><i id="playIcon" class="play-icon" aria-hidden="true"></i><span id="playText">Відтворити</span></button>
+            <button id="reset" type="button" class="reset" title="На початок вечора" aria-label="На початок вечора">↺</button>
+          </div>
+        </div>
+        <div class="selected-card" aria-live="polite" aria-atomic="true" id="selectedCard">
+          <div><strong id="selectedName">Київ</strong><small>Захід Сонця</small></div>
+          <strong id="selectedSunset">--:--</strong>
+          <button class="text-button" id="jumpSunset" type="button">Показати момент заходу</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="comparison" id="cities-section" aria-labelledby="compareTitle">
+    <div class="section-head">
+      <div><h2 id="compareTitle">Порівняй міста</h2><p>Від найранішого до найпізнішого заходу за обрану дату.</p></div>
+    </div>
+    <div class="compare-layout">
+      <div class="city-list">
+        <div class="city-list-head" aria-hidden="true"><span>Місто</span><span>Стан на мапі</span><span>Захід</span></div>
+        <div id="cityList" role="group" aria-label="Час заходу Сонця в містах"></div>
+      </div>
+      <aside class="explore-side">
+        <div class="spread-card">
+          <p>Між першим і останнім заходом</p>
+          <strong id="spreadTime">—</strong>
+          <div class="spread-names"><span id="firstCity"></span><span id="lastCity"></span></div>
+        </div>
+        <article class="experiment">
+          <h3>Спробуй перевірити</h3>
+          <p>Порівняй Львів, Київ, Херсон чи будь-яке інше місто 21 грудня. Потім вибери 21 червня. Чи змінився порядок заходу в цих трьох містах?</p>
+        </article>
+      </aside>
+    </div>
+  </section>
+
+  <section class="why" id="why" aria-labelledby="whyTitle">
+    <div class="section-head"><div><h2 id="whyTitle">Чому так?</h2></div></div>
+    <div class="why-grid">
+      <article>
+        <h3 id="rotation-title">Земля обертається</h3>
+        <figure class="why-demo" data-demo="rotation" aria-labelledby="rotation-title">
+          <svg viewBox="0 0 320 168" class="why-scene rotation-scene" role="img" aria-label="Земля з боку Північного полюса. Промені Сонця освітлюють ліву половину. Львів і Харків рухаються разом із Землею.">
+            <defs>
+              <clipPath id="rotation-disc"><circle cx="178" cy="83" r="56"/></clipPath>
+              <marker id="why-ray-head" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#b54c24"/></marker>
+              <marker id="why-spin-head" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#1f438f"/></marker>
+            </defs>
+            <text x="19" y="48" class="scene-text">Сонце</text>
+            <path d="M24 66H111M24 83H111M24 100H111" fill="none" stroke="#b54c24" stroke-width="2.2" marker-end="url(#why-ray-head)"/>
+            <g clip-path="url(#rotation-disc)">
+              <path d="M122 27H234V139H122Z" fill="#233e7b"/>
+              <path d="M122 27H178V139H122Z" fill="#ffe086"/>
+              <g fill="none" stroke="#5e78a0" stroke-width="1.1" opacity=".72">
+                <circle cx="178" cy="83" r="19"/><circle cx="178" cy="83" r="36"/>
+                <path id="rotation-grid" d="M178 27V139M122 83H234M138 43 218 123M138 123 218 43" transform="rotate(-220 178 83)"/>
+              </g>
+              <path d="M178 27V139" stroke="#f4845d" stroke-width="1.7"/>
+              <circle id="rotation-lviv" cx="150.4" cy="106.2" r="4.5" fill="#1665e8" stroke="#fff" stroke-width="1.6"/>
+              <circle id="rotation-kharkiv" cx="155.9" cy="111.5" r="4.5" fill="#ff5d36" stroke="#fff" stroke-width="1.6"/>
+            </g>
+            <circle cx="178" cy="83" r="56" fill="none" stroke="#223e77" stroke-width="1.6"/>
+            <path d="M250 86A73 73 0 0 0 213 20" fill="none" stroke="#1f438f" stroke-width="2" marker-end="url(#why-spin-head)"/>
+            <text x="174" y="156" text-anchor="middle" class="scene-note">Вигляд із боку Північного полюса</text>
+          </svg>
+          <figcaption class="demo-caption demo-cities" aria-live="polite" aria-atomic="true">
+            <span><i class="demo-pin demo-pin-west" aria-hidden="true"></i>Львів · <b id="rotation-west-phase">день</b></span>
+            <span><i class="demo-pin demo-pin-east" aria-hidden="true"></i>Харків · <b id="rotation-east-phase">день</b></span>
+          </figcaption>
+          <div class="demo-controls">
+            <button class="demo-play" type="button" aria-label="Відтворити анімацію «Земля обертається»"><i class="play-icon" aria-hidden="true"></i><span>Відтворити</span></button>
+            <input type="range" min="0" max="100" value="0" step="1" aria-label="Кадр анімації «Земля обертається»">
+          </div>
+        </figure>
+        <p>Земля обертається із заходу на схід. Міста на сході України зазвичай першими переходять на нічний бік. На мапі видно, як межа заходу рухається зі сходу на захід.</p>
+      </article>
+
+      <article>
+        <h3 id="tilt-title">Вісь Землі нахилена</h3>
+        <figure class="why-demo" data-demo="tilt" aria-labelledby="tilt-title">
+          <svg viewBox="0 0 320 168" class="why-scene tilt-scene" role="img" aria-label="Земля рухається навколо Сонця. Напрям нахилу осі Землі зберігається, а тривалість світлового дня у Києві змінюється.">
+            <defs><radialGradient id="tilt-sun"><stop stop-color="#fff2a3"/><stop offset=".9" stop-color="#ffb154"/><stop offset="1" stop-color="#ff7b49"/></radialGradient></defs>
+            <ellipse cx="160" cy="81" rx="100" ry="39" fill="none" stroke="#a0b7e7" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <path id="tilt-ray" d="M130 81H82" stroke="#ba673b" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <circle cx="160" cy="81" r="25" fill="#ffd675" opacity=".25"/>
+            <circle cx="160" cy="81" r="17" fill="url(#tilt-sun)" stroke="#e76d32" stroke-width="1"/>
+            <g id="tilt-earth" transform="translate(60 81)">
+              <g id="tilt-light" transform="rotate(180)">
+                <circle r="19" fill="#233e7b"/>
+                <path d="M0 -19A19 19 0 0 0 0 19Z" fill="#ffe086"/>
+                <circle r="19" fill="none" stroke="#234280" stroke-width="1.2"/>
+              </g>
+              <path d="M-12 -28 12 28" fill="none" stroke="#28458b" stroke-width="2"/>
+              <circle cx="-12" cy="-28" r="2.9" fill="#ff5d36" stroke="#fff" stroke-width=".9"/>
+            </g>
+            <text x="17" y="25" class="scene-text">Нахил осі ≈ 23,4°</text>
+            <text x="160" y="156" text-anchor="middle" class="scene-note">Орбіта й розміри схематичні</text>
+          </svg>
+          <figcaption class="demo-caption tilt-caption">
+            <span id="tilt-season">Зима</span><span><b id="tilt-daylength">8 год</b> світла в Києві</span>
+            <span class="tilt-bar" aria-hidden="true"><i id="tilt-bar-day"></i></span>
+          </figcaption>
+          <div class="demo-controls">
+            <button class="demo-play" type="button" aria-label="Відтворити анімацію «Вісь Землі нахилена»"><i class="play-icon" aria-hidden="true"></i><span>Відтворити</span></button>
+            <input type="range" min="0" max="100" value="0" step="1" aria-label="Кадр анімації «Вісь Землі нахилена»">
+          </div>
+        </figure>
+        <p>Влітку в Північній півкулі Сонце довше залишається над горизонтом. Узимку світловий день коротшає. Через різну широту міст із сезоном може змінюватися і порядок заходу.</p>
+      </article>
+
+      <article>
+        <h3 id="twilight-title">Після заходу ще світло</h3>
+        <figure class="why-demo" data-demo="twilight" aria-labelledby="twilight-title">
+          <svg viewBox="0 0 320 168" class="why-scene twilight-scene" role="img" aria-label="Сонце опускається за горизонт, небо поступово темніє, а цивільні сутінки закінчуються при висоті центра Сонця мінус шість градусів.">
+            <defs>
+              <linearGradient id="why-sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop id="why-sky-top" stop-color="#7188ca"/><stop id="why-sky-bottom" offset="1" stop-color="#ffcc88"/>
+              </linearGradient>
+              <radialGradient id="why-sunset-glow"><stop stop-color="#ffe596" stop-opacity=".92"/><stop offset="1" stop-color="#ffab70" stop-opacity="0"/></radialGradient>
+              <clipPath id="why-above-horizon"><rect width="320" height="53"/></clipPath>
+            </defs>
+            <rect width="320" height="53" fill="url(#why-sky)"/>
+            <rect y="53" width="320" height="115" fill="#172751"/>
+            <ellipse id="why-halo" cx="92" cy="46" rx="69" ry="24" fill="url(#why-sunset-glow)" clip-path="url(#why-above-horizon)"/>
+            <path d="M0 53H320" stroke="#e1c4b0" stroke-width="1.6"/>
+            <path d="M0 119H320" stroke="#b4c1e7" stroke-width="1" stroke-dasharray="4 4"/>
+            <path d="M92 27 179 142" stroke="#e2c7bc" stroke-width="1" stroke-dasharray="3 4" opacity=".73"/>
+            <circle id="why-sun-ghost" cx="92" cy="27" r="5" fill="none" stroke="#ffb18a" stroke-width="1.5" stroke-dasharray="2 2" opacity="0"/>
+            <circle id="why-sun-disc" cx="92" cy="27" r="5" fill="#ffed9d" stroke="#e36f38" stroke-width="1" clip-path="url(#why-above-horizon)"/>
+            <text x="306" y="72" text-anchor="end" class="scene-text scene-light">Горизонт</text>
+            <text x="306" y="112" text-anchor="end" class="scene-text scene-light">−6°</text>
+            <text x="14" y="156" class="scene-note scene-light">Висота центра Сонця</text>
+            <text id="why-sun-elevation" x="306" y="156" text-anchor="end" class="scene-text scene-light">+2,4°</text>
+          </svg>
+          <figcaption class="demo-caption twilight-caption" id="twilight-phase" aria-live="polite">До заходу Сонця</figcaption>
+          <div class="demo-controls">
+            <button class="demo-play" type="button" aria-label="Відтворити анімацію «Після заходу ще світло»"><i class="play-icon" aria-hidden="true"></i><span>Відтворити</span></button>
+            <input type="range" min="0" max="100" value="0" step="1" aria-label="Кадр анімації «Після заходу ще світло»">
+          </div>
+        </figure>
+        <p>Сонце вже під горизонтом, але його промені ще розсіюються в атмосфері. На мапі цивільні сутінки показано фіолетовим. Вони тривають, доки центр Сонця не опуститься на 6° під горизонт.</p>
+      </article>
+    </div>
+    <details class="method">
+      <summary>Як розраховано час заходу?</summary>
+      <p>Для кожної дати й координат центру міста розраховуємо положення Сонця за рівняннями <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer">NOAA</a>. Захід настає, коли центр Сонця опускається до висоти −0,833°. Цей поріг наближено враховує видимий розмір сонячного диска та атмосферну рефракцію.</p>
+      <p>Час округлено до хвилини й подано за часовим поясом Києва з урахуванням сезонного переведення годинника за даними браузера. Розрахунок використовує рівний горизонт. Пагорби, будівлі, хмари та фактичний стан атмосфери можуть змінити те, коли Сонце зникне з поля зору.</p>
+      <p>Географічна основа — <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/" target="_blank" rel="noopener noreferrer">Natural Earth</a>.</p>
+    </details>
+  </section>
+</main>
+<footer class="page-foot"><div class="wrap"><span>INSCIENCE Lab · Science Kids</span><a href="#top">На початок</a></div></footer>
+<noscript><p class="script-note">Увімкни JavaScript у браузері, щоб користуватися симуляцією.</p></noscript>
+<script>
+'use strict';
+
+const outline = [[32.1594,52.0613],[32.4121,52.2887],[32.7158,52.2385],[33.7527,52.3351],[34.3917,51.7689],[34.142,51.5664],[34.2248,51.256],[35.0222,51.2076],[35.3779,50.7739],[35.3561,50.5772],[36.6262,50.2256],[37.3935,50.384],[38.0106,49.9157],[38.595,49.9265],[40.069,49.601],[40.0808,49.3074],[39.6746,48.7838],[39.8956,48.2324],[39.7383,47.8989],[38.7706,47.8256],[38.2551,47.5464],[38.2235,47.1022],[37.4251,47.0222],[36.7599,46.6987],[35.8237,46.646],[34.9623,46.2732],[35.0127,45.7377],[35.0208,45.6512],[35.51,45.41],[36.53,45.47],[36.3347,45.1132],[35.24,44.94],[33.8825,44.3615],[33.3264,44.5649],[33.5469,45.0348],[32.4542,45.3275],[32.6308,45.5192],[33.5882,45.8516],[33.436,45.9719],[33.2986,46.0806],[31.7441,46.3333],[31.6753,46.7062],[30.7487,46.5831],[30.3776,46.0324],[29.6033,45.2933],[29.1497,45.4649],[28.6798,45.304],[28.2336,45.4883],[28.4853,45.5969],[28.66,45.94],[28.9337,46.2588],[28.863,46.4379],[29.0721,46.5177],[29.1707,46.3793],[29.76,46.35],[30.0247,46.4239],[29.8382,46.5253],[29.9089,46.6744],[29.5597,46.9286],[29.4151,47.3466],[29.0509,47.5102],[29.1227,47.8491],[28.6709,48.1181],[28.2595,48.1556],[27.5225,48.4671],[26.8578,48.3682],[26.6193,48.2207],[26.1975,48.2209],[25.9459,47.9871],[25.2077,47.8911],[24.8663,47.7375],[24.4021,47.9819],[23.761,47.9856],[23.1422,48.0963],[22.7105,47.8822],[22.6408,48.1502],[22.0856,48.4223],[22.2808,48.8254],[22.5581,49.0857],[22.7764,49.0274],[22.5185,49.4768],[23.4265,50.3085],[23.9228,50.4249],[24.03,50.7054],[23.5271,51.5785],[24.0051,51.6174],[24.5531,51.8885],[25.3278,51.9107],[26.338,51.8323],[27.4541,51.5923],[28.2416,51.5722],[28.6176,51.4277],[28.9928,51.602],[29.2549,51.3682],[30.1574,51.4161],[30.5551,51.3195],[30.6195,51.8228],[30.9275,52.0424],[31.786,52.1017],[32.1594,52.0613]];
+const cities = [{name:'Ужгород',lat:48.6208,lon:22.2879,dx:10,dy:22,minor:true},{name:'Львів',lat:49.8397,lon:24.0297,dx:10,dy:-12},{name:'Київ',lat:50.4501,lon:30.5234,dx:9,dy:-12},{name:'Харків',lat:49.9935,lon:36.2304,dx:9,dy:-11},{name:'Луганськ',lat:48.5740,lon:39.3078,dx:-10,dy:-14,anchor:'end'},{name:'Донецьк',lat:48.0159,lon:37.8028,dx:-10,dy:21,anchor:'end',minor:true},{name:'Дніпро',lat:48.4647,lon:35.0462,dx:-10,dy:-11,anchor:'end',minor:true},{name:'Одеса',lat:46.4825,lon:30.7233,dx:-8,dy:-13,anchor:'end',minor:true},{name:'Херсон',lat:46.6354,lon:32.6169,dx:9,dy:-12},{name:'Сімферополь',lat:44.9521,lon:34.1024,dx:10,dy:21}];
+const byId = id => document.getElementById(id);
+const radians = Math.PI / 180;
+const degrees = 1 / radians;
+const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+const wrapDegrees = value => ((value % 360) + 360) % 360;
+const SUNSET = -0.833;
+const TWILIGHT_END = -6;
+const minuteMs = 60000;
+const dateInput = byId('date');
+const timeInput = byId('time');
+const presets = [...document.querySelectorAll('.presets button')];
+const phaseLabels = ['День', 'Сутінки', 'Після сутінків'];
+const phaseColors = ['var(--day)', 'var(--twilight)', 'var(--after)'];
+const kyivZone = (() => {
+  try {
+    return new Intl.DateTimeFormat('uk', { timeZone: 'Europe/Kyiv' }).resolvedOptions().timeZone;
+  } catch {
+    return 'Europe/Kiev';
+  }
+})();
+const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
+const kyivDateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: kyivZone });
+const offsetFormat = new Intl.DateTimeFormat('en', { timeZone: kyivZone, timeZoneName: 'longOffset' });
+const state = {
+  date: '', utcMidnight: 0, offset: 0, minute: 0, start: 0, end: 0,
+  selected: 'Київ', stats: [], playing: false, frame: 0, lastFrame: null, carry: 0,
+};
+
+function clockText(minutes) {
+  const value = Math.round(minutes);
+  return String(Math.floor(value / 60)).padStart(2, '0') + ':' + String(value % 60).padStart(2, '0');
+}
+
+function dateAtUtcMidnight(date) {
+  const [year, month, day] = date.split('-').map(Number);
+  return Date.UTC(year, month - 1, day);
+}
+
+function kyivOffset(utcMidnight) {
+  // At 12:00 UTC the evening offset is already in effect on clock-change days.
+  const offset = offsetFormat.formatToParts(utcMidnight + 720 * minuteMs)
+    .find(part => part.type === 'timeZoneName').value;
+  const match = offset.match(/GMT([+-])(\d{1,2}):(\d{2})/);
+  if (!match) return 0;
+  return (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]));
+}
+
+function solarPosition(utcMidnight, offset, minute) {
+  // Solar declination and equation of time, following NOAA's Meeus-based equations.
+  const utcMinute = minute - offset;
+  const julianDate = (utcMidnight + utcMinute * minuteMs) / 86400000 + 2440587.5;
+  const t = (julianDate - 2451545) / 36525;
+  const meanLongitude = wrapDegrees(280.46646 + t * (36000.76983 + t * .0003032));
+  const meanAnomaly = (357.52911 + t * (35999.05029 - .0001537 * t)) * radians;
+  const eccentricity = .016708634 - t * (.000042037 + .0000001267 * t);
+  const center = (1.914602 - t * (.004817 + .000014 * t)) * Math.sin(meanAnomaly)
+    + (.019993 - .000101 * t) * Math.sin(2 * meanAnomaly) + .000289 * Math.sin(3 * meanAnomaly);
+  const omega = (125.04 - 1934.136 * t) * radians;
+  const sunLongitude = (meanLongitude + center - .00569 - .00478 * Math.sin(omega)) * radians;
+  const obliquity = (23 + (26 + (21.448 - t * (46.815 + t * (.00059 - t * .001813))) / 60) / 60
+    + .00256 * Math.cos(omega)) * radians;
+  const declination = Math.asin(Math.sin(obliquity) * Math.sin(sunLongitude));
+  const y = Math.tan(obliquity / 2) ** 2;
+  const l = meanLongitude * radians;
+  const equation = 4 * degrees * (y * Math.sin(2 * l) - 2 * eccentricity * Math.sin(meanAnomaly)
+    + 4 * eccentricity * y * Math.sin(meanAnomaly) * Math.cos(2 * l)
+    - .5 * y * y * Math.sin(4 * l) - 1.25 * eccentricity * eccentricity * Math.sin(2 * meanAnomaly));
+  return { declination, subsolarLongitude: (720 - utcMinute - equation) / 4 };
+}
+
+function altitude(city, sun) {
+  const latitude = city.lat * radians;
+  const hourAngle = (city.lon - sun.subsolarLongitude) * radians;
+  const sine = Math.sin(latitude) * Math.sin(sun.declination)
+    + Math.cos(latitude) * Math.cos(sun.declination) * Math.cos(hourAngle);
+  return Math.asin(clamp(sine, -1, 1)) * degrees;
+}
+
+function eveningCrossing(city, target) {
+  let lo = 720;
+  let hi = 1439;
+  for (let iteration = 0; iteration < 23; iteration++) {
+    const mid = (lo + hi) / 2;
+    const sun = solarPosition(state.utcMidnight, state.offset, mid);
+    if (altitude(city, sun) > target) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function project(longitude, latitude) {
+  return [(longitude - 21) * 38.2 + 39, (53 - latitude) * 46 + 37];
+}
+
+function path(points, closed = false) {
+  return points.map(([x, y], index) => (index ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2)).join('') + (closed ? 'Z' : '');
+}
+
+function svg(tag, attributes, label) {
+  const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  if (label) element.textContent = label;
+  return element;
+}
+
+function eveningContour(sun, target) {
+  const points = [];
+  const sinTarget = Math.sin(target * radians);
+  const sinDec = Math.sin(sun.declination);
+  const cosDec = Math.cos(sun.declination);
+  for (let latitude = 42.6; latitude <= 54.4; latitude += .16) {
+    const phi = latitude * radians;
+    const cosH = (sinTarget - Math.sin(phi) * sinDec) / (Math.cos(phi) * cosDec);
+    const hourAngle = Math.acos(clamp(cosH, -1, 1)) * degrees;
+    points.push(project(sun.subsolarLongitude + hourAngle, latitude));
+  }
+  return points;
+}
+
+function illuminatedPath(edge) {
+  return path([[-1500, edge[0][1]], ...edge, [-1500, edge[edge.length - 1][1]]], true);
+}
+
+function enableMap() {
+  const boundary = path(outline.map(([lon, lat]) => project(lon, lat)), true);
+  for (const id of ['mapClip', 'mapLand', 'mapBorder']) byId(id).setAttribute('d', boundary);
+  const grid = byId('mapGrid');
+  for (let lon = 22; lon <= 40; lon += 3) {
+    const [x] = project(lon, 49);
+    grid.append(svg('path', { d: 'M' + x + ' 55V461', class: 'map-grid-line' }));
+  }
+  for (let lat = 45; lat <= 52; lat += 2) {
+    const [, y] = project(30, lat);
+    grid.append(svg('path', { d: 'M33 ' + y + 'H774', class: 'map-grid-line' }));
+  }
+  for (const city of cities) {
+    const [x, y] = project(city.lon, city.lat);
+    const marker = svg('g', {
+      class: city.minor ? 'city minor' : 'city', tabindex: '0', role: 'button',
+      transform: 'translate(' + x + ' ' + y + ')', 'aria-pressed': 'false',
+    });
+    marker.append(svg('circle', { r: 20, class: 'hit' }), svg('circle', { r: 10, class: 'ring' }), svg('circle', { r: 5.4, class: 'pin' }));
+    marker.append(svg('text', { x: city.dx, y: city.dy, 'text-anchor': city.anchor || 'start', 'aria-hidden': 'true' }, city.name));
+    marker.addEventListener('click', () => selectCity(city.name));
+    marker.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      selectCity(city.name);
+    });
+    city.marker = marker;
+    byId('mapCities').append(marker);
+  }
+}
+
+function createGlobe() {
+  const canvas = byId('earth');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return () => {};
+  const width = canvas.width;
+  const radius = width / 2;
+  const normals = new Float32Array(width * width * 3);
+  const land = new Uint8Array(width * width);
+  const lightRim = new Float32Array(width * width);
+  const pixels = ctx.createImageData(width, width);
+  const mask = Uint8Array.from(atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////gAAAAAAH//////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHH//////4AAAAP////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////////5//AfP///////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////8/////////////8//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPx///////+D/////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////////////////////8AAAAAAAAAAACEAAAAAAB//wAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//+/////8f////////////////4AAAAAAAAAIf///gAAAAAH8AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////wAf///////////////AAAAAAAAAP////8AAAAAAAAAAAAAAAAAAAAAA//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAP//////4AA///////////////+AAAAAAAAAH//8CAAAAAAAAAAAAAAAAAAAAAAA//zwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4B/4+D/9////AB////////////////4AAAAAAAAAD///wAAAAAAAAAAAAAAAAAAAAAAAAH3/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgB/8/g/z///8H/////////////////4AAAAAAAAAAP/x+AAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQ/4AACF+AH///gAf////////////////4AAAAAAAAAAB/h/wAAAAAAAAAAAAAAAAAAAAAAAAgCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/wEAAAAD8AD//4gAf////////////////8AAAAAAAAAAH+AIAAAAAAAAAAAAAAAAAAAAAAAAAB/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/wAOAAD3/4////gAH/////////////////AAAAAAAAAAAeAAAAAAAAAAAAAAAA/AAAAAAAAAAD/8/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8f4fID/4/+f//gAAD////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAP/+AAAAAAAA/B////+AAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEA//v+D/4I/+D/AAAAAAAP////////////4AAAAAAAAAAAAAAAAAAAAAAAAAf/8AAAAAAAA////////gAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///+APx+////wAAAAAAP////////////4AAAAAAAAAAAAAAAAAAAAAAAAH/8AAAAAAAA/////////AAAAAAAH//z/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4AADz+f///4AAAAAAB////////////wAAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAB////////gAAAAAAAAf/gfAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/+A8AAAAAPwHwCAAAAAAAA////////////8AAAAAAAAAAAAAAAAAAAAAAAAf4AAAAAAAAD////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//gAAPAH8f+H4E/AAAAAAAf///////////wAAAAAAAAAAAAAAAAAAAAAAAB/gAAAAAAB////////////8A/wAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///AB/w/9/4fj+/8AAAAAAP///////////gAAAAAAAAAAAAAAAAAAAAAAAD/AAAAQAAB////////////+A//AAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/z/8M/B///w///v8AAAAAAH//////////8AAAAAAAAAAAAAAAAAAAAAAAAP8AAAA/xgB////////////////AAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//v//+/Af+cB////+AAAAAAH//////////0AAAAAAAAAAAAAAAAAAAAAAAA/4AAAA/xx8////////////////gAAP///AAAAAAAAAAwAAAAAAAAAAAAAAAAA//f////gH+eA/////xAAAAAP//////////4AAAAAAAAAAAAAAAAAAAAAAAAf8AAAB/j/////////////////+AgQn///gAAAAAAAAA+AAAAAADwAAAAAAAAAD/D////gBx/g//////gAAAACf/////////8AAAAAAAAAAAAAAAQIAAAAAAAf/AAAf/v//////////////////x//////4AIAAAAAAH4AAAAAB//wgAAAAAAABAH////wAB/w///////gAAAB/////////9+AAAAAAAAAAAAAAA//AAAAAAAB/wAAf/j////////////////////////////AAAAAAHAAAAAA/////4gAAACcEAA/////4R/4P//////4AAAD//////////8AAAAAAAAAAAAAA///4AAAAAAAAAAAP/z////////////////////////////wAACAAAAAAAAD///////gAf/+N8B/////w+fwAP/9///8AAAD//////////gAAAAAAAAAAAAAP///+AAAAAAAAA/wP/3////////////////////////////w+BD/8AAAAAAH///////8D/////+f////D/n+QP/AH//+AAAAZ////////8AAAAAAAAAAAAAB//////wAAAAAAAf8f/3///////////////////////////////x//8gAAAH////////////////8f//fAZH+8P/AP//gAAAAB////////gAAAAAAAAAAAAAP//////8AIAABgEP/w/5///////////////////////////////////+AAAP/////////////////gD/8A/f/8P+APH//AAAAP///////+AAAAAAAAAAAAAAf///////gH4AP///////////////////////////////////////////wAAAf/////////////////4//////8f/AfD//4AAAf//////gAAAAAAAAAAAAAAB////////4D8////////4////////////////////////////////////+AAAP///////////////////////////APD//8AAA//////+AAAAAAAAAAAAAAAD////////+Hw////////z////////////////////////////////////9+AAZ//////////////////////////8AAH///4AAf/////8AAAAAEAAAAAAAAAH////////+B/////////f//////////////////////////////////////gP//////////////////////////zwAAP///wAA//////wAAA8EPgAAAAAAAAf//////w/4//////////////////////////////////////////////v//5///////////////////////////sAAAf/w/gAAP/////AAAB///gAAAAAAAA///4P//8CD//////////////////////////////////////////////0f4AP//////////////////////////PgA///8fAAAH///+AAAAAH//4AAAAAAAB///gP//8If//////////////////////////////////////////////gP4AH//////////////////////////f4D////iAAAH///4AAAAA///wAAAAAAAD///gf//8f///////////////////////////////////////////////AA4AAi////////////////////////8f+g/n//wAAAH///4AAAAAD//gAAAAAAAH///h////v//////////////////////////////////////////////4AADwABP//////////////////////+B/PwAA//wAAAD///wAAAAAP/gAAAAAAAAf//8P///////////////////////////////////////////////////4AAD+A////////////////////////+AIAgAB/34AAAB///wAAAAAACAAAAAAAAB///wf///////////////////////////////////////////////////8AAAIA////////////////////////+AAeAQAf9wAAAAf/+AAAAAAAAAAAAAAAB////A////////////////////////////////////////////////////+AAAAD////////////////////////AAAwd/+A/AAAAAP/+AAAAAAAAAAAAAAAD////Af//////////////////////////////////////////////7///8CAAAAH///////////////////////+AAAAZ//gBAAAAAH//AAAAAAAAAAAAAAAH///+Af//////////////////////////////////////////////3///wAAAAAB///////////////////////+AAAAA//+AAAAAAH/+AAAAAAAAAAAAAAAH///+Af////////////////////////////////////////////weH//8AAAAAAB///////////////////////8AAAAA//+AAAAAAB/8AAAAAAAAAAAAAAAD////A/////////////////////////////////////////////AIf//4AAAAAAe////n8P////////////////4AAAAAf/+AIAAAAAA8AAAAAAAAAAAAAAAD////wP+D/////////////////////////////////////////+AB/+HAAAAAAAOP//+P8Ag///////////////4AAAAAf/+AcAAAAAAAAAAAAAAAAAAAAAAD////gEEH/////////////////////////////////////////4AD/ICAAAAAAAAB//8OAAAD//////////////4AAAAA///A+AAAAAAAAAAAAAAAAAAAAAAB////gD/////////////////////////////////////////8P+AP4AAAAAAAAAAAz//AAAAA///////////////AAAAD///x/AAAAAAAAAAAAAAAAAAAfAAB/j//AD///////////////////////////////////////gAAPAA/wAAAAAAAAAAABP8AAAAAP//////////////AAAAAf////gAAAAAAAAAAAAAAAAAAeAAAOD/8AA//////////////////////////////////////+AAAAAD/gAAAAAAAAAAAAPzwAAAAAP/////////////gAAAAP////wAAAAAAAAAAAAAAAAAA/4AAAF/4AE//////////////////////////////////////8AAAAAf/4AAAAAAAAAAAA/PAAAAAAP/////////////+AAAAP////4AAAAAAAAAAAAAAAAAA/wAAB9/4Af//////////////////////////////////////wAAAAAf/4AAAAAAAAAAAB+MAAAAAAD//////////////wAAAP////8AAAAAAAAAAAAAAAAAB/wAAD4/wA///////////////////////////////////////gAAAAB//4AAAAAAAAAAAPwAAAAAAAB//////////////8AAAP////4AAAAAAAAAAAAAAAAAA/gAAD8/wA//////////////////////////////////////+AAAAAB//4AAAAAAAAAAA/wAAAAAAAA///////////////wAAf/////AAAAAAAAAAAAAAAAAA/wAAD3+AA//////////////////////////////////////8AAAAAD//AAAAAAAAAAAPwAAAAAAAAA////////////////8B//////gAAAAAAAAAAAAAAAAO/4AABz+AA//////////////////////////////////////wAAAAAD//AAAAAAAAAAA8AAAAAAAAAAP///////////////8P///////AAAAAAAAAAAAAAAAfv8AABwgP3//////////////////////////////////////8AAAAAD//gAAAAAAAAAAgAAAAAAAAAHv///////////////8H///////AAAAAAAAAAAAAAAA/B/AAB/9////////////////////////////////////////8cMAAAB/4AAAAAAAAAAAAAAAAAAAAAHh///////////////8H///////wAAAAAAAAAAAAAAD/A/AAv///////////////////////////////////////////+EAAAB/4AAAAAAAAAAAAAAAAAAAAAHB///////////////8D///////4AAAAAAAAAAAAAAB/P/gH/////////////////////////////////////////////8AAAB/4AAAAAAAAAAAAAAAAAAAAABB///////////////+D///////4AAAAAAAAAAAAAAB+P/8P/////////////////////////////////////////////+AAAB/AAAAAAAAAAAAAAAAAAAAAAAwP///////////////D///////4AAAAAAAAAAAAAAB+H/8P/////////////////////////////////////////////+AAAA+AAAAAAAAAAAAAAAAAAAAAAAAP///////////////n///////8AAAAAAAAAAAAAADgf/4f/////////////////////////////////////////////eAAAA+AAAAAAAAAAAAAAAAAAAAAAAAH///////////////////////4AAAAAAAAAAAAAAAAH/5//////////////////////////////////////////////OAAAAQAAAAAAAAAAAAAAAAAAAAAAAAf//////////////////////hwAAAAAAAAAAAAAAAAP/3//////////////////////////////////////////////PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////////////////DwAAAAAAAAAAAAAAAA+AP//////////////////////////////////////////////PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////////////////8PgD9AAAAAAAAAAAAAAAAQI///////////////////////////////////////////////PgAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+//////////////////jz4H/wAAAAAAAAAAAAAAAAP//////////////////////////////////////////////+PgAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+f/////////////////P8Af/wAAAAAAAAAAAAAAAP///////////////////////////////////////////////+eQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPf//////////////////wAP/4AAAAAAAAAAAAAAAH///////////////////////////////////////////////+MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHf//////////////////wAf/4AAAAAAAAAAAAAAAH///////////////////////////////////////////////8MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////////7/8CAGwAAAAAAAAAAAAAAAAf/////////////////f////////////////////////////4OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////////////+GANwAAAAAAAAAAAAAAAAP////////////3///8B////////////////////////////wfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////////////3AAAAAAAAAAAAAAAAAAAH//////////n8D///wB////////////////////////////gJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////////////gAAAAAAAAAAAAAAAAAAH//////////B+H//+AB///////////////////////////+AYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////////////8AAAAAAAAAAAAAAAAAAAH////n/////D////8AB///////////////////////////8AYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////////+fAAAAAAAAAAAAAAAAAAAAH////l////+A+H//4Af///////////////////////////4AeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////////////x8AAAAAAAAAAAAAAAAAAAAH////w////8AQB//8A////////////////////////////4AfIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////////////BwAAAAAAAAAAAAAAAAAAPwH//8P8P///8AAA//+A////////////////////////////wA/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////////4AAAAAAAAAAAAAAAAAAAB/////wn8H///4AAAf/+Af///////////////////////////AD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/////////////////4AAAAAAAAAAAAAAAAAAAA////ABn+B///wAAAD/8AD/////////////////////////8cAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////////8AAAAAAAAAAAAAAAAAAAA////ABz/A///wAeAB//AC/////////////////////////8AAHnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////////+AAAAAAAAAAAAAAAAAAAB////gBg/4P//4D/AB//gAf////////////////////////wAAHiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////////4AAAAAAAAAAAAAAAAAAAA///+AAgf8P/////wf//wAf////////////////////////wAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////////gAAAAAAAAAAAAAAAAAAAA///wADwD/P//z//////4AP////////////////////////wAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////////////4AAAAAAAAAAAAAAAAAAAAA///gADwB/v/i///////4D//////////////////////j//gAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////////wAAAAAAAAAAAAAAAAAAAAB///AADwAYn/B///////4B//////////////////////P/8AAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////////gAAAAAAAAAAAAAAAAAAAAB///AADwAOD+D///////wB/////////////////////+GD8AAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD////////////////gAAAAAAAAAAAAAAAAAAAAD///gABAAeB/B///////gA/////////////////////wIH+AAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////AAAAAAAAAAAAAAAAAAAAAB///AAAAf4A/j///////gA/////////////////////4AH/AAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////////+AAAAAAAAAAAAAAAAAAAAAA//+AAAA/4A/g///////wA/////////////////////8QH/AAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////////+AAAAAAAAAAAAAAAAAAAAAA//8AA4aHgAeAf//////8A//////////////////////+AfgAE/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////////+AAAAAAAAAAAAAAAAAAAAAA7/wP//+DgAcAf//////+A///////////////////////A/gAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////////+AAAAAAAAAAAAAAAAAAAAAAB4Af//8AAAOABh5////////////////////////////wAfgAP/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////////+AAAAAAAAAAAAAAAAAAAAAAAwH///8AAABAAAM////////////////////////////AAfgB//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////8AAAAAAAAAAAAAAAAAAAAAAB/////8AAAB+ADx///////////////////////////+AAfgf/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////8AAAAAAAAAAAAAAAAAAAAAAB/////8AAAAQAD5///////////////////////////+AA+B//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////////gAAAAAAAAAAAAAAAAAAAAAAD/////4AAAAAAAB////////////////////////////gA4H/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////////AAAAAAAAAAAAAAAAAAAAAAAP/////8AAAAAAAD////////////////////////////gAAP/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////////8AAAAAAAAAAAAAAAAAAAAAAA//////+AAAAAAAD////////////////////////////wAA/6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////////wAAAAAAAAAAAAAAAAAAAAAAB///////8AB8AAAH////////////////////////////wAAf4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////gAAAAAAAAAAAAAAAAAAAAAAB////////gD/AAAH////////////////////////////4AAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////AAAAAAAAAAAAAAAAAAAAAAAB////////gH/+AQP////////////////////////////8AAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAef//////////AAAAAAAAAAAAAAAAAAAAAAAD////////8D//5/P////////////////////////////8AAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAef//////////AAAAAAAAAAAAAAAAAAAAAAAD/////////n/////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOP//////////AAAAAAAAAAAAAAAAAAAAAAAD///////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPH///////wE/AAAAAAAAAAAAAAAAAAAAAAAD///////////////////3///////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADn/////4DwAPgAAAAAAAAAAAAAAAAAAAAAAH///////////////////h///////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB3/////gAAAPgAAAAAAAAAAAAAAAAAAAAAAP///////////////////h///////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7////+AAAAPgAAAAAAAAAAAAAAAAAAAAAD////////////////////g///////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH9////8AAAAPgAAAAAAAAAAAAAAAAAAAAAH///////////////5////wf//////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8f///8AAAAPwgAAAAAAAAAAAAAAAAAAAAH///////////////x////4H//////////////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P///8AAAAHz4AAAAAAAAAAAAAAAAAAAAP///////////////w////+D9/////////////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOH///8AAAADyQAAAAAAAAAAAAAAAAAAAAf///////////////4f///+gS/////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHH///8AAAADwQAAAAAAAAAAAAAAAAAAAA////////////////4f///+wG/////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHh///4AAAABxgAAAAAAAAAAAAAAAAAAAA////////////////8P////wOB///////////////////+IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHg///4AAAAABgAAAAAAAAAAAAAAAAAAAB////////////////+P////geAAAP////////////////8cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwf//4AAAAABgAAAAAAAAAAAAAAAAAAAB////////////////+P//////AAAP////////////////wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYP//4AAAAAAgAAAAAAAAAAAAAAAAAAAD/////////////////D//////8AAP////////////////g8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcH//4AAAAPgAAAAAAAAAAAAAAAAAAAAH/////////////////B//////8AAB///////////////+A4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYH//4AAAB/5AAAAAAAAAAAAAAAAAAAAH/////////////////g///////AAA///////////////8A4AAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAD//4AAAB3/gAAAAAAAAAAAAAAAAAAAP/////////////////w///////AAA///////3//////+gAQAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAAAD//4AABDAfwAAAAAAAAAAAAAAAAAAAP/////////////////w//////+AAAf//////j//////wAAQAAAAAAAAAAAAAAAAAAAAAAAAAAeAAAAAAAAAAAAAAAAB//8AA/gAB+AAAAAAAAAAAAAAAAAAAf/////////////////4//////+AAAf/////AD////+HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAD//8AB/gAB/gAAAAAAAAAAAAAAAAAAf/////////////////wf/////4AAAOf////gD////8GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAD//8AB/AAAfwAAAAAAAAAAAAAAAAAAH/////////////////wf/////4AAAAf///+AB////4HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAB//+AD+AAA/n+AAAAAAAAAAAAAAAAAH/////////////////4H/////wAAAAf///8AA////wPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAA///AD/AAAAD/AAAAAAAAAAAAAAAAAH/////////////////4H/////wAAAAf///4AAf///wfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAP//4/+AAAgd/3AAAAAAAAAAAAAAAAH/////////////////4D/////wAAAAf///gAAP///weAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////+AAB8f/ngAAAAAAAAAAAAAAAH/////////////////8B/////AAAAAP///AAAP///4IAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////8AAA8AwHgAAAAAAAAAAAAAAAH/////////////////+B////+AAAAAP//+AAAH///8AAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///8AAAAAAAAAAAAAAAAAAAAAAAH/////////////////+A////4AAAAAP//4AAAH///8AAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8AAAAAAAAAAAAAAAAAAAAAAAP//////////////////Af///QAAAAAH//4AAAH///+AAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//4QAAAAAAAAAAAAAAAAAAAAAAH//////////////////Af//4AAAAAAH//wAAAP3///gAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHD///AAAAAAAAAAAAAAAAAAAAAAP//////////////////gf//4AAAAAAH//AAAAGH///gAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAAAAAAAAAAAAP//////////////////wf//gAAAAAAD/+AAAAAH///wAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAAAAAAAAAAAA///////////////////4f/8AAAAAAAD/+AAAAAH///wAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//wAAAAAAAAAAAAAAAAAAAAAf//////////////////+P/wAAAAAAAB/+AAAAAD///wAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//wAAAAAAAAAAAAAAAAAAAAAP///////////////////P+gAAAAAAAB/+AAAAAD///4AAAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAAAAAP////////////////////8AAAAAAAAB/+AAAAAB///4AAA9wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAP////////////////////gAAAAAAAAB/8AAAAAB///4AAAYOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/wAAAyAAAAAAAAAAAAAAAAAP///////////////////4ABgAAAAAAA/8AAAAAD4f/4AAAIHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gAAD2AAAAAAAAAAAAAAAAAH///////////////////4AHgAAAAAAA/8AAAAABwP/4AAAHnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfgAA/ngAAAAAAAAAAAAAAAAD///////////////////4B/gAAAAAAAf8AAAAABwP/gAABDvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAB///H+AAAAAAAAAAAAAAA///////////////////8f/gAAAAAAAP8AAAAADgP/AAADH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAB////uAAAAAAAAAAAAAAA//////////////////////AAAAAAAAP8AAAAABgD+AAAGD2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4MD/f//4AAAAAAAAAAAAAAAf/////////////////////AAAAAAAAPyAAAAABgA4AAAMDyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+/H////+AAAAAAAAAAAAAAAP/////////////////////AAAAAAAAH7AAAAABwBwAAAcBjgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////AAAAAAAAAAAAAAAH////////////////////+AAAAAAAAHngAAAADwAgAAAQAngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/x//////gAAAAAAAAAAAAAAH////////////////////+AAAAAAAADHgAAAAD4AAAAAgD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADx//////wAAAAAAAAAAAAAAD////////////////////8AAAAAAAABHwAAAAD4AAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAw//////8AAAAAAAAAAAAAAB////////////////////8AAAAAAAAAHwAAAAAYAAAAAAHvwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAA////////////////////4AAAAAAAAAHwAAAAAfAAAABgCegAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////+EAAAAAAAAAAAAAAP///////////////////4AAAAAAAAADwAAAAAPgAAADwAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////gAAAAAAAAAAAAAD///4D//////////////wAAAAAAAAACAAAAAAPwAAAH4ACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////4AAAAAAAAAAAAAB//+AD//////////////wAAAAAAAAAAAAAAD4PwAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////+AAAAAAAAAAAAAB/h4AD//////////////gAAAAAAAAAAAAAAD8H4AAA/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////AAAAAAAAAAAAAAIAAAB7/////////////AAAAAAAAAAAAAAAB+H4AAA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////AAAAAAAAAAAAAAAAAAAB////////////+AAAAAAAAAAAAAAAA/n4AAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////AAAAAAAAAAAAAAAAAAAAf///////////+AAAAAAAAAAAAAAAAPz4AAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////////AAAAAAAAAAAAAAAAAAAAf///////////8AAAAAAAAAAAAAAAAH78AA//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////gAAAAAAAAAAAAAAAAAAAf///////////wAAAAAAAAAAAAAAAAH/8AE//4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////4AAAAAAAAAAAAAAAAAAAf///////////AAAAAAAAAAAAAAAAAB/eAH//wACHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////4AAAAAAAAAAAAAAAAAAA///////////+AAAAAAAAAAAAAAAAAB/mAP//4cGPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////wAAAAAAAAAAAAAAAAAAA///////////8AAAAAAAAAAAAAAAAAA/4AP//8/8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////gAAAAAAAAAAAAAAAAAAA///////////4AAAAAAAAAAAAAAAAAA/8Af//h/4HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////+AAAAAAAAAAAAAAAAAAA///////////wAAAAAAAAAAAAAAAAAAf4AP//hgAEAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////////+4AAAAAAAAAAAAAAAAAB///////////gAAAAAAAAAAAAAAAAAAP4AH//zvgCH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////+AAAAAAAAAAAAAAAAAB///////////AAAAAAAAAAAAAAAAAAAP+AH//D+gAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////gAAAAAAAAAAAAAAAAA///////////AAAAAAAAAAAAAAAAAAAH/AD//D+AAB+DgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////0AAAAAAAAAAAAAAAAA//////////8AAAAAAAAAAAAAAAAAAAH/wD//D8AAA+P8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////////+AAAAAAAAAAAAAAAAP/////////4AAAAAAAAAAAAAAAAAAAD/wD//H+ADh+f/gAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////////AAAAAAAAAAAAAAAAH/////////4AAAAAAAAAAAAAAAAAAAB/4Av+D+B/4f//8AAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////////////gAAAAAAAAAAAAAAAD/////////wAAAAAAAAAAAAAAAAAAAA/wAAeB+AwEf///wADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////////wAAAAAAAAAAAAAAAD/////////wAAAAAAAAAAAAAAAAAAAAfwAASBnAAAY///4AHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////////8AAAAAAAAAAAAAAAB/////////gAAAAAAAAAAAAAAAAAAAAPwAAABtgAAAf//8AHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////////wAAAAAAAAAAAAAAB/////////AAAAAAAAAAAAAAAAAAAAAHwAAADjgAACB//8J8EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////////wAAAAAAAAAAAAAAA/////////AAAAAAAAAAAAAAAAAAAAAB+AAABhAAADA///P4GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////////////4AAAAAAAAAAAAAAA/////////AAAAAAAAAAAAAAAAAAAAAAfhAAAAAAADA///3wDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////////4AAAAAAAAAAAAAAAf////////gAAAAAAAAAAAAAAAAAAAAA//8AAAAAACAf//wADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////////4AAAAAAAAAAAAAAAf////////gAAAAAAAAAAAAAAAAAAAAAP/8AAAAAAAAf//gAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////////4AAAAAAAAAAAAAAAf////////gAAAAAAAAAAAAAAAAAAAAAA//gAAAAAAA///wAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////////wAAAAAAAAAAAAAAAP////////gAAAAAAAAAAAAAAAAAAAAAAB/89zB4AAB/+D4AAA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////wAAAAAAAAAAAAAAAf////////gAAAAAAAAAAAAAAAAAAAAAAAAQ//HwAAAB+B4AAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////gAAAAAAAAAAAAAAAf////////wAAAAAAAAAAAAAAAAAAAAAAAABhAfAAAAA8A+AAAaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////////gAAAAAAAAAAAAAAAP////////wAAAAAAAAAAAAAAAAAAAAAAAAAHwcAAAAAAAfgAAdAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////////////AAAAAAAAAAAAAAAAP////////4AAAAAAAAAAAAAAAAAAAAAAAAAAw4AAAAAAAfwAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////+AAAAAAAAAAAAAAAAH////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAwAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////8AAAAAAAAAAAAAAAAH////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////////4AAAAAAAAAAAAAAAAH////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdYAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////////4AAAAAAAAAAAAAAAAP////////4AAcAAAAAAAAAAAAAAAAAAAAAAAAAAD/8AeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////wAAAAAAAAAAAAAAAAP////////8AAcAAAAAAAAAAAAAAAAAAAAAAAAAAH/8AfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////wAAAAAAAAAAAAAAAAf////////8AAcAAAAAAAAAAAAAAAAAAAAAAAAAAP/4AfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////////gAAAAAAAAAAAAAAAAf////////8AB+AAAAAAAAAAAAAAAAAAAAAAAAAYf/4AfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////////gAAAAAAAAAAAAAAAA/////////8AA+AAAAAAAAAAAAAAAAAAAAAAAAB8//wAfQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////////gAAAAAAAAAAAAAAAA/////////8AB+AAAAAAAAAAAAAAAAAAAAAAAAD///wAf4AAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////////gAAAAAAAAAAAAAAAA/////////4AH+AAAAAAAAAAAAAAAAAAAAAAAAH///wAf4AAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////////gAAAAAAAAAAAAAAAB/////////4Af+AAAAAAAAAAAAAAAAAAAAAAAAP///+A/4AAAAAAGAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////////gAAAAAAAAAAAAAAAB/////////4D/+AAAAAAAAAAAAAAAAAAAAAAAA/////A/4AAAAAADAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///////////AAAAAAAAAAAAAAAAB/////////gD/8AAAAAAAAAAAAAAAAAAAAAAAB/////w/8AAAAAABAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////AAAAAAAAAAAAAAAAB/////////AH/4AAAAAAAAAAAAAAAAAAAAAAAD/////5/8AAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////////AAAAAAAAAAAAAAAAB////////4AD/4AAAAAAAAAAAAAAAAAAAAAAAD///////+AAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////+AAAAAAAAAAAAAAAAB////////wAD/4AAAAAAAAAAAAAAAAAAAAAAAD///////+AAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////+AAAAAAAAAAAAAAAAA////////gAD/4AAAAAAAAAAAAAAAAAAAAAAAH///////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////+AAAAAAAAAAAAAAAAAf//////+AAD/4AAAAAAAAAAAAAAAAAAAAAAAP////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////+AAAAAAAAAAAAAAAAAf//////+AAD/wAAAAAAAAAAAAAAAAAAAAAAD/////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////8AAAAAAAAAAAAAAAAAP//////8AAD/wAAAAAAAAAAAAAAAAAAAAAAP/////////8AAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////4AAAAAAAAAAAAAAAAAP//////8AAH/gAAAAAAAAAAAAAAAAAAAAAB//////////8AAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////4AAAAAAAAAAAAAAAAAH//////+AAP/gAAAAAAAAAAAAAAAAAAAAAP//////////+AAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////4AAAAAAAAAAAAAAAAAH//////+AAP/AAAAAAAAAAAAAAAAAAAAAA///////////+AAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////gAAAAAAAAAAAAAAAAAD///////AAP/AAAAAAAAAAAAAAAAAAAAAB////////////wAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////////gAAAAAAAAAAAAAAAAAD///////AAP/AAAAAAAAAAAAAAAAAAAAAB////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////gAAAAAAAAAAAAAAAAAAD///////AAH/AAAAAAAAAAAAAAAAAAAAAB////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////AAAAAAAAAAAAAAAAAAAD///////AAH/AAAAAAAAAAAAAAAAAAAAAB////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////8AAAAAAAAAAAAAAAAAAAD//////+AAH+AAAAAAAAAAAAAAAAAAAAAD////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAAAAAAAAAAAAAAB//////4AAD+AAAAAAAAAAAAAAAAAAAAAB////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////AAAAAAAAAAAAAAAAAAAAB//////gAAB4AAAAAAAAAAAAAAAAAAAAAA/////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////AAAAAAAAAAAAAAAAAAAAB//////AAAAgAAAAAAAAAAAAAAAAAAAAAD/////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////+AAAAAAAAAAAAAAAAAAAAB//////AAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////+AAAAAAAAAAAAAAAAAAAAA//////AAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////AAAAAAAAAAAAAAAAAAAAA//////AAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////+AAAAAAAAAAAAAAAAAAAAAf////+AAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////+AAAAAAAAAAAAAAAAAAAAAP////+AAAAAAAAAAAAAAAAAAAAAAAAAAA/////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////+AAAAAAAAAAAAAAAAAAAAAP////+AAAAAAAAAAAAAAAAAAAAAAAAAAAf////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////4AAAAAAAAAAAAAAAAAAAAAH////8AAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////wAAAAAAAAAAAAAAAAAAAAAD////wAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//////wAAAAAAAAAAAAAAAAAAAAAB////wAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////gAAAAAAAAAAAAAAAAAAAAAB////gAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAAAAAAAAAAAAAAAAAAAAAAH////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////+AAAAAAAAAAAAAAAAAAAAAAA///+AAAAAAAAAAAAAAAAAAAAAAAAAAAAH////w///////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAH///4Af/////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAAB///4AAAAAAAAAAAAAAAAAAAAAAAAAAAAH//+AAD/////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//4AAB/////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////wAAAAAAAAAAAAAAAAAAAAAAA//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//wAAA9////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+CAAAA5////4AAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////+eAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+AAAAAT////wAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAH////wAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////gAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///gAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///AAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///AAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//+AAAAAAAAf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAAAAAAAAf4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHPAAAAAAAAAf4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYYAAAAAAAPPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//zgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf4AAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4AAAAAAAfoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4AAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAb///AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAb//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//wACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP3wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf9wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+AAAAAAAAAAAAAAAeAABAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAAAAAAAAAYAAAB/AA/wAAgAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gAAAAAAAAA8AAAP/////gH///////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////AIAAAAAP////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////4//AAAB//////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf////////gAAP//////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AH/////////wAA/////////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAef/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/4P/////////wAB//////////////////////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAAAAAAAAAAAAAEAID4AAA/////////////wH////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/f/wAAAAAAAAAAAAAAAAAAAAAA/4///wf/////////////8AP////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///4AAAAAAAAAAAAAAAAACAAA//////////////////////gP///////////////////////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///4AAAAAAAAAAAAAAAAHH/+f//////////////////////B/////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAB/iAAAAAAB//n/4AAAAAAAAAAAAAAAAf/////////////////////////8B/////////////////////////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAA/+AAAAAAA//n/8AAAAAAAAAAAAAAAB/////////////////////////////////////////////////////////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAP/BAAQAAAAAQP/8AAAAAAAAAAAAAAAf////////////////////////////////////////////////////////////+AAAAAAAAAAAAAAAAAAAAHgQIAAAAH/wf//8AwgD///+AAAAAAAAAAAAAAH/////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAA8/wAgAAH/////////////+AAAAAAAAAAAAAAH/////////////////////////////////////////////////////////////4AAAAAAAAAAAAAAAAAB//+Hv//5AAD/////////////8AAAAAAAAAAAAAAD////////////////////////////////////////////////////////////+AAAAAAAAAAAAAAAAAD/////////+A8P////////////AAAAAAAAAAAAAAAP////////////////////////////////////////////////////////////wAAAAAAAAAAAAAAAeP/////////////////////////8AAAAAAAAAAAAAAD/////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAf//////////////////////////gAAAAAAAAAAAAAB/////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAf/////////////////////////wAAAAAAAAAAAAD///////////////////////////////////////////////////////////////8AAAAAAAAAAAAYAAP/////////////////////////4AAAAAAAAAAAAAP///////////////////////////////////////////////////////////////4AAAAAAAAAAAAf///////////////////////////AAAAAAAAAAAAAAD////////////////////////////////////////////////////////////////+AAAAAAAAAAAAf///////////////////////////4AAAAAAAAIAAAD/////////////////////////////////////////////////////////////////+AAAAAAAAAAHwf///////////////////////////gAAAAAAAH/4AA///////////////////////////////////////////////////////////////////8AAAAAAAAAP8A//////////////////////////gAAAAAAAAP/4AA///////////////////////////////////////////////////////////////////8AAAAAAAAAB/Af/////////////////////////AAAAAAAAAf/8AA//////////////////////////////////////////////////////////////////8AAAAAAAAAAAQAAAH///////////////////////4AAAAGAAD//8AAAA///////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAf///////////////////////8AB//gA///8AAAAP//////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAB/////////////////////////wA//gB//4AAAH////////////////////////////////////////////////////////////////4AAAAAAAAAAAAAD//////////////////////////////gBAAAQAAP//////////////////////////////////////////////////////////////////+AAAAAAAAAAAAAAP//////////////////////////////AAAAP/h////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAA///////////////////////////////gA////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAB///////////////////////////////5//////////////////////////////////////////////////////////////////////////gAAAAAAAAAAAAB///////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAAAAIAAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////4AAAf4f+AAAAAB/////////////////////////////////////////////////////////////////////////////////////////////////////////////4/////wAAAAA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+AP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////'), byte => byte.charCodeAt(0));
+  const lon0 = 24 * radians;
+  const lat0 = 31 * radians;
+  const cosLon = Math.cos(lon0), sinLon = Math.sin(lon0);
+  const cosLat = Math.cos(lat0), sinLat = Math.sin(lat0);
+  const mapWidth = 720, mapHeight = 360;
+  for (let index = 0; index < land.length; index++) {
+    const x = ((index % width) + 0.5 - radius) / radius;
+    const y = (radius - Math.floor(index / width) - 0.5) / radius;
+    const r2 = x * x + y * y;
+    if (r2 >= 1) continue;
+    const z = Math.sqrt(1 - r2);
+    const nx = cosLon * (z * cosLat - y * sinLat) - x * sinLon;
+    const ny = sinLon * (z * cosLat - y * sinLat) + x * cosLon;
+    const nz = y * cosLat + z * sinLat;
+    normals.set([nx, ny, nz], index * 3);
+    const gx = clamp(Math.floor((Math.atan2(ny, nx) / Math.PI + 1) * mapWidth / 2), 0, mapWidth - 1);
+    const gy = clamp(Math.floor((.5 - Math.asin(nz) / Math.PI) * mapHeight), 0, mapHeight - 1);
+    const maskIndex = gy * mapWidth + gx;
+    land[index] = (mask[maskIndex >> 3] >> (7 - (maskIndex & 7))) & 1;
+    lightRim[index] = Math.pow(1 - z, 4);
+    pixels.data[index * 4 + 3] = 255;
+  }
+  return sun => {
+    const longitude = sun.subsolarLongitude * radians;
+    const sx = Math.cos(sun.declination) * Math.cos(longitude);
+    const sy = Math.cos(sun.declination) * Math.sin(longitude);
+    const sz = Math.sin(sun.declination);
+    const output = pixels.data;
+    for (let index = 0, n = 0, offset = 0; index < land.length; index++, n += 3, offset += 4) {
+      if (!output[offset + 3]) continue;
+      const incidence = normals[n] * sx + normals[n + 1] * sy + normals[n + 2] * sz;
+      const intensity = clamp((incidence + .09) / .34, 0, 1);
+      const rim = lightRim[index] * (.35 + .65 * intensity);
+      if (land[index]) {
+        output[offset] = 29 + 184 * intensity + 39 * rim;
+        output[offset + 1] = 47 + 153 * intensity + 40 * rim;
+        output[offset + 2] = 92 + 60 * intensity + 73 * rim;
+      } else {
+        output[offset] = 13 + 38 * intensity + 51 * rim;
+        output[offset + 1] = 29 + 90 * intensity + 75 * rim;
+        output[offset + 2] = 69 + 139 * intensity + 46 * rim;
+      }
+    }
+    ctx.putImageData(pixels, 0, 0);
+  };
+}
+
+function phase(city) {
+  if (state.minute < city.sunset) return 0;
+  if (state.minute < city.twilight) return 1;
+  return 2;
+}
+
+function selectCity(name) {
+  state.selected = name;
+  updateSelection();
+}
+
+function updateSelection() {
+  const selected = state.stats.find(city => city.name === state.selected);
+  for (const city of state.stats) {
+    const active = city === selected;
+    city.marker.classList.toggle('active', active);
+    city.marker.setAttribute('aria-pressed', String(active));
+    city.row.setAttribute('aria-pressed', String(active));
+  }
+  byId('selectedName').textContent = selected.name;
+  byId('selectedSunset').textContent = clockText(selected.sunset);
+}
+
+function updateTime() {
+  const sun = solarPosition(state.utcMidnight, state.offset, state.minute);
+  const sunset = eveningContour(sun, SUNSET);
+  const twilight = eveningContour(sun, TWILIGHT_END);
+  byId('mapDay').setAttribute('d', illuminatedPath(sunset));
+  byId('mapTwilight').setAttribute('d', illuminatedPath(twilight));
+  byId('mapSunsetEdge').setAttribute('d', path(sunset));
+  byId('mapTwilightEdge').setAttribute('d', path(twilight));
+  const value = clockText(state.minute);
+  for (const id of ['mapTime', 'timeValue', 'earthTime']) byId(id).textContent = value;
+  byId('mapTime').dateTime = value;
+  timeInput.value = Math.round(state.minute);
+  timeInput.setAttribute('aria-valuetext', value + ' за Києвом');
+  for (const city of state.stats) {
+    const currentPhase = phase(city);
+    if (currentPhase === city.lastPhase) continue;
+    city.lastPhase = currentPhase;
+    city.phaseLabel.textContent = phaseLabels[currentPhase];
+    city.phaseLabel.style.setProperty('--phase', phaseColors[currentPhase]);
+    city.marker.setAttribute('aria-label', city.name + ', захід о ' + clockText(city.sunset) + '. ' + phaseLabels[currentPhase]);
+  }
+  drawGlobe(sun);
+}
+
+function buildCityRows() {
+  const rows = document.createDocumentFragment();
+  for (const city of state.stats) {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'city-row';
+    const name = document.createElement('span');
+    name.className = 'city-name';
+    name.textContent = city.name;
+    city.phaseLabel = document.createElement('span');
+    city.phaseLabel.className = 'city-state';
+    const time = document.createElement('time');
+    time.dateTime = clockText(city.sunset);
+    time.textContent = time.dateTime;
+    row.append(name, city.phaseLabel, time);
+    row.addEventListener('click', () => selectCity(city.name));
+    city.row = row;
+    rows.append(row);
+  }
+  byId('cityList').replaceChildren(rows);
+}
+
+function todayInKyiv() {
+  return kyivDateFormat.format(new Date());
+}
+
+function setDate(date) {
+  stop();
+  state.date = date;
+  dateInput.value = date;
+  byId('dateDisplay').textContent = date.split('-').reverse().join('.');
+  state.utcMidnight = dateAtUtcMidnight(date);
+  state.offset = kyivOffset(state.utcMidnight);
+  state.stats = cities.map(city => ({
+    ...city,
+    sunset: eveningCrossing(city, SUNSET),
+    twilight: eveningCrossing(city, TWILIGHT_END),
+    lastPhase: null,
+  })).sort((a, b) => a.sunset - b.sunset);
+  const first = state.stats[0];
+  const last = state.stats[state.stats.length - 1];
+  const lastTwilight = Math.max(...state.stats.map(city => city.twilight));
+  state.start = Math.floor((first.sunset - 25) / 5) * 5;
+  state.end = Math.ceil((lastTwilight + 15) / 5) * 5;
+  state.minute = Math.round((first.sunset + last.sunset) / 2);
+  timeInput.min = state.start;
+  timeInput.max = state.end;
+  byId('timeMin').textContent = clockText(state.start);
+  byId('timeMax').textContent = clockText(state.end);
+  byId('mapDate').textContent = dateFormat.format(state.utcMidnight);
+  byId('timezone').textContent = 'Київський час · UTC+' + state.offset / 60;
+  for (const button of presets) button.setAttribute('aria-pressed', String(date.slice(5) === button.dataset.day));
+  byId('spreadTime').textContent = (Math.round(last.sunset) - Math.round(first.sunset)) + ' хв';
+  byId('firstCity').textContent = first.name + ' · ' + clockText(first.sunset);
+  byId('lastCity').textContent = last.name + ' · ' + clockText(last.sunset);
+  buildCityRows();
+  updateSelection();
+  updateTime();
+}
+
+function setMinute(value) {
+  state.minute = clamp(value, state.start, state.end);
+  updateTime();
+}
+
+function setPlayLabel(playing) {
+  byId('playText').textContent = playing ? 'Пауза' : 'Відтворити';
+  byId('playIcon').classList.toggle('pause', playing);
+}
+
+function stop() {
+  cancelAnimationFrame(state.frame);
+  state.playing = false;
+  state.lastFrame = null;
+  state.carry = 0;
+  setPlayLabel(false);
+}
+
+function animate(timestamp) {
+  if (!state.playing) return;
+  if (state.lastFrame !== null) {
+    state.carry += Math.min(100, timestamp - state.lastFrame) * .007;
+    const step = Math.floor(state.carry);
+    if (step) {
+      state.carry -= step;
+      setMinute(Math.round(state.minute) + step);
+    }
+  }
+  state.lastFrame = timestamp;
+  if (state.minute >= state.end) stop();
+  else state.frame = requestAnimationFrame(animate);
+}
+
+const drawGlobe = createGlobe();
+enableMap();
+setDate(clampDate(todayInKyiv()));
+
+function clampDate(date) {
+  if (date < dateInput.min) return dateInput.min;
+  if (date > dateInput.max) return dateInput.max;
+  return date;
+}
+
+dateInput.addEventListener('change', () => {
+  if (dateInput.validity.valid) setDate(dateInput.value);
+  else dateInput.value = state.date;
+});
+byId('today').addEventListener('click', () => setDate(clampDate(todayInKyiv())));
+for (const button of presets) {
+  button.addEventListener('click', () => setDate(state.date.slice(0, 4) + '-' + button.dataset.day));
+}
+timeInput.addEventListener('input', () => {
+  stop();
+  setMinute(Number(timeInput.value));
+});
+byId('reset').addEventListener('click', () => {
+  stop();
+  setMinute(state.start);
+});
+byId('jumpSunset').addEventListener('click', () => {
+  stop();
+  setMinute(state.stats.find(city => city.name === state.selected).sunset);
+});
+byId('play').addEventListener('click', () => {
+  if (state.playing) {
+    stop();
+    return;
+  }
+  if (state.minute >= state.end) setMinute(state.start);
+  state.playing = true;
+  setPlayLabel(true);
+  state.frame = requestAnimationFrame(animate);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state.playing) stop();
+});
+
+function renderRotationDemo(progress) {
+  const west = cities.find(city => city.name === 'Львів');
+  const east = cities.find(city => city.name === 'Харків');
+  const westAngle = 220 + 93 * progress;
+  const eastAngle = westAngle + east.lon - west.lon;
+  byId('rotation-grid').setAttribute('transform', 'rotate(' + -westAngle + ' 178 83)');
+  function drawCity(marker, phaseLabel, city, angle) {
+    const distance = 56 * Math.cos(city.lat * radians);
+    marker.setAttribute('cx', 178 + distance * Math.cos(angle * radians));
+    marker.setAttribute('cy', 83 - distance * Math.sin(angle * radians));
+    const phaseText = angle < 270 ? 'день' : 'після заходу';
+    if (phaseLabel.textContent !== phaseText) phaseLabel.textContent = phaseText;
+    return phaseText;
+  }
+  const westPhase = drawCity(byId('rotation-lviv'), byId('rotation-west-phase'), west, westAngle);
+  const eastPhase = drawCity(byId('rotation-kharkiv'), byId('rotation-east-phase'), east, eastAngle);
+  return 'Львів: ' + westPhase + '. Харків: ' + eastPhase;
+}
+
+function renderTiltDemo(progress) {
+  const orbitAngle = progress * 2 * Math.PI;
+  const x = 160 - 100 * Math.cos(orbitAngle);
+  const y = 81 - 39 * Math.sin(orbitAngle);
+  const direction = Math.atan2(y - 81, x - 160);
+  const declination = Math.asin(-Math.sin(23.44 * radians) * Math.cos(orbitAngle));
+  const latitude = cities.find(city => city.name === 'Київ').lat * radians;
+  const cosH = (Math.sin(SUNSET * radians) - Math.sin(latitude) * Math.sin(declination))
+    / (Math.cos(latitude) * Math.cos(declination));
+  const dayMinutes = Math.round(8 * Math.acos(clamp(cosH, -1, 1)) * degrees);
+  const season = ['Зима', 'Весна', 'Літо', 'Осінь'][Math.round(progress * 4) % 4];
+  const duration = Math.floor(dayMinutes / 60) + ' год ' + String(dayMinutes % 60).padStart(2, '0') + ' хв';
+
+  byId('tilt-earth').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+  byId('tilt-light').setAttribute('transform', 'rotate(' + direction * degrees + ')');
+  const startX = 160 + 24 * Math.cos(direction);
+  const startY = 81 + 24 * Math.sin(direction);
+  const endX = x - 19 * Math.cos(direction);
+  const endY = y - 19 * Math.sin(direction);
+  const ray = byId('tilt-ray');
+  ray.setAttribute('d', 'M' + startX + ' ' + startY + 'L' + endX + ' ' + endY);
+  ray.setAttribute('opacity', String(clamp((Math.hypot(x - 160, y - 81) - 43) / 10, 0, 1)));
+  byId('tilt-season').textContent = season;
+  byId('tilt-daylength').textContent = duration;
+  byId('tilt-bar-day').style.width = (dayMinutes / 1440 * 100) + '%';
+  return season + '. ' + duration + ' світла в Києві';
+}
+
+function mixSkyColor(start, end, progress) {
+  return 'rgb(' + start.map((channel, index) => Math.round(channel + (end[index] - channel) * progress)).join(',') + ')';
+}
+
+function renderTwilightDemo(progress) {
+  const elevation = 2.4 - 10.5 * progress;
+  const x = 92 + 87 * progress;
+  const geometricY = 53 - 11 * elevation;
+  const afterSunset = elevation <= SUNSET;
+  const afterTwilight = elevation <= TWILIGHT_END;
+  const status = afterTwilight ? 'Після цивільних сутінків' : afterSunset ? 'Цивільні сутінки' : 'До заходу Сонця';
+  const sunsetProgress = (2.4 - SUNSET) / 10.5;
+  const twilightProgress = (2.4 - TWILIGHT_END) / 10.5;
+  const fade = progress <= sunsetProgress
+    ? progress / sunsetProgress
+    : clamp((progress - sunsetProgress) / (twilightProgress - sunsetProgress), 0, 1);
+  const top = progress <= sunsetProgress
+    ? mixSkyColor([113, 136, 202], [123, 107, 177], fade)
+    : mixSkyColor([123, 107, 177], [29, 46, 95], fade);
+  const bottom = progress <= sunsetProgress
+    ? mixSkyColor([255, 204, 136], [249, 153, 128], fade)
+    : mixSkyColor([249, 153, 128], [89, 92, 152], fade);
+  byId('why-sky-top').setAttribute('stop-color', top);
+  byId('why-sky-bottom').setAttribute('stop-color', bottom);
+  const disc = byId('why-sun-disc');
+  disc.setAttribute('cx', x);
+  disc.setAttribute('cy', geometricY + SUNSET * 11 + 5);
+  const ghost = byId('why-sun-ghost');
+  ghost.setAttribute('cx', x);
+  ghost.setAttribute('cy', geometricY);
+  ghost.setAttribute('opacity', String(afterSunset ? .9 : 0));
+  const halo = byId('why-halo');
+  halo.setAttribute('cx', x);
+  halo.setAttribute('opacity', String(1 - .92 * clamp((progress - sunsetProgress) / (twilightProgress - sunsetProgress), 0, 1)));
+  const magnitude = (Math.round(Math.abs(elevation) * 10) / 10).toLocaleString('uk-UA', { minimumFractionDigits: 1 });
+  const height = (elevation < -.05 ? '−' : elevation >= .05 ? '+' : '') + magnitude + '°';
+  byId('why-sun-elevation').textContent = height;
+  if (byId('twilight-phase').textContent !== status) byId('twilight-phase').textContent = status;
+  return status + '. Висота центра Сонця ' + height;
+}
+
+function connectWhyDemo(figure, render, duration) {
+  const button = figure.querySelector('.demo-play');
+  const title = figure.closest('article').querySelector('h3').textContent;
+  const slider = figure.querySelector('input[type=range]');
+  const icon = button.querySelector('i');
+  const label = button.querySelector('span');
+  let progress = 0;
+  let startedAt = null;
+  let initialProgress = 0;
+  let displayedFrame = -1;
+  let running = false;
+  let frame;
+  function renderFrame(value) {
+    progress = clamp(value, 0, 1);
+    const index = Math.floor(progress * 100 + 1e-8);
+    if (index === displayedFrame) return;
+    displayedFrame = index;
+    slider.value = index;
+    const description = render(index / 100);
+    slider.setAttribute('aria-valuetext', description);
+  }
+  function updateButton() {
+    const action = running ? 'Пауза' : progress === 1 ? 'Повторити' : 'Відтворити';
+    label.textContent = action;
+    button.setAttribute('aria-label', action + ' · ' + title);
+    icon.classList.toggle('pause', running);
+  }
+  function pause() {
+    running = false;
+    cancelAnimationFrame(frame);
+    updateButton();
+  }
+  function animate(now) {
+    if (!running) return;
+    if (startedAt === null) startedAt = now;
+    renderFrame(initialProgress + (now - startedAt) / duration);
+    if (progress === 1) pause();
+    else frame = requestAnimationFrame(animate);
+  }
+  button.addEventListener('click', () => {
+    if (running) {
+      pause();
+      return;
+    }
+    if (progress === 1) renderFrame(0);
+    initialProgress = progress;
+    startedAt = null;
+    running = true;
+    updateButton();
+    frame = requestAnimationFrame(animate);
+  });
+  slider.addEventListener('input', () => {
+    renderFrame(Number(slider.value) / 100);
+    pause();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && running) pause();
+  });
+  renderFrame(0);
+  updateButton();
+}
+
+connectWhyDemo(document.querySelector('[data-demo=rotation]'), renderRotationDemo, 9200);
+connectWhyDemo(document.querySelector('[data-demo=tilt]'), renderTiltDemo, 12000);
+connectWhyDemo(document.querySelector('[data-demo=twilight]'), renderTwilightDemo, 9500);
+
+</script>
+</body>
+</html>

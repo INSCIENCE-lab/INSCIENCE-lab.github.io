@@ -2,6 +2,7 @@ async function start(){
 const requested=new URLSearchParams(location.search).get('lang');
 const language=['uk','en','it','es'].includes(requested)?requested:'uk';
 document.documentElement.lang=language;
+if(language==='uk')document.getElementById('earthSkyNav').hidden=false;
 document.querySelector('[data-light-language]')?.parentElement.setAttribute('aria-label',({uk:'Мова',en:'Language',it:'Lingua',es:'Idioma'})[language]);
 const loading=document.getElementById('lightLoading');if(loading)loading.textContent={uk:'Завантажуємо досліди…',en:'Loading experiments…',it:'Caricamento degli esperimenti…',es:'Cargando los experimentos…'}[language];
 for(const button of document.querySelectorAll('[data-light-language]')){button.setAttribute('aria-pressed',String(button.dataset.lightLanguage===language));button.addEventListener('click',()=>{const url=new URL(location.href);url.searchParams.set('lang',button.dataset.lightLanguage);location.assign(url);});}
@@ -18,7 +19,7 @@ if(language!=='uk'){
 }
 document.querySelector('link[rel=canonical]').href='https://inscience-lab.github.io/light/?lang='+language;
 if(language==='it'||language==='es'){const {installLanguage}=await import('./romance.js?v=editorial1');installLanguage(language);}
-await import(language!=='uk'?'./app-en.js?v=sky-guide1':'./app.js?v=sky-guide1');
+await import(language!=='uk'?'./app-en.js?v=sky-guide1':'./app.js?v=earth-sky1');
 
 document.getElementById('lightLoading')?.remove();
 }

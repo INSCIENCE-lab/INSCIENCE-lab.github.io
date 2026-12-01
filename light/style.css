@@ -89,3 +89,12 @@ input[type=range]{min-height:36px;touch-action:pan-y}
 .skyControlGuide dd{margin:.4rem 0 0;line-height:1.55}
 .skyLayout .theoryarticle .skyTheoryRefs{font-size:.86rem}
 .skyTheoryRefs a{overflow-wrap:anywhere}
+
+.earth-sky{padding-top:0}
+.earth-sky .cards{margin-top:20px}
+.earth-sky .earth-sky-sunset{
+  background:
+    radial-gradient(circle at 68% 51%, #fff4be 0 16px, transparent 17px),
+    radial-gradient(ellipse at 68% 66%, #ff884d 0, transparent 48%),
+    linear-gradient(180deg, #14254d 0%, #544787 58%, #f79c74 73%, #191e3a 74%);
+}
