@@ -67,23 +67,102 @@ export function prepareTransmission(m){
  const h=Array.from({length:49},(_,i)=>m.top*(i/48)**2),mu=Array.from({length:97},(_,i)=>(i/96)**2),tau=h.map(z=>mu.map(c=>-Math.log(Math.max(1e-300,transmission([0,0,m.R+z+1e-6],[Math.sqrt(1-c*c),0,c],m,64)))));
  m.lookup={h,mu,tau};return m;
 }
+// A spectral solve uses the same vertical profiles in every band. Integrate
+// each profile along the ray once, then weight the columns by extinction.
+export function prepareBands(media){
+ const m=media[0],h=Array.from({length:49},(_,i)=>m.top*(i/48)**2);
+ const mu=Array.from({length:97},(_,i)=>(i/96)**2);
+ for(const band of media)band.lookup={h,mu,tau:h.map(()=>[])};
+ h.forEach((height,j)=>mu.forEach(c=>{
+  const origin=m.R+height+1e-6,dist=height>=m.top?0:Math.sqrt((m.R+m.top)**2-origin*origin*(1-c*c))-origin*c;
+  const column=m.components.map(()=>0);
+  for(let i=0;i<64;i++){
+   const a=(i/64)**2*dist,b=((i+1)/64)**2*dist,r=(a+b)/2;
+   const z=Math.sqrt(origin*origin+2*origin*c*r+r*r)-m.R;
+   for(let k=0;k<column.length;k++)column[k]+=m.components[k].density(z)*(b-a);
+  }
+  for(const band of media){
+   const tau=band.components.reduce((v,comp,k)=>v+comp.beta*column[k],0);
+   band.lookup.tau[j].push(Math.min(-Math.log(1e-300),tau));
+  }
+ }));
+ return media;
+}
+// The solar direction and geometry are identical at every wavelength.
+// Interpolate one pair of grid coordinates per scattering event. For inward
+// rays, integrate the three density columns before combining the bands.
+function solarPath(p,s,media,out){
+ const m=media[0],radius=len(p),h=radius-m.R,mu=dot(p,s)/radius;
+ if(!m.lookup){
+  for(let k=0;k<media.length;k++)out[k]=transmission(p,s,media[k]);
+  return;
+ }
+ if(mu>=0 && h>=0){
+  if(h>=m.top){out.fill(1);return}
+  const t=m.lookup,i=Math.min(95,Math.floor(96*Math.sqrt(mu)));
+  const j=Math.min(47,Math.floor(48*Math.sqrt(h/m.top)));
+  const u=(mu-t.mu[i])/(t.mu[i+1]-t.mu[i]),v=(h-t.h[j])/(t.h[j+1]-t.h[j]);
+  for(let k=0;k<media.length;k++){
+   const table=media[k].lookup.tau,a=table[j],b=table[j+1];
+   out[k]=Math.exp(-((a[i]*(1-u)+a[i+1]*u)*(1-v)+(b[i]*(1-u)+b[i+1]*u)*v));
+  }
+  return;
+ }
+ const distance=sphere(p,s,m.R+m.top);
+ if(sphere(p,s,m.R)<distance){out.fill(0);return}
+ const column=m.components.map(()=>0);
+ for(let i=0;i<32;i++){
+  const a=(i/32)**2*distance,b=((i+1)/32)**2*distance,z=len(add(p,s,(a+b)/2))-m.R;
+  for(let j=0;j<column.length;j++)column[j]+=m.components[j].density(z)*(b-a);
+ }
+ for(let k=0;k<media.length;k++){
+  let tau=0;
+  for(let j=0;j<column.length;j++)tau+=column[j]*media[k].components[j].beta;
+  out[k]=Math.exp(-tau);
+ }
+}
 // Spectral tracking: all wavelengths share one geometric path. Likelihood
 // ratios at real/null events preserve the transport integral for each band.
 // A random hero wavelength proposes events; its extinction is NOT substituted
 // for the other wavelengths. This avoids independent coloured noise per band.
 export function estimateSpectrum(media,sun,view,azimuth,N=1024,seed=1,{background=true,maxOrder=64}={}){
  const r=rng(seed),s=direction(sun),initial=direction(view,azimuth),K=media.length,M=1.25*Math.max(...media.map(m=>m.majorant)),sum=Array(K).fill(0),sum2=Array(K).fill(0);let cut=0;
+ // Scratch space for each candidate. Avoid fresh matrices of rates at every
+ // null collision, especially on long, near-horizontal Martian paths.
+ const sunlight=new Float64Array(K),components=media.map(m=>m.components),densities=new Float64Array(components[0].length);
  for(let n=0;n<N;n++){
   const hero=Math.min(K-1,Math.floor(r()*K)),mh=media[hero];let p=[0,0,mh.R+mh.alt+1e-5],v=initial.slice(),weights=Array(K).fill(1),L=Array(K).fill(0),order=0;
   for(let step=0;step<20000;step++){
    const out=sphere(p,v,mh.R+mh.top),ground=sphere(p,v,mh.R),distance=Math.min(out,ground),free=M>0?-Math.log(r())/M:Infinity;
-   if(free>=distance){if(ground>=out)break;p=add(p,v,ground);const normal=unit(p),mu=dot(normal,s);for(let k=0;k<K;k++){if(mu>0)L[k]+=weights[k]*media[k].ground/PI*mu*transmission(add(p,normal,1e-5),s,media[k]);weights[k]*=media[k].ground;}if(Math.max(...weights)<1e-12)break;v=around(normal,Math.sqrt(r()),2*PI*r());p=add(p,normal,1e-5);order++;
+   if(free>=distance){if(ground>=out)break;p=add(p,v,ground);const normal=unit(p),mu=dot(normal,s);if(mu>0)solarPath(add(p,normal,1e-5),s,media,sunlight);for(let k=0;k<K;k++){if(mu>0)L[k]+=weights[k]*media[k].ground/PI*mu*sunlight[k];weights[k]*=media[k].ground;}if(Math.max(...weights)<1e-12)break;v=around(normal,Math.sqrt(r()),2*PI*r());p=add(p,normal,1e-5);order++;
    }else{
-    p=add(p,v,free);const h=len(p)-mh.R,densities=mh.components.map(c=>c.density(h)),rates=media.map(m=>m.components.map((c,j)=>c.beta*densities[j])),ext=rates.map(a=>a.reduce((x,y)=>x+y,0));let target=r()*M,index=-1;
-    for(let j=0;j<rates[hero].length;j++){target-=rates[hero][j];if(target<0){index=j;break;}}
-    if(index<0){const proposal=1-ext[hero]/M;for(let k=0;k<K;k++)weights[k]*=(1-ext[k]/M)/proposal;continue;}
-    const hc=mh.components[index];for(let k=0;k<K;k++)weights[k]*=rates[k][index]*media[k].components[index].omega/rates[hero][index];order++;
-    if(!background||order>1){const cosine=dot(v,s);for(let k=0;k<K;k++)L[k]+=weights[k]*media[k].components[index].phase(cosine)*transmission(p,s,media[k]);}
+    p=add(p,v,free);
+    const h=len(p)-mh.R,proposalBands=components[hero];
+    let target=r()*M,index=-1,ext=0;
+    for(let j=0;j<proposalBands.length;j++){
+     const component=proposalBands[j];
+     densities[j]=component.density(h);
+     const rate=component.beta*densities[j];
+     ext+=rate;
+     target-=rate;
+     if(index<0&&target<0)index=j;
+    }
+    if(index<0){
+     const proposal=1-ext/M;
+     for(let k=0;k<K;k++){
+      let extinction=0;
+      for(let j=0;j<densities.length;j++)extinction+=components[k][j].beta*densities[j];
+      weights[k]*=(1-extinction/M)/proposal;
+     }
+     continue;
+    }
+    const hc=proposalBands[index],rate=hc.beta*densities[index];
+    for(let k=0;k<K;k++){
+     const component=components[k][index];
+     weights[k]*=component.beta*densities[index]*component.omega/rate;
+    }
+    order++;
+    if(!background||order>1){const cosine=dot(v,s);solarPath(p,s,media,sunlight);for(let k=0;k<K;k++)L[k]+=weights[k]*media[k].components[index].phase(cosine)*sunlight[k];}
     if(order>=maxOrder){cut++;break;}if(Math.max(...weights)<1e-12)break;
     const old=v;v=around(r()<.5?s:old,hc.sample(r()),2*PI*r());const a=dot(old,v),b=dot(s,v),proposal=.5*(hc.phase(a)+hc.phase(b));for(let k=0;k<K;k++)weights[k]*=media[k].components[index].phase(a)/proposal;
    }
