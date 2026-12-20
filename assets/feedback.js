@@ -36,9 +36,14 @@
  async function jpeg(file){
   if(!file)return '';
   if(file.size>10485760||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('image');
-  const img=new Image(),url=URL.createObjectURL(file);
-  try{
-   img.src=url;await img.decode();
+  const img=new Image();
+   img.src=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(reader.error);
+    reader.readAsDataURL(file);
+   });
+   await img.decode();
    const c=document.createElement('canvas');
    const scale=Math.min(1,1500/Math.max(img.width,img.height));
    c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
@@ -46,7 +51,7 @@
    const data=c.toDataURL('image/jpeg',.8).split(',')[1];
    if(!data||data.length>1400000)throw Error('image');
    return data;
-  }finally{URL.revokeObjectURL(url)}
+
  }
  const host=document.createElement('div');
  host.dataset.brandManaged='';
