@@ -34,9 +34,18 @@ function notation(el,text){
  }
  el.append(text.slice(offset));
 }
+// Keep short examples, quantities and the last few words together when wrapping.
+function readingSpaces(text){
+ const join=part=>part.replaceAll(' ','\u00a0');
+ return text
+  .replace(/(\d) (?=(?:\d{3}|%|r_g|[кмн]?м|мкм|кг|год|хв|с|К|Н|В|Вт|Дж|еВ|[knmμ]?m|kg|s|c|K|N|V|W|J|eV)(?![\p{L}\d]))/gu,'$1\u00a0')
+  .replace(/(?:\S+ [=×≈<>∝−+\/] )+\S+/gu,part=>part.length<=19?join(part):part.replace(/([=×≈<>∝−+\/]) /gu,'$1\u00a0'))
+  .replace(/ ([^ ]+ [^ ]+)$/u,(match,pair)=>pair.length<=20?' '+join(pair):match);
+}
 function node(tag, text='', name=''){
  const el=document.createElement(tag);
  if(name)el.className=name;
+ if(tag==='p')text=readingSpaces(text);
  for(const [i,part] of text.split('*').entries()){
   if(i%2){const b=document.createElement('strong'); b.textContent=part;el.append(b)}
   else if(tag==='p'||tag==='span')notation(el,part);

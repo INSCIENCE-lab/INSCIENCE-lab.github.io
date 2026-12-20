@@ -1,23 +1,77 @@
-.lesson-reader{--accent-ink:#a03821;--paper:#fff;--tint:#fff4ed;--rule:#edd5c9;--text-ink:#322621;box-sizing:border-box;grid-column:1/-1;min-width:0;width:100%;margin:2rem auto;padding:clamp(1rem,4vw,3.5rem);border:1px solid var(--rule);border-radius:1.25rem;color:var(--text-ink);background:var(--paper);scroll-margin-top:6rem;text-align:left}
+/* A single reading column for the introduction, equations and discussion. */
+.lesson-reader{
+  --accent-ink:#a03821;--paper:#fff;--tint:#fff4ed;--rule:#edd5c9;--text-ink:#322621;
+  --gutter:clamp(1.125rem,6%,4rem);
+  --inset:clamp(.75rem,3%,1.625rem);
+  --prose:system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;grid-column:1/-1;min-width:0;width:100%;max-width:52rem;
+  margin:2rem auto;padding:clamp(1.5rem,4vw,3.25rem) var(--gutter) clamp(1rem,3vw,2.25rem);
+  border:1px solid var(--rule);border-radius:1.25rem;color:var(--text-ink);background:var(--paper);
+  scroll-margin-top:6rem;text-align:left;overflow-wrap:anywhere
+}
 .lesson-reader.gravity{--accent-ink:#d5e451;--paper:#0f1929;--tint:#18273a;--rule:#334661;--text-ink:#e5ebf3}
 .lesson-reader.energy{--accent-ink:#7021a4;--paper:#fff;--tint:#f6f0fc;--rule:#e5d6ef;--text-ink:#312539}
-.lesson-reader>*{max-width:75ch;margin-inline:auto}
-.lesson-reader h2#lesson-heading{margin:0 auto 1rem;max-width:43rem;color:inherit;font-size:clamp(1.55rem,2.5vw,2.05rem);line-height:1.24;letter-spacing:normal;text-transform:none}
-body main .lesson-reader p:not([class]){color:inherit;font-size:var(--lesson-size,1.125rem);line-height:1.65;margin:1rem auto;max-width:43rem}
+.lesson-reader h2#lesson-heading{
+  margin:0 0 1.25rem;color:inherit;font:400 clamp(1.5rem,1.18rem + 1.2vw,2rem)/1.22 AdLib,NAMU,sans-serif;
+  text-wrap:balance;letter-spacing:normal;text-transform:none
+}
+body main .lesson-reader p:not([class]){
+  margin:0 0 1em;max-width:none;color:inherit;text-wrap:pretty;
+  font:400 clamp(1.0625rem,1rem + .24vw,1.1875rem)/1.62 var(--prose)
+}
 .lesson-reader strong,.lesson-reader a,.lesson-step>span{color:var(--accent-ink)}
-.lesson-step,.lesson-question{padding:clamp(.8rem,2vw,1.6rem);margin:1.4rem auto;border-radius:.85rem;background:var(--tint);overflow-wrap:anywhere}
-.lesson-step>span,.lesson-question>strong{font-size:.95rem;font-weight:700}
-.lesson-math{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;margin-top:.6rem;font:500 clamp(1.125rem,2vw,1.5rem)/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.lesson-reader .lesson-question{background:transparent;border:1px solid var(--rule)}
-.lesson-reader details{background:transparent;color:inherit;border:0;border-top:1px solid var(--rule);border-radius:0;padding:0;margin:0}
-.lesson-reader summary{cursor:pointer;color:var(--accent-ink);font-size:1.05rem;padding:.85rem 0 .4rem;line-height:1.5}
-.lesson-end{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;font-size:1rem;line-height:1.5}
-.lesson-end a{text-decoration:underline;text-underline-offset:.18em}
-.lesson-end button{margin-right:auto}
+.lesson-reader p strong{font-weight:600}
+.lesson-reader sub{font-size:.72em;line-height:0;vertical-align:sub}
+
+/* Only the backgrounds extend into the gutter. */
+.lesson-step,.lesson-question{
+  margin:1.25rem calc(-1 * var(--inset));padding:clamp(1rem,2vw,1.5rem) var(--inset);
+  border-radius:.9rem;background:var(--tint)
+}
+.lesson-step>span,.lesson-question>strong{display:block;font:500 1.0625rem/1.4 NAMU,sans-serif}
+.lesson-step>span{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase}
+.lesson-math{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1rem;
+  margin:.5rem 0 .7rem;font:500 clamp(1.1875rem,1rem + .6vw,1.5rem)/1.4 var(--prose);
+  font-variant-numeric:tabular-nums
+}
+.lesson-math>span{min-width:0;max-width:100%;text-wrap:balance}
+.lesson-math>span+span{border-inline-start:2px solid var(--rule);padding-inline-start:1rem}
+.lesson-reader .lesson-question{
+  background:transparent;border:1px solid var(--rule);padding-inline:calc(var(--inset) - 1px);padding-bottom:.4rem
+}
+.lesson-question>strong{margin-bottom:.45rem}
+body main .lesson-reader .lesson-step p:not([class]):last-child{margin-bottom:0}
+
+.lesson-reader details{
+  background:transparent;color:inherit;border:0;border-top:1px solid var(--rule);
+  border-radius:0;padding:0;margin:0
+}
+.lesson-reader summary{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;
+  cursor:pointer;color:var(--accent-ink);font:500 1.0625rem/1.45 NAMU,sans-serif;padding:.9rem 0
+}
+.lesson-reader summary::-webkit-details-marker{display:none}
+.lesson-reader summary::after{
+  content:"";flex:none;width:.5rem;height:.5rem;border:solid currentColor;border-width:0 2px 2px 0;
+  margin:0 .25rem .22rem 0;transform:rotate(45deg)
+}
+.lesson-reader details[open]>summary::after{transform:rotate(225deg);margin-block:.22rem 0}
+.lesson-reader summary:hover{text-decoration:underline;text-underline-offset:.22em}
+.lesson-reader .lesson-key+.lesson-step{margin-top:.5rem}
+
+.lesson-end{
+  display:grid;grid-template-columns:1fr auto minmax(0,max-content);align-items:baseline;
+  gap:.25rem 1rem;font-size:.95rem;line-height:1.5
+}
+.lesson-end a{grid-column:3;text-decoration:underline;text-underline-offset:.18em}
+.lesson-end button.lesson-jump{justify-self:start;padding-inline:0;text-align:left}
 button.lesson-jump,.lab-switches button.lesson-jump{background:none;border:0;text-decoration:underline;text-underline-offset:.24em;font:inherit;min-height:44px;cursor:pointer;padding:.45rem;color:inherit;white-space:normal}
 #simulation>.lesson-jump{display:block;margin:0 auto}
 .lesson-reader :focus-visible,button.lesson-jump:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.lesson-reader sub{font-size:.72em;line-height:0;vertical-align:sub}
-.lesson-math>span{min-width:0;max-width:100%}
-.lesson-math>span+span{border-inline-start:2px solid var(--rule);padding-inline-start:.8rem}
-@media(max-width:640px){.lesson-math{flex-direction:column}.lesson-math>span+span{border:0;padding:0}}
+@media(max-width:640px){
+  .lesson-math{flex-direction:column;align-items:flex-start}
+  .lesson-math>span+span{border:0;padding:0}
+  .lesson-end{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .lesson-end a{grid-column:1}
+}
