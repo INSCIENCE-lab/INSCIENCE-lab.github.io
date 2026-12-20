@@ -120,9 +120,9 @@ function drawPolarization3D(c,w,h,p,t){
  text(c,`After filters: ${fmt(100*q.intensity/Math.max(q.stokes[0],1e-30),3)} % of the light before them`,18,69);text(c,water?(detail?'This component is unpolarised in the model.':'Light from the fish is not shown here.'):'Same field scale before and after the filters.',18,90);text(c,water?'0°: p axis · 90°: s axis':'The E field defines the polarisation direction.',18,111);
  if(q.intensity<1e-14)text(c,water?'This component is completely extinguished':'After filters: no light passes through',18,h-65);
  else text(c,q.intensity/q.stokes[0]<.005?'Very weak field after filters · see percentage':'The axis arrow shows the propagation direction →',18,h-65);
- line(c,[[18,h-45],[36,h-45]],colors.E,3);text(c,'E',43,h-41);
- line(c,[[82,h-45],[100,h-45]],colors.cB,3);text(c,'cB',107,h-41);
- text(c,'E ⟂ B; both transverse to propagation. cB rescales B.',18,h-17,'#fff',10);
+ line(c,[[18,h-45],[36,h-45]],colors.E,3);text(c,'E⃗',43,h-41);
+ line(c,[[82,h-45],[100,h-45]],colors.cB,3);text(c,'cB⃗',107,h-41);
+ text(c,'E⃗ ⟂ B⃗; both transverse to propagation. cB rescales B.',18,h-17,'#fff',10);
 }
 
 function drawPrism(c,w,h,p){

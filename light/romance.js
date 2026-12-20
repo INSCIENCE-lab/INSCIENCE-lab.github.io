@@ -1,5 +1,5 @@
 import {dictionaries,theories,models} from './romance-data.js?v=explanations2';
-import {exps} from './english-content.js?v=explanations2';
+import {exps} from './english-content.js?v=vectors1';
 const angleLabels={
  'small angles':['piccoli angoli','ángulos pequeños'],
  'Waiting for the new result…':['In attesa del nuovo risultato…','Esperando el nuevo resultado…'],
@@ -14,6 +14,12 @@ export function installLanguage(language){
  // A phrase containing a subscript spans several DOM text nodes.
  if(e.id==='photoelectric')e.task=m.task.replace('Kmax','K<sub>max</sub>');
  const equations=e.theory.flatMap(([,body])=>[...body.matchAll(/<div class="formula">[\s\S]*?<\/div>/g)].map(m=>m[0].replace(/(\d)\.(?=\d)/g,'$1,')));
+ if(e.id==='wave')equations.unshift(language==='it'?
+  '<p>Con x nel verso di propagazione, il campo elettrico E⃗ oscilla lungo y e il campo magnetico B⃗ lungo z. Le equazioni danno le componenti con segno su questi assi. Le ampiezze e il numero d’onda k = |k⃗| sono non negativi.</p>':
+  '<p>Si x apunta en el sentido de propagación, el campo eléctrico E⃗ oscila a lo largo de y y el campo magnético B⃗ a lo largo de z. Las ecuaciones dan las componentes con signo en esos ejes. Las amplitudes y el número de onda k = |k⃗| son no negativos.</p>');
+ if(e.id==='polarization')equations.unshift(language==='it'?
+  '<p>I vettori E⃗ e B⃗ sono perpendicolari tra loro e alla direzione di propagazione. I moduli soddisfano |B⃗| = |E⃗|/c nel vuoto. Il filtro seleziona la componente del campo elettrico lungo il suo asse.</p>':
+  '<p>Los vectores E⃗ y B⃗ son perpendiculares entre sí y a la dirección de propagación. Sus módulos cumplen |B⃗| = |E⃗|/c en el vacío. El filtro selecciona la componente del campo eléctrico a lo largo de su eje.</p>');
  const references=e.theory.filter(([title])=>title==='Research references');
  e.theory=[...theories[language][e.id],...(equations.length?[[language==='it'?'Equazioni':'Ecuaciones',equations.join('').replaceAll('<sub>in</sub>',language==='it'?'<sub>ing</sub>':'<sub>ent</sub>')
   .replace(/<sub>(upper|lower|photon|water|air|radiative|direct|star|column)<\/sub>/g,(_,word)=>{

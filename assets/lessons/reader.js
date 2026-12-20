@@ -1,4 +1,4 @@
-import {typesetStep,watchEquations} from './equations.js';
+import {typesetStep,watchEquations} from './equations.js?v=vectors1';
 // Add a reading path without replacing the simulation or its detailed reference.
 const find = s => document.querySelector(s);
 const words = {
@@ -73,6 +73,7 @@ function readingKey(lines,lang){
  const notes=[
   [/./,'Знак = означає, що вирази ліворуч і праворуч мають однакове значення. Якщо дві величини записано поряд, їх множимо. Наприклад, 2x = 2 × x.','Both sides of = give the same value. Multiply quantities written side by side, as in 2x = 2 × x.','I due lati di = hanno lo stesso valore. I simboli di quantità affiancati si moltiplicano, come in 2x = 2 × x.','Ambos lados de = tienen el mismo valor. Multiplica las cantidades escritas una junto a otra, como en 2x = 2 × x.'],
   [/[\/½]/,'Над рискою дробу пишемо те, що ділимо. Це чисельник. Під рискою пишемо те, на що ділимо. Це знаменник. Наприклад, 6/3 = 2.','Above the fraction bar is the number or expression you divide. This is the numerator. Below the bar is what you divide by. This is the denominator. For example, 6/3 = 2.','Sopra la linea di frazione scriviamo il numero o l’espressione da dividere. È il numeratore. Sotto la linea scriviamo ciò per cui dividiamo. È il denominatore. Per esempio, 6/3 = 2.','Encima de la barra de fracción escribimos el número o la expresión que dividimos. Es el numerador. Debajo escribimos la cantidad por la que dividimos. Es el denominador. Por ejemplo, 6/3 = 2.'],
+  [/⃗/,'Стрілка над літерою позначає *вектор*. Він має модуль і, якщо ненульовий, напрям. Довжина стрілки на рисунку в заданому масштабі показує *модуль* |v⃗|. Проєкція vₓ показує, як відбувається рух уздовж осі x. Знак мінус означає рух проти додатного напряму осі.','An arrow over a letter marks a *vector*. A nonzero vector has a direction. The length of its arrow, drawn to scale, gives its *magnitude* |v⃗|. The component vₓ is negative for motion opposite to the positive x direction.','La freccia sopra una lettera indica un *vettore*. Un vettore non nullo ha una direzione e un verso. La lunghezza della freccia in scala ne indica il *modulo* |v⃗|. La componente vₓ è negativa quando il moto è opposto al verso positivo dell’asse x.','Una flecha sobre una letra indica un *vector*. Un vector distinto de cero tiene dirección y sentido. La longitud de la flecha a escala representa su *módulo* |v⃗|. La componente vₓ es negativa si el movimiento se opone al sentido positivo del eje x.'],
   [/²|³|⁴/,'Маленька цифра вгорі вказує, скільки однакових множників узяти. Наприклад, 3² = 3 × 3 = 9.','A positive whole number written above a symbol tells you how many equal factors to multiply. For example, 3² = 3 × 3 = 9.','Il numero in alto conta i fattori uguali. Per esempio, 3² = 3 × 3 = 9.','El número de arriba cuenta los factores iguales. Por ejemplo, 3² = 3 × 3 = 9.'],
   [/√/,'Яке невід’ємне число, помножене саме на себе, дає 9? Відповідь 3 записують як √9 = 3. Це квадратний корінь.','Which nonnegative number times itself gives 9? The answer is 3. We write this square root as √9 = 3.','Quale numero non negativo moltiplicato per se stesso dà 9? La risposta è 3. Scriviamo questa radice quadrata come √9 = 3.','¿Qué número no negativo multiplicado por sí mismo da 9? Es 3. Escribimos esta raíz cuadrada como √9 = 3.'],
   [/Δ/,'Грецька літера Δ (дельта) позначає різницю. Якщо координата x змінилася з 2 до 5 м, то Δx = 5 м − 2 м = 3 м.','The Greek letter Δ (delta) marks a difference. If x changes from 2 to 5 m, then Δx = 5 m − 2 m = 3 m.','La lettera greca Δ (delta) indica una differenza. Se x passa da 2 a 5 m, Δx = 5 m − 2 m = 3 m.','La letra griega Δ (delta) indica una diferencia. Si x pasa de 2 a 5 m, Δx = 5 m − 2 m = 3 m.'],
@@ -139,7 +140,7 @@ async function sync(){
  const key=lang+'/'+id;
  if(!id||!anchor||!bar||gravity?.hidden||energy?.hidden){current=null;return}
  if(current===key&&chapter?.isConnected&&shortcut?.isConnected)return;
- if(!books.has(lang))books.set(lang,import('./'+lang+'.js?v=explanations2').then(m=>m.default));
+ if(!books.has(lang))books.set(lang,import('./'+lang+'.js?v=vectors1').then(m=>m.default));
  const book=await books.get(lang);
  if(request!==revision||!Object.hasOwn(book,id)||!anchor.isConnected||!bar.isConnected)return;
  chapter?.remove();shortcut?.remove();

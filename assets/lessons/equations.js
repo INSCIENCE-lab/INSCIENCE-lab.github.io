@@ -6,6 +6,7 @@ const supChars='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁱʲᵏᵐᵍ';
 const decode=(s,from,to)=>Array.from(s,c=>to[from.indexOf(c)]??c).join('');
 const isSlot=c=>c>='\ue000'&&c<='\uf8ff';
 const textOf=parts=>parts.map(p=>p.source).join('');
+const needsMath=/[\/½⃗]|_\{/u;
 const mathChar=String.raw`[A-Za-zΑ-ωℐℓℏṙṀ∞☉⊕⊥′″⃗̄\ue000-\uf8ff]`;
 const number=String.raw`\d`;
 const atom='(?:'+number+'|'+mathChar+'|°)+';
@@ -50,7 +51,7 @@ function parse(source,whole=false){
    if(!whole&&(units.test(plain.replace(/\^\{[^}]+\}|[²³⁻¹⁴]/gu,''))||/°\/\d/.test(plain)||
       /[A-Za-z]{5,}/.test(a+b)||/^0[1-9]$/.test(a)))continue;
    // Products with spaces and integrals in the theory pages.
-   const product=before.match(/(?:π[aDd]|v[\ue000-\uf8ff]*)?\s*sin\s+[\wΑ-ω\ue000-\uf8ff]+$|v[\ue000-\uf8ff]+\s+sin[\ue000-\uf8ff]$|[μM]\s+r⃗$|ρ[\ue000-\uf8ff]\s+C[\ue000-\uf8ff]\s+A\s+(?:[\ue000-\uf8ff]\s+)?v[⃗\ue000-\uf8ff]+$|A\s+r[\ue000-\uf8ff],a\s+exp[\ue000-\uf8ff]$/u);
+   const product=before.match(/(?:π[aDd]|v[\ue000-\uf8ff]*)?\s*sin\s+[\wΑ-ω\ue000-\uf8ff]+$|v[\ue000-\uf8ff]+\s+sin[\ue000-\uf8ff]$|[μM]\s+[\ue000-\uf8ff]$|ρ[\ue000-\uf8ff]\s+C[\ue000-\uf8ff]\s+A\s+(?:[\ue000-\uf8ff]\s+)?v?[\ue000-\uf8ff]+$|A\s+r[\ue000-\uf8ff],a\s+exp[\ue000-\uf8ff]$/u);
    if(product)a=product[0].trimStart();
 
    const start=before.length-a.length,end=s.length-after.length+b.length;
@@ -68,6 +69,7 @@ function parse(source,whole=false){
     return slot(sub?'sub':'sup',raw,{value});
    })
   .replace(/\d+(?:(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?|[.,]\d+)/gu,raw=>slot('number',raw))
+  .replace(/([A-Za-z0-9])⃗/gu,(raw,base)=>slot('vector',raw,{base}))
   .replace(/½/g,raw=>slot('fraction',raw,{top:expand('1'),bottom:expand('2')}))
   .replace(/\|([^|\s](?:[^|]*?[^|\s])?)\|/gu,(raw,body)=>slot('group',unpack(raw),{open:'|',close:'|',body:reduce(body)}));
  // Brackets keep a whole sum or product on the correct side of a fraction.
@@ -79,7 +81,7 @@ function parse(source,whole=false){
    open:pair[0],close:pair.at(-1),body:reduce(pair.slice(1,-1))
   }));
  }while(code!==prev);
- code=code.replace(/√([a-zA-ZΑ-ω0-9]+[\ue000-\uf8ff]*)/gu,(raw,body)=>slot('root',unpack(raw),{body:expand(body)}));
+ code=code.replace(/√(\d+|[a-zA-ZΑ-ω]+[\ue000-\uf8ff]*|[\ue000-\uf8ff]+)/gu,(raw,body)=>slot('root',unpack(raw),{body:expand(body)}));
  return reduce(code);
 }
 
@@ -103,7 +105,7 @@ function row(parts){
  const nodes=[];
  function script(kind,label){
   const base=nodes.pop()||m('mrow');
-  const arg=/^\d+$/.test(label)?m('mn',label):label.includes('/')?row(parse(label)):m('mtext',label);
+  const arg=/^\d+$/.test(label)?m('mn',label):label.includes('/')||/^\d*[xyzijkφ]$/u.test(label)?row(parse(label)):m('mrow',m('mtext',label));
   if(base.localName==='msub'&&kind==='sup')nodes.push(m('msubsup',...base.childNodes,arg));
   else if(base.localName==='msup'&&kind==='sub')nodes.push(m('msubsup',base.firstChild,arg,base.lastChild));
   else nodes.push(m('m'+kind,base,arg));
@@ -114,12 +116,25 @@ function row(parts){
   else if(type==='root')nodes.push(m('msqrt',row(part.body)));
   else if(type==='group')nodes.push(m('mrow',m('mo',part.open),row(part.body),m('mo',part.close)));
   else if(type==='sub'||type==='sup')script(type,part.value);
+  else if(type==='vector'){
+   const arrow=m('mo','→');
+   arrow.setAttribute('stretchy','false');
+   arrow.style.fontSize='.67em';
+   const mark=m('mover',part.base==='0'?m('mn','0'):variable(part.base),arrow);
+   mark.setAttribute('accent','true');
+   nodes.push(mark);
+  }
   else if(type==='number')nodes.push(m('mn',source.replace(/\s/g,'\u2009')));
   else for(const token of source.match(/arcsin|sin|cos|exp|ln|eV|еВ|нм|nm|год|хв|км|km|см|\d+|\S/gu)||[]){
    if(/^\d+$/.test(token))nodes.push(m('mn',token));
    else if(/^(еВ|eV|нм|nm|год|хв|км|km|см)$/.test(token))nodes.push(m('mtext','\u2009'+token));
    else if(token==='↑'||token==='⊕'||token==='☉')script('sub',token);
-   else if(token==='⃗'||token==='̄')nodes.push(m('mover',nodes.pop()||m('mrow'),m('mo',token==='⃗'?'→':'¯')));
+   else if(token==='⃗'||token==='̄'){
+    const accent=m('mo',token==='⃗'?'→':'¯');
+    const marked=m('mover',nodes.pop()||m('mrow'),accent);
+    marked.setAttribute('accent','true');
+    nodes.push(marked);
+   }
    else if(/[\p{L}ℓℏℐ]/u.test(token))nodes.push(variable(token));
    else nodes.push(m('mo',token));
   }
@@ -138,7 +153,11 @@ function containsFraction(item){
 function mixed(el,parts){
  for(let i=0;i<parts.length;i++){
   const item=parts[i];
-  if(item.type==='fraction'||(item.type==='root'&&containsFraction(item))){
+  if(item.type==='vector'){
+   const expr=[item];
+   while(['sub','sup'].includes(parts[i+1]?.type))expr.push(parts[++i]);
+   el.append(equation(expr));
+  }else if(item.type==='fraction'||item.type==='root'){
    el.append(equation([item]));
   }else if(item.type==='group'){
    if(item.body.length===1&&item.body[0].type==='fraction'&&parts[i+1]?.type==='sup'){
@@ -169,9 +188,9 @@ function linear(node){
 const saved=new WeakMap();
 function formatRun(nodes){
  const s=nodes.map(linear).join('');
- if(!/[\/½]/u.test(s)||/[\ue000-\uf8ff]/u.test(s))return;
+ if(!needsMath.test(s)||/[\ue000-\uf8ff]/u.test(s))return;
  const parts=parse(s);
- if(!parts.some(containsFraction)||textOf(parts)!==s)return;
+ if(textOf(parts)!==s||(!/[⃗]|_\{/u.test(s)&&!parts.some(containsFraction)))return;
  const box=document.createElement('span');
  box.className='lab-typeset';
  box.dataset.brandManaged='';
@@ -191,11 +210,11 @@ function formatElement(el){
 }
 const regions=[
  '.disk-info p','#comparison th','#sourceList p','#timelineValue',
- '.lesson-reader p','#theoryContent','#worked','.theoryarticle','.theoryaside','.topic-equations',
+ '.lesson-reader p','.lesson-reader h2','#theoryContent','#worked','.theoryarticle','.theoryaside','.topic-equations',
  '.theory-grid','.model-list','.topic-equation','.intro-formula','.sat-theory','.transfer-theory',
  '.black-hole-guide','.gp-theory-block','#procedure','#gp-procedure','.geometry-learning',
  '.energy-theory','.intro-prose','.theorycard','.formula','.investigate','.stagefoot',
- '.metric label','.metric span','.map-clock strong','.clock-dashboard','.scene-caption',
+ '.topic-layout','.topic-details','.topic-symbols','.theory-intro','.metric label','.metric span','.map-clock strong','.clock-dashboard','.scene-caption',
  '#sceneNote','#cubeGainWrap','#live>span','.field label','.control-heading','.param-head label'
 ].join(',');
 const ignore='math,svg,button,a,code,pre,script,style,canvas,select,textarea,.lab-typeset,.lesson-math,.mathfrac';
@@ -204,7 +223,7 @@ function typesetRegion(root){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const parents=new Set();
  for(let n=walker.nextNode();n;n=walker.nextNode()){
-  if(!/[\/½]/u.test(n.data))continue;
+  if(!needsMath.test(n.data))continue;
   let p=n.parentElement;
   if(p.closest(ignore))continue;
   if(p.matches('sub,sup'))p=p.parentElement;
@@ -241,13 +260,13 @@ export function watchEquations(){
    const el=change.target.nodeType===3?change.target.parentElement:change.target;
    if(el.namespaceURI!=='http://www.w3.org/1999/xhtml'||el.closest(ignore))continue;
    if(change.type==='characterData'){
-    if(/[\/½]/u.test(change.target.data)&&el.closest(regions))request(el.closest(regions));
+    if(needsMath.test(change.target.data)&&el.closest(regions))request(el.closest(regions));
     continue;
    }
    for(const n of change.addedNodes){
     if(!n.isConnected||n.nodeType===8||n.matches?.(ignore))continue;
     if(n.nodeType===3){
-     if(/[\/½]/u.test(n.data)&&el.closest(regions))request(el.closest(regions));
+     if(needsMath.test(n.data)&&el.closest(regions))request(el.closest(regions));
     }else if(n.nodeType===1&&n.namespaceURI==='http://www.w3.org/1999/xhtml'){
      const parent=n.closest(regions);
      if(parent)request(parent);

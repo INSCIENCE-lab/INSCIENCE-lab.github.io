@@ -74,8 +74,8 @@ button.lesson-jump,.lab-switches button.lesson-jump{background:none;border:0;tex
 @media(max-width:640px){
   .lesson-math{flex-direction:column;align-items:flex-start}
   /* Some math fonts extend below the measured box of a denominator. */
-  .lesson-math>span{overflow:auto hidden;padding-block:.55em;margin-block:-.32em}
-  .lesson-math>span+span{border:0;padding-inline-start:0}
+  .lesson-math>span{overflow:auto hidden;padding:.55em .45em;margin:-.32em -.45em}
+  .lesson-math>span+span{border:0;padding-inline-start:.45em}
   .lesson-end{grid-template-columns:minmax(0,1fr);gap:.5rem}
   .lesson-end a{grid-column:1}
 }
@@ -90,7 +90,6 @@ body math.lab-equation mtext{font-family:system-ui,sans-serif}
 body :is(.eq,.formula,.intro-formula,.topic-equation,.sat-formula,.transfer-formula,#worked,.theory-grid) math.lab-equation{
   font-size:1.08em;margin-block:.2em
 }
-body math.lab-equation :is(msub,msup,msubsup)>mtext{font-size:.72em}
 .lesson-reader .lesson-math math.lab-equation{font-size:1.16em;margin:0}
 #gravity-projectile-stable .gp-math-line math{width:max-content;min-width:100%}
 @media(max-width:360px){
