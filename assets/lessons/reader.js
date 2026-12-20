@@ -131,9 +131,30 @@ function write(id,lang,content,anchor,bar){
  else anchor.before(section);
  bar.append(shortcut);
 }
+// Keep the testing notice under the header, even on experiment routes
+// where the feedback button moves to the controls.
+const notice=document.createElement('span');
+notice.className='lab-notice';
+notice.dataset.brandManaged='';
+const testing={
+ uk:'Лабораторія працює в тестовому режимі',
+ en:'The lab is in beta',
+ it:'Il laboratorio è in fase di prova',
+ es:'El laboratorio está en fase de pruebas'
+};
+function updateNotice(lang){
+ const header=find('body > header');
+ if(!header)return;
+ const strip=find('body > header + .feedback-strip');
+ if(notice.textContent!==testing[lang])notice.textContent=testing[lang];
+ if(strip){
+  if(notice.parentElement!==strip)strip.prepend(notice);
+ }else if(header.nextElementSibling!==notice)header.after(notice);
+}
 async function sync(){
  const request=++revision;
  const lang=Object.hasOwn(words,document.documentElement.lang)?document.documentElement.lang:'uk';
+ updateNotice(lang);
  const id=sunset?'sunset':gravity||energy?new URLSearchParams(location.search).get('experiment'):location.hash.match(/^#lab\/(\w+)/)?.[1]||find('#calculations [data-lesson]')?.dataset.lesson;
  const anchor=sunset?find('#why'):gravity?find(({satellite:'#satelliteTheory',transfer:'#transferTheory',projectile:'#projectileTheory'})[id]||'#standardExperiment .lab-procedure'):energy?find('#laboratory .investigate'):find('#calculations');
  const bar=sunset?find('#simulation'):find('.lab-switches');
@@ -155,6 +176,7 @@ const observer=new MutationObserver(schedule);
 for(const el of [gravity,energy,find('#main'),find('#projectileHost'),find('#satelliteHost'),find('#transferHost'),find('#labTitle'),find('#experimentTitle')]){
  if(el)observer.observe(el,{childList:true,attributes:true,attributeFilter:['hidden']});
 }
+observer.observe(document.body,{childList:true});
 observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 document.addEventListener('click',schedule,true);
 window.addEventListener('hashchange',schedule);
