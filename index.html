@@ -9,7 +9,12 @@
 
 <meta name="author" content="Olena Kompaniiets">
 <script src="seo.js?v=light1"></script>
-<link rel="stylesheet" href="assets/brand.css?v=layout2"><script src="assets/brand.js?v=mao2" defer></script><link rel="preload" href="assets/namu-1850.otf" as="font" type="font/otf" crossorigin><link rel="preload" href="assets/adlib.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/assets/reading.css?v=1"><script src="/assets/feedback.js?v=1" defer></script></head>
+<link rel="stylesheet" href="assets/brand.css?v=layout2"><script src="assets/brand.js?v=mao2" defer></script><link rel="preload" href="assets/namu-1850.otf" as="font" type="font/otf" crossorigin><link rel="preload" href="assets/adlib.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/assets/reading.css?v=1"><script src="/assets/feedback.js?v=1" defer></script><style>
+#lightLink .lab-visual{background:#090e1c;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#lightLink .visual-label{position:static;margin:21px clamp(20px,2vw,27px) 0}
+#light-prism-cover{display:block;min-height:0;min-width:0;width:100%;height:100%;object-fit:contain}
+#lightLink .visual-index{position:static;justify-self:end;margin:0 23px 18px}
+</style><script type="module" src="./light/prism-preview.js?v=1"></script></head>
 <body>
 <a class="skip" href="#labs" data-t="skip">До лабораторій</a>
 <div class="page">
@@ -57,7 +62,7 @@
 <text data-energy-symbol="Eп + Eк + ΔU = const" x="38" y="252" fill="#C7B2D8" font-family="NAMU, monospace" font-size="12">Eп + Eк + ΔU = const</text></svg><span class="visual-index" data-t="energyIndex">02 / ЕНЕРГІЯ</span></div>
 <div class="lab-body"><div class="lab-meta"><span data-t="energyMeta">05 дослідів</span><span>UA / EN / IT / ES</span></div><div class="card-title"><h3 data-t="energyName">Енергія</h3><span class="arrow" aria-hidden="true">↗</span></div><p class="lab-topic" data-t="energyTopic">Змінює форму. Не зникає.</p><p class="lab-desc" data-t="energyDesc">Запусти маятник, розтягни пружину або ввімкни лампу. Простеж, як енергія переходить з одного виду в інший.</p><span class="card-action" data-t="open">Відкрити лабораторію</span></div></a>
 <a class="lab-card light" id="lightLink" href="./light/">
-<div class="lab-visual"><span class="visual-label" data-t="lightVisual">ХВИЛІ, ФОТОНИ ТА КОЛЬОРИ</span><svg viewBox="0 0 560 270" aria-hidden="true"><defs><linearGradient id="lightSpectrum"><stop stop-color="#835aff"/><stop offset=".2" stop-color="#267fff"/><stop offset=".4" stop-color="#6de6ce"/><stop offset=".6" stop-color="#a4ed6e"/><stop offset=".8" stop-color="#ffe084"/><stop offset="1" stop-color="#ff7057"/></linearGradient></defs><path d="M65 135H232" stroke="#fff" stroke-width="4"/><path d="M262 55L180 218H345Z" fill="#ff4e291a" stroke="#FFB19D" stroke-width="2"/><path d="M232 135L300 137L495 168" fill="none" stroke="#ff7057" stroke-width="3"/><path d="M232 135L300 140L495 181" fill="none" stroke="#ffca77" stroke-width="3"/><path d="M232 135L300 143L495 194" fill="none" stroke="#a4ed6e" stroke-width="3"/><path d="M232 135L300 146L495 207" fill="none" stroke="#6de6ce" stroke-width="3"/><path d="M232 135L300 149L495 220" fill="none" stroke="#267fff" stroke-width="3"/><path d="M232 135L300 152L495 233" fill="none" stroke="#835aff" stroke-width="3"/><rect x="66" y="246" width="428" height="3" fill="url(#lightSpectrum)"/></svg><span class="visual-index" data-t="lightIndex">03 / СВІТЛО</span></div>
+<div class="lab-visual"><span class="visual-label" data-t="lightVisual">ХВИЛІ, ФОТОНИ ТА КОЛЬОРИ</span><canvas id="light-prism-cover" width="1260" height="600" aria-hidden="true"></canvas><span class="visual-index" data-t="lightIndex">03 / СВІТЛО</span></div>
 <div class="lab-body"><div class="lab-meta"><span data-t="lightMeta">11 дослідів</span><span data-t="lightLanguage">UA / EN / IT / ES</span></div><div class="card-title"><h3 data-t="lightName">Світло</h3><span class="arrow" aria-hidden="true">↗</span></div><p class="lab-topic" data-t="lightTopic">Хвилі, фотони, спектри</p><p class="lab-desc" data-t="lightDesc">Інтерференція, поляризація, атоми й молекули. Досліджуй походження кольорів неба та зір.</p><span class="card-action" data-t="open">Відкрити лабораторію</span></div></a>
 </div>
 </section>

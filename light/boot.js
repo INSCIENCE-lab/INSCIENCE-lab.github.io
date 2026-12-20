@@ -18,7 +18,7 @@ if(language!=='uk'){
 }
 document.querySelector('link[rel=canonical]').href='https://inscience-lab.github.io/light/?lang='+language;
 if(language==='it'||language==='es'){const {installLanguage}=await import('./romance.js?v=models1');installLanguage(language);}
-await import(language!=='uk'?'./app-en.js?v=models1':'./app.js?v=models1');
+await import(language!=='uk'?'./app-en.js?v=preview1':'./app.js?v=preview1');
 
 document.getElementById('lightLoading')?.remove();
 }
