@@ -150,7 +150,7 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
 .method p{margin-top:9px}
 .method a{color:#0645be}
 .page-foot{margin-top:27px;border-top:1px solid var(--line);padding:16px 0 22px;color:var(--muted);font-size:.9rem}
-.page-foot .wrap{display:flex;justify-content:space-between;gap:10px}
+.page-foot .wrap[data-inscience-credit]{display:block;line-height:1.65;margin-bottom:1rem}.page-foot [data-inscience-credit] a{text-decoration:underline}.page-foot .wrap{display:flex;justify-content:space-between;gap:10px}
 .script-note{padding:10px 20px;color:#842a17}
 .sr-only,.skip:not(:focus){position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{display:block;padding:8px 12px;background:white}
@@ -259,7 +259,7 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
  .controls .presets button{font-size:.9rem}
 }
 </style>
-<link rel="stylesheet" href="/assets/reading.css?v=1"><script src="/assets/feedback.js?v=1" defer></script></head>
+<link rel="stylesheet" href="/assets/reading.css?v=1"><script src="/assets/feedback.js?v=1" defer></script><script defer src="/assets/brand.js?v=mao1"></script></head>
 <body>
 <a class="skip" href="#simulation">До симуляції</a>
 <header class="top">
@@ -504,7 +504,7 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
     </details>
   </section>
 </main>
-<footer class="page-foot"><div class="wrap"><span>INSCIENCE Lab · Science Kids</span><a href="#top">На початок</a></div></footer>
+<footer class="page-foot"><p class="wrap" data-inscience-credit data-brand-managed>Створено астрофізикинею <a href="https://www.mao.kiev.ua/index.php/ua/" target="_blank" rel="noopener"><strong>Головної астрономічної обсерваторії Національної академії наук України</strong></a> та освітньою координаторкою <a href="https://www.instagram.com/inscience.io/" target="_blank" rel="noopener"><strong>INSCIENCE</strong></a> <strong>Оленою Компанієць</strong><br>за допомогою GPT-6 Astra та Sol.</p><div class="wrap"><span>INSCIENCE Lab · Science Kids</span><a href="#top">На початок</a></div></footer>
 <noscript><p class="script-note">Увімкни JavaScript у браузері, щоб користуватися симуляцією.</p></noscript>
 <script>
 'use strict';
