@@ -33,7 +33,7 @@
    }
   }
   const [title,catalog,options,show,hide]=words();
-  for(const button of bar.children){
+  for(const button of bar.querySelectorAll('button[data-panel]')){
    const key=button.dataset.panel,open=!root.classList.contains('fold-'+key);
    const label=key==='catalog'?catalog:options;
    button.setAttribute('aria-expanded',String(open));

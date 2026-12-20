@@ -1,0 +1,12 @@
+.feedback-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;padding:.5rem 1rem;font:1rem/1.45 NAMU,sans-serif}
+.feedback-strip span{color:#293e70}
+.feedback-strip button,.lab-switches .feedback-strip button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.65rem;min-height:44px;padding:.45rem .9rem}
+.feedback-strip button:hover,.feedback-strip button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.lab-switches .feedback-strip{margin-inline-start:auto;padding:0}
+#simulation .feedback-strip{display:inline-flex;padding:0;margin:0 0 12px .5rem}
+@media(max-width:540px){.lab-switches .feedback-strip{margin:0;font-size:.9rem}#simulation .feedback-strip{margin-left:0}}
+.inscience-network a.inscience-home,.system-picture .system-boundary span,.system-picture span.exchange,.map-clock span,.map-legend span,.time-bounds span,.city-list-head span,.control-heading .text-button,.selected-card .text-button,.section-head .timezone,.city-row .city-state,#lab .metric span{font-size:.875rem}
+#energyGraph{overflow-x:auto}
+#energyGraph svg#chart{min-width:570px}
+#energyGraph #chart text{font-size:15px;fill:#624a75}
+.lab-visual svg text:not([font-size="74"]){font-size:15px}
