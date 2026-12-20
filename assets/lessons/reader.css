@@ -31,12 +31,14 @@ body main .lesson-reader p:not([class]){
 .lesson-step>span,.lesson-question>strong{display:block;font:500 1.0625rem/1.4 NAMU,sans-serif}
 .lesson-step>span{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase}
 .lesson-math{
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1rem;
-  margin:.5rem 0 .7rem;font:500 clamp(1.1875rem,1rem + .6vw,1.5rem)/1.4 var(--prose);
+  display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.3rem;
+  margin:.7rem 0 .9rem;font:500 clamp(1.1875rem,1rem + .6vw,1.5rem)/normal var(--prose);
   font-variant-numeric:tabular-nums
 }
-.lesson-math>span{min-width:0;max-width:100%;text-wrap:balance}
-.lesson-math>span+span{border-inline-start:2px solid var(--rule);padding-inline-start:1rem}
+.lesson-math>span{
+  display:flex;align-items:center;min-width:0;max-width:100%;overflow-x:auto;padding-block:.16rem
+}
+.lesson-math>span+span{border-inline-start:2px solid var(--rule);padding-inline-start:1.3rem}
 .lesson-reader .lesson-question{
   background:transparent;border:1px solid var(--rule);padding-inline:calc(var(--inset) - 1px);padding-bottom:.4rem
 }
@@ -71,7 +73,24 @@ button.lesson-jump,.lab-switches button.lesson-jump{background:none;border:0;tex
 .lesson-reader :focus-visible,button.lesson-jump:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:640px){
   .lesson-math{flex-direction:column;align-items:flex-start}
-  .lesson-math>span+span{border:0;padding:0}
+  .lesson-math>span+span{border:0;padding-inline-start:0}
   .lesson-end{grid-template-columns:minmax(0,1fr);gap:.5rem}
   .lesson-end a{grid-column:1}
+}
+
+/* Native math stays sharp on zoom and exposes the fraction structure to assistive technology. */
+body math.lab-equation{
+  font-family:math,"Cambria Math","Latin Modern Math","STIX Two Math","DejaVu Math TeX Gyre",serif;
+  font-size:1em;font-weight:400;font-style:normal;line-height:normal;math-style:normal;margin-block:.12em;
+  letter-spacing:normal;color:inherit;text-transform:none;vertical-align:baseline
+}
+body math.lab-equation mtext{font-family:system-ui,sans-serif}
+body :is(.eq,.formula,.intro-formula,.topic-equation,.sat-formula,.transfer-formula,#worked,.theory-grid) math.lab-equation{
+  font-size:1.08em;margin-block:.2em
+}
+body math.lab-equation :is(msub,msup,msubsup)>mtext{font-size:.72em}
+.lesson-reader .lesson-math math.lab-equation{font-size:1.16em;margin:0}
+#gravity-projectile-stable .gp-math-line math{width:max-content;min-width:100%}
+@media(max-width:360px){
+  .lesson-reader .lesson-math math.lab-equation{font-size:1.03em}
 }

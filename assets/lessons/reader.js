@@ -1,3 +1,4 @@
+import {typesetStep,watchEquations} from './equations.js';
 // Add a reading path without replacing the simulation or its detailed reference.
 const find = s => document.querySelector(s);
 const words = {
@@ -70,7 +71,8 @@ function readingKey(lines,lang){
  const help=node('details','','lesson-key');
  help.append(node('summary',['Як читати ці формули?','How do I read these equations?','Come si leggono queste formule?','¿Cómo se leen estas fórmulas?'][index]));
  const notes=[
-  [/./,'Знак = означає, що вирази ліворуч і праворуч мають однакове значення. Риска / означає ділення. Якщо дві величини записано поряд, їх множимо. Наприклад, 2x = 2 × x.','Both sides of = give the same value. A slash / means division. Multiply quantities written side by side, as in 2x = 2 × x.','I due lati di = hanno lo stesso valore. La barra / indica la divisione. I simboli di quantità affiancati si moltiplicano, come in 2x = 2 × x.','Ambos lados de = tienen el mismo valor. La barra / indica división. Multiplica las cantidades escritas una junto a otra, como en 2x = 2 × x.'],
+  [/./,'Знак = означає, що вирази ліворуч і праворуч мають однакове значення. Якщо дві величини записано поряд, їх множимо. Наприклад, 2x = 2 × x.','Both sides of = give the same value. Multiply quantities written side by side, as in 2x = 2 × x.','I due lati di = hanno lo stesso valore. I simboli di quantità affiancati si moltiplicano, come in 2x = 2 × x.','Ambos lados de = tienen el mismo valor. Multiplica las cantidades escritas una junto a otra, como en 2x = 2 × x.'],
+  [/[\/½]/,'Над рискою дробу пишемо те, що ділимо. Це чисельник. Під рискою пишемо те, на що ділимо. Це знаменник. Наприклад, 6/3 = 2.','Above the fraction bar is the number or expression you divide. This is the numerator. Below the bar is what you divide by. This is the denominator. For example, 6/3 = 2.','Sopra la linea di frazione scriviamo il numero o l’espressione da dividere. È il numeratore. Sotto la linea scriviamo ciò per cui dividiamo. È il denominatore. Per esempio, 6/3 = 2.','Encima de la barra de fracción escribimos el número o la expresión que dividimos. Es el numerador. Debajo escribimos la cantidad por la que dividimos. Es el denominador. Por ejemplo, 6/3 = 2.'],
   [/²|³|⁴/,'Маленька цифра вгорі вказує, скільки однакових множників узяти. Наприклад, 3² = 3 × 3 = 9.','A positive whole number written above a symbol tells you how many equal factors to multiply. For example, 3² = 3 × 3 = 9.','Il numero in alto conta i fattori uguali. Per esempio, 3² = 3 × 3 = 9.','El número de arriba cuenta los factores iguales. Por ejemplo, 3² = 3 × 3 = 9.'],
   [/√/,'Яке невід’ємне число, помножене саме на себе, дає 9? Відповідь 3 записують як √9 = 3. Це квадратний корінь.','Which nonnegative number times itself gives 9? The answer is 3. We write this square root as √9 = 3.','Quale numero non negativo moltiplicato per se stesso dà 9? La risposta è 3. Scriviamo questa radice quadrata come √9 = 3.','¿Qué número no negativo multiplicado por sí mismo da 9? Es 3. Escribimos esta raíz cuadrada como √9 = 3.'],
   [/Δ/,'Грецька літера Δ (дельта) позначає різницю. Якщо координата x змінилася з 2 до 5 м, то Δx = 5 м − 2 м = 3 м.','The Greek letter Δ (delta) marks a difference. If x changes from 2 to 5 m, then Δx = 5 m − 2 m = 3 m.','La lettera greca Δ (delta) indica una differenza. Se x passa da 2 a 5 m, Δx = 5 m − 2 m = 3 m.','La letra griega Δ (delta) indica una diferencia. Si x pasa de 2 a 5 m, Δx = 5 m − 2 m = 3 m.'],
@@ -103,6 +105,7 @@ function write(id,lang,content,anchor,bar){
    const formula=node('div','','lesson-math');
    for(const term of line.slice(1).replace(/ +· +/g,'   ').replace(/ +→ +/g,'   → ').split(/\s{3,}/)){
     const item=node('span',term);
+    typesetStep(item);
     formula.append(item);
    }
    box.append(formula,node('p',lines[++n]));
@@ -156,3 +159,5 @@ document.addEventListener('click',schedule,true);
 window.addEventListener('hashchange',schedule);
 window.addEventListener('popstate',schedule);
 schedule();
+
+watchEquations();
