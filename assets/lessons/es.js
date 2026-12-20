@@ -1,0 +1,251 @@
+export default {
+  "surface": [
+    "¿Qué marcaría una báscula en un ascensor en caída libre?",
+    "Cuando te subes a una báscula, comprimes un poco su mecanismo. La fuerza con que aprietas la plataforma es tu *peso aparente*. Si la plataforma cae contigo, dejas de apretarla aunque la Tierra siga atrayéndote.",
+    "=g = GM / (R + h)²",
+    "Suma la altura h al radio terrestre R para medir la distancia al centro. M es la masa de la Tierra y G la constante de gravitación. El resultado g indica cuánto aumenta cada segundo la rapidez de caída si despreciamos el aire.",
+    "=F = mg     ·     N − mg = ma",
+    "Multiplica g por tu masa m para hallar la fuerza de gravedad F. La plataforma te empuja hacia arriba con una fuerza N. La diferencia entre N y mg determina tu aceleración a. En reposo N = mg. En caída libre N = 0.",
+    ">¿Qué se duplica al cambiar la masa de 50 a 100 kg a la misma altura?",
+    "Cerca del suelo la atracción pasa de unos 491 a 982 N. Como la masa también se duplica, la aceleración F/m sigue igual. Ambos cuerpos caen juntos."
+  ],
+  "binary": [
+    "¿Alrededor de qué giran dos estrellas?",
+    "En un balancín, quien pesa el doble se sienta a la mitad de distancia del apoyo. Dos estrellas también tienen un punto de equilibrio, el *centro de masas*. Las dos giran a su alrededor.",
+    "=m₁r₁ = m₂r₂     ·     r₁ + r₂ = d",
+    "Los números 1 y 2 distinguen las estrellas. Multiplica cada masa m por su distancia r al punto de equilibrio. Los productos son iguales y las distancias suman la separación d.",
+    "=v² = G(m₁ + m₂) / d     ·     T = 2πd / v",
+    "En una órbita circular la gravedad fija la rapidez relativa v. G es la constante de gravitación. Divide la longitud de una circunferencia de radio d por v para hallar lo que dura una vuelta, el *periodo* T.",
+    ">Elige una y dos masas solares, una unidad astronómica de separación y velocidad circular. ¿Dónde queda el centro?",
+    "A un tercio de la separación desde la estrella más masiva. La más ligera recorre el doble de camino en el mismo tiempo, así que se mueve el doble de rápido."
+  ],
+  "jump": [
+    "¿Se apaga la gravedad en lo alto del salto?",
+    "Detén una grabación justo cuando alcanzas la altura máxima. Tu velocidad vertical es cero por un instante. La gravedad sigue cambiándola y empiezas a bajar. Ese cambio de velocidad por unidad de tiempo es la *aceleración*.",
+    "=v = v₀ − gt     ·     t↑ = v₀ / g",
+    "Sales con velocidad v₀. Después de t segundos has perdido gt de velocidad ascendente. Para saber cuánto dura la subida, iguala v a cero y divide v₀ por la aceleración gravitatoria g.",
+    "=h = (v₀ / 2)t↑ = v₀² / (2g)",
+    "Como la velocidad disminuye de manera uniforme hasta cero, su valor medio es v₀/2. Multiplícalo por el tiempo de subida para obtener la altura h. Comparamos saltos con la misma velocidad inicial y sin aire.",
+    ">Si saltas medio metro en la Tierra, ¿superarás un metro en Marte?",
+    "Sí. Sales a unos 3,13 m/s. En Marte el modelo da g ≈ 3,73 m/s² y alcanzas unos 1,32 m. En los planetas gigantes dibujamos un nivel de referencia porque carecen de suelo sólido accesible."
+  ],
+  "projectile": [
+    "¿Se detiene la pelota en lo alto de su trayectoria?",
+    "Imagina su sombra con el Sol justo encima. La sombra avanza incluso cuando la pelota deja de subir. Así separamos el movimiento en dos *componentes*, horizontal y vertical.",
+    "=v₀ₓ = v₀ cos α     ·     v₀ᵧ = v₀ sin α",
+    "Dibuja una flecha de longitud v₀ inclinada un ángulo α sobre la horizontal. El coseno y el seno indican qué fracción de esa longitud corresponde a la base y a la altura del triángulo.",
+    "=x = v₀ₓt     ·     y = h₀ + v₀ᵧt − gt²/2",
+    "Sin aire la distancia horizontal x aumenta uniformemente con el tiempo t. Para hallar la altura y suma a la altura inicial h₀ lo que subiría sin gravedad y resta lo que cae debido a la aceleración g.",
+    ">Lanza a 20 m/s y 45°. ¿Qué rapidez tiene la pelota en el punto más alto?",
+    "Ambas componentes empiezan en unos 14,1 m/s. Arriba solo queda la horizontal. La pelota sigue avanzando a 14,1 m/s."
+  ],
+  "satellite": [
+    "¿Cómo caer sin tocar el suelo?",
+    "Imagina que lanzas una pelota tan rápido que la superficie de la Tierra se curva bajo ella justo lo que cae. Su distancia al centro se mantiene. Has conseguido una *órbita circular*.",
+    "=v²/r = GM/r²     →     vₖ = √(GM/r)",
+    "Para curvar la trayectoria con rapidez v y radio r hace falta una aceleración v²/r. La proporciona la Tierra de masa M. G es la constante de gravitación. Iguala las aceleraciones y toma la raíz para hallar la rapidez circular.",
+    "=ε = v²/2 − GM/r     ·     v₂ = √2 vₖ",
+    "Por cada kilogramo suma la energía de movimiento y la gravitatoria, que tomamos igual a cero en el infinito. Si la suma ε llega a cero, el satélite puede alejarse sin volver. La rapidez mínima v₂ se llama *velocidad de escape*.",
+    ">Sin atmósfera y a 250 km de altura, compara 7,76, 9 y 11 km/s. ¿Qué cambia?",
+    "Primero verás casi un círculo y luego una elipse alargada. A 11 km/s superas por poco el límite de unos 10,97 km/s. Con aire, la resistencia puede quitar energía al satélite."
+  ],
+  "transfer": [
+    "¿Hacia dónde conviene apuntar para llegar a Marte?",
+    "Al pasar una pelota a alguien que corre, apuntas adonde estará cuando llegue. Marte también avanza. Una ruta posible recorre media elipse que toca las dos órbitas circulares sin cruzarlas. Es la *transferencia de Hohmann*.",
+    "=a = (r₁ + r₂)/2     ·     t = π√(a³/μ)",
+    "El promedio de los radios orbitales r₁ y r₂ da la mitad del eje más largo de la elipse, el semieje mayor a. Con μ igual a la constante gravitatoria por la masa solar, la tercera ley de Kepler da el tiempo t de media vuelta.",
+    "=v² = μ(2/r − 1/a)     ·     Eₖ = mv²/2",
+    "A distancia r del Sol la primera expresión da la rapidez v en la elipse. La segunda da la energía de movimiento de una masa m. Sumando los cambios de velocidad que deben aportar los motores obtienes el Δv total en m/s. Para calcular el combustible hace falta conocer también el motor.",
+    ">¿Por qué puedes fallar si apuntas a la posición actual de Marte?",
+    "El viaje ideal dura unos 259 días. Marte avanza unos 136°, así que debe empezar unos 44° por delante de la Tierra. Pasar cerca de un planeta en movimiento permite cambiar de dirección e intercambiar energía con él. Eso es una *asistencia gravitatoria*."
+  ],
+  "pn": [
+    "¿Por qué la órbita dibuja pétalos?",
+    "Marca el punto de máximo acercamiento en cada vuelta. Si las marcas se desplazan, el eje de la elipse está girando. Ese giro lento se llama *precesión del periastro*.",
+    "=r_g = GM/c²     ·     ε = r_g/r",
+    "Convierte la masa total M en una longitud r_g usando la constante gravitatoria G y la velocidad de la luz c. Al dividir por la separación r obtienes un número sin unidades ε. Cuando es pequeño y las velocidades son bajas frente a c, podemos añadir correcciones al movimiento de Newton.",
+    "=Δφ ≈ 6πr_g / [a(1 − e²)]",
+    "Δφ es el giro en radianes por vuelta con la primera corrección relativista. El semieje mayor a mide el tamaño de la órbita y la excentricidad e indica cuánto se alarga. Esta aproximación supone gravedad débil y desprecia la energía que se llevan las ondas gravitatorias.",
+    ">Con factor de velocidad 0,85, compara separaciones iniciales de 250 y 1000 radios gravitatorios. ¿Dónde gira más el eje?",
+    "A 250. Con una forma parecida, el semieje es unas cuatro veces menor y el giro por vuelta unas cuatro veces mayor. Compara el mismo número de vueltas sin mover la cámara."
+  ],
+  "schwarzschild": [
+    "¿Qué hace girar una nave con los motores apagados?",
+    "Suelta un lápiz en una nave en caída libre. Flota a tu lado aunque desde lejos se vea que la nave gira. En el espacio y el tiempo curvados por la masa, el camino de un objeto que cae libremente se llama *geodésica*. Aquí el agujero negro no gira.",
+    "=r_g = GM/c²     ·     R = r/r_g",
+    "Con la constante gravitatoria G, la masa M y la velocidad de la luz c se forma una longitud, el radio gravitatorio r_g. R indica cuántas de esas unidades contiene el radio r. En R = 2 está el horizonte, la frontera desde cuyo interior ni la luz puede salir.",
+    "=vₖ/c = 1/√(R − 2)     ·     vφ = f vₖ",
+    "Un observador que se mantiene a ese radio mide la rapidez circular en fracciones de c. Multiplícala por f para obtener la componente tangencial vφ. La radial indica acercamiento o alejamiento. Las órbitas circulares son estables para R mayor que 6.",
+    ">En R = 12 y con velocidad radial nula, ¿qué cambia al bajar f de 1 a 0,9?",
+    "Para el círculo hacen falta unos 0,316 c. Con f = 0,9 la nave sale a 0,285 c y cae hacia el horizonte. Prueba f = 0,95. El radio disminuye hasta unos 8,46 radios gravitatorios y después aumenta. Observa el tiempo suficiente para distinguir los dos casos."
+  ],
+  "lens": [
+    "¿Cómo se desvía la luz si no tiene masa?",
+    "Envía rayos paralelos a ambos lados de un agujero negro. Cada uno sigue un camino marcado por la geometría del espacio y del tiempo. Una fuente distante puede parecer desplazada o incluso producir varias imágenes. Es el efecto de *lente gravitatoria*.",
+    "=r_g = GM/c²     ·     α ≈ 4r_g/b",
+    "Prolonga la dirección inicial en línea recta. La distancia de esa recta al centro es el parámetro de impacto b. La masa M, la constante G y la velocidad de la luz c determinan la longitud r_g. Solo para b mucho mayor que r_g el ángulo α en radianes es aproximadamente inversamente proporcional a b.",
+    "=bcrit = 3√3 r_g ≈ 5,196 r_g",
+    "Cerca de un agujero negro sin rotación necesitamos el cálculo completo. Para luz que llega de lejos, el valor crítico separa la captura del escape. El rayo límite se acerca a una órbita inestable a 3 r_g.",
+    ">Compara b/r_g = 5,15 y 5,25. ¿Por qué cambia tanto el resultado?",
+    "5,15 está por debajo del límite de aproximadamente 5,196 y el rayo queda atrapado. Con 5,25 sale tras desviarse mucho. El valor b no mide la distancia mínima real."
+  ],
+  "clocks": [
+    "¿Pueden dos relojes idénticos medir duraciones distintas?",
+    "Mantén dos relojes quietos a distintas distancias de una masa. Junto a cada uno los segundos parecen normales. Al comparar señales, el más cercano acumula menos tiempo. Es la *dilatación gravitatoria del tiempo*.",
+    "=rₛ = 2GM/c²     ·     τ/T = √(1 − rₛ/r)",
+    "Para una masa esférica M sin rotación calcula el radio de Schwarzschild rₛ con la constante gravitatoria G y la velocidad de la luz c. Fuera del cuerpo, a una distancia r mayor que rₛ, la raíz indica la fracción del tiempo lejano T que mide el reloj cercano.",
+    "=τ = T √(1 − rₛ/r)     ·     Δt = T − τ",
+    "Multiplica T por esa fracción para obtener el tiempo propio τ. Resta τ de T y tendrás la diferencia Δt. Mantener el reloj quieto exige un empuje. En órbita también influye el movimiento.",
+    ">Si r/rₛ = 5 y lejos pasa un día, ¿cuántas horas marca el reloj suspendido?",
+    "24 × √0,8 da unas 21,47 horas. Para dos agujeros negros distintos la fracción coincide si el cociente es el mismo. En la Tierra esa posición estaría dentro del planeta, donde la fórmula exterior no vale."
+  ],
+  "pendulum": [
+    "¿Dónde está la energía cuando el péndulo se detiene?",
+    "Arriba la pesa se detiene un instante, pero todavía puede bajar. La energía que depende de su posición respecto a la Tierra se llama *energía potencial gravitatoria*.",
+    "=h = L(1 − cos θ)     ·     Ep = mgh",
+    "El hilo de longitud L, inclinado un ángulo θ respecto a la vertical, cubre verticalmente solo L cos θ. La diferencia es la altura h sobre el punto más bajo. Multiplícala por la masa m y la aceleración gravitatoria g.",
+    "=Ek = mv²/2     ·     mgh₀ = mv²/2",
+    "Abajo la energía inicial a altura h₀ se ha convertido en energía de movimiento, llamada *cinética*. Si sueltas la pesa desde el reposo y sin resistencia, iguala las dos energías. La masa aparece en ambos lados y se cancela.",
+    ">Con 2 m de hilo, 60° y 1 kg, ¿qué rapidez alcanza abajo?",
+    "El coseno de 60° vale 0,5. La pesa baja 1 m y transforma 9,81 J en energía cinética. La rapidez es √(2gh₀), unos 4,43 m/s."
+  ],
+  "track": [
+    "¿Por qué el carrito no vuelve a la misma altura?",
+    "Al bajar, el carrito gana rapidez. Si hay resistencia, parte de la energía acaba en movimientos microscópicos del carrito y del entorno. Aumenta su *energía interna*.",
+    "=Emech = mgh + mv²/2",
+    "Suma la energía debida a la altura h y la debida a la rapidez v. Obtienes la energía mecánica del carrito de masa m. La letra g indica la aceleración gravitatoria.",
+    "=Fd = −mγv     ·     P = mγv²",
+    "El signo menos indica que la fuerza se opone al movimiento. El parámetro γ, en segundos inversos, controla la resistencia del modelo. Multiplica la magnitud de la fuerza por la rapidez para obtener P, los julios transformados cada segundo.",
+    ">Un carrito de 2 kg parte del reposo a 3 m. Si un tercio de la energía pasa a energía interna antes de invertir el sentido, ¿hasta dónde sube?",
+    "Al principio dispone de 2 × 9,81 × 3 = 58,86 J. Quedan 39,24 J. Divide por mg y obtendrás 2 m de altura."
+  ],
+  "spring": [
+    "¿Cuánta energía almacena un muelle si lo estiras el doble?",
+    "Estira un muelle centímetro a centímetro. Cada paso exige más fuerza que el anterior. La fuerza necesaria por unidad de alargamiento mide la *rigidez* k, en newtons por metro.",
+    "=F = −kx",
+    "El desplazamiento x se mide desde el equilibrio. La fuerza F del muelle apunta en sentido contrario, como indica el signo menos. Esta proporcionalidad vale mientras el muelle siga la ley de Hooke.",
+    "=Es = (kx/2)x = kx²/2",
+    "Al estirarlo despacio desde cero hasta x aplicas en promedio la mitad de la fuerza final. Fuerza media por distancia da el trabajo realizado, que queda almacenado como energía potencial elástica.",
+    ">Con k = 40 N/m pasa de 0,20 a 0,40 m. ¿Se duplica la energía?",
+    "Pasas de 0,8 J a 3,2 J. Se duplican tanto la fuerza media como la distancia, así que su producto se cuadruplica."
+  ],
+  "collision": [
+    "¿Pueden detenerse dos carritos sin que desaparezca energía?",
+    "Lanza dos carritos iguales con velocidades opuestas. Para tener en cuenta el sentido multiplicamos la masa por la velocidad con signo. Esta magnitud se llama *cantidad de movimiento*.",
+    "=p = m₁v₁ + m₂v₂     ·     Ek = (m₁v₁² + m₂v₂²)/2",
+    "Suma las contribuciones de las masas m₁ y m₂ con velocidades v₁ y v₂. Durante un choque breve con impulso externo despreciable el total p se conserva. En la energía cinética, los cuadrados hacen positivas ambas contribuciones si los carritos se mueven.",
+    "=e = (u₂ − u₁)/(v₁ − v₂)",
+    "Después del choque usa las velocidades u₁ y u₂. Divide la rapidez de separación por la de acercamiento. Obtienes el coeficiente de restitución e. Vale 1 en un choque elástico y 0 si los carritos quedan unidos.",
+    ">Elige 1 kg para cada carrito y velocidades de +2 y −2 m/s. Compara e = 1 y e = 0.",
+    "En ambos casos p es cero. En el primero intercambian velocidades y conservan 4 J de energía cinética. En el segundo se detienen. Los 4 J pasan a deformaciones, vibraciones y calentamiento."
+  ],
+  "lamp": [
+    "¿Cuánta energía de la batería se convierte en luz visible?",
+    "Dos lámparas pueden agotar la misma batería en el mismo tiempo y producir cantidades distintas de luz. Primero pregunta cuántos julios transforman por segundo. Esa es la *potencia* P.",
+    "=P = E/t     →     E = Pt",
+    "Divide la energía E por el tiempo t. Un vatio equivale a un julio por segundo. Con potencia constante, multiplica P por los segundos para obtener la energía consumida mientras la batería pueda suministrarla.",
+    "=Evis = ηPt     ·     Eheat = (1 − η)Pt",
+    "Escribe el porcentaje destinado a luz visible como fracción η, por ejemplo 0,35 para el 35 %. Multiplica por Pt. En el modelo la fracción restante, 1 − η, se dedica al calentamiento.",
+    ">Elige 40 W y 1000 J. Después de 10 s, ¿qué diferencia hay entre el 5 % y el 35 %?",
+    "Ambas lámparas consumen 400 J. La luz recibe 20 o 140 J. Al calentamiento van 380 o 260 J respectivamente. Quedan 600 J en la batería."
+  ],
+  "wave": [
+    "¿Qué diferencia hay entre cambiar de color y aumentar la intensidad?",
+    "Mira dos crestas vecinas. La distancia entre ellas es la *longitud de onda* λ. Cuenta ahora cuántas crestas pasan por un punto cada segundo. Es la *frecuencia* ν.",
+    "=c = λν     ·     ν = c/λ",
+    "En una oscilación el perfil avanza una longitud de onda. El producto λν da la velocidad de la luz en el vacío c. Si la velocidad se mantiene, reducir la distancia a la mitad duplica el número de crestas por segundo.",
+    "=Eph = hν = hc/λ     ·     I ∝ E₀²",
+    "La luz intercambia energía en paquetes llamados fotones. Multiplica ν por la constante de Planck h para obtener la energía de uno. La intensidad I mide la energía que cruza una unidad de superficie cada segundo. El signo ∝ indica proporcionalidad al cuadrado de la amplitud del campo eléctrico E₀.",
+    ">Pasa de 800 a 400 nm. Luego, con longitud de onda fija, duplica la amplitud. ¿Qué cambia?",
+    "En el primer caso cada fotón transporta el doble de energía. En el segundo la intensidad se cuadruplica y cada fotón conserva su energía."
+  ],
+  "interference": [
+    "¿Cómo pueden dos rendijas iluminadas crear franjas oscuras?",
+    "Imagina dos ondas que se encuentran. Dos crestas se refuerzan, mientras que una cresta y un valle iguales se anulan. Esta suma se llama *interferencia*. Para ver franjas estables las oscilaciones deben mantener un ritmo relativo estable.",
+    "=Δ = d sin θ     ·     Δ = kλ",
+    "Para dos rendijas separadas una distancia d, en una dirección inclinada un ángulo θ respecto a la perpendicular, una onda recorre una distancia extra Δ. Si equivale a un número entero k de longitudes de onda λ, las ondas que salieron juntas llegan acompasadas.",
+    "=Δx ≈ λL/d",
+    "Para ángulos pequeños la separación entre centros de franjas brillantes vecinas es aproximadamente λ por la distancia L a la pantalla dividida por d. Usa la misma unidad para todas las longitudes. Las detecciones individuales se acumulan hasta revelar las franjas.",
+    ">Con luz coherente de 600 nm, L = 2 m y d = 0,30 mm, ¿dónde esperas la primera franja brillante lateral?",
+    "0,0000006 × 2 / 0,00030 da 0,004 m, es decir, 4 mm desde el centro. Duplica la separación entre rendijas y la distancia entre franjas baja a 2 mm."
+  ],
+  "diffraction": [
+    "¿Por qué una abertura más estrecha ensancha la mancha?",
+    "La luz se abre al atravesar una abertura. Esto se llama *difracción*. Imagina que divides una rendija en dos mitades y emparejas cada punto de la primera con el correspondiente de la segunda.",
+    "=(a/2) sin θ = λ/2     →     sin θ = λ/a",
+    "Los puntos están separados por la mitad de la anchura a. Cuando la diferencia de caminos es media longitud de onda λ, las ondas de cada pareja se anulan. El ángulo θ respecto a la dirección inicial marca el primer mínimo oscuro.",
+    "=sin θ₁ ≈ 1,22λ/D     ·     d sin θ = kλ",
+    "Para un orificio circular de diámetro D el primer anillo oscuro tiene un factor distinto, 1,22. Con muchas rendijas regulares separadas por d, las direcciones brillantes principales corresponden a diferencias de recorrido de k longitudes de onda, con k entero.",
+    ">Con luz de 500 nm reduce una rendija de 10 a 5 micrómetros. ¿Adónde va el primer mínimo?",
+    "500 nm son 0,5 micrómetros. El seno pasa de 0,05 a 0,10 y el ángulo de unos 2,87° a 5,74°. La zona central se ensancha."
+  ],
+  "polarization": [
+    "¿Puede un filtro adicional hacer que vuelva la luz?",
+    "Dos filtros con ejes perpendiculares bloquean la luz. Intercala uno inclinado. Cada filtro deja pasar la componente del campo eléctrico a lo largo de su eje. La dirección en que oscila el campo caracteriza la *polarización*.",
+    "=Eout = Ein cos θ     ·     Iout = Iin cos² θ",
+    "Para luz ya polarizada linealmente mide el ángulo θ entre el campo de entrada y el eje del filtro. La amplitud E cambia según el coseno. Para la intensidad I debes elevar ese factor al cuadrado.",
+    "=I₁ = I₀/2     ·     I₃ = I₁ cos² 45° cos² 45°",
+    "Con luz inicial sin polarizar de intensidad I₀, el primer filtro ideal transmite en promedio la mitad. Cada filtro siguiente recibe la dirección seleccionada por el anterior.",
+    ">¿Qué fracción atraviesa los ejes a 0°, 45° y 90°?",
+    "Queda primero la mitad, después un cuarto y al final un octavo, el 12,5 %. Gira el filtro central a 0° y el último vuelve a bloquearlo todo."
+  ],
+  "refraction": [
+    "¿Por qué parece doblada una pajita dentro del agua?",
+    "La luz cambia de velocidad entre el agua y el aire. Si una cresta llega inclinada, un extremo cambia de velocidad antes que el otro. La dirección cambia. Es la *refracción*.",
+    "=n = c/v     ·     n₁ sin θ₁ = n₂ sin θ₂",
+    "Divide la velocidad en el vacío c por la del material v. Obtienes el índice de refracción n. Mide los ángulos θ₁ y θ₂ desde la perpendicular a la superficie. El producto del índice por el seno del ángulo es igual a ambos lados.",
+    "=sin θcrit = n₂/n₁     (n₁ > n₂)",
+    "Al pasar de un índice mayor a uno menor existe un ángulo límite. Lo encuentras cuando el rayo saliente roza la superficie a 90°. Por encima del límite se produce reflexión interna total.",
+    ">A 550 nm prueba 30° del aire al agua. Después prueba 60° del agua al aire.",
+    "Con un índice del agua de aproximadamente 1,33 el primer rayo se acerca a la perpendicular hasta unos 22°. El segundo supera el límite de unos 49° y se refleja."
+  ],
+  "photoelectric": [
+    "¿Por qué puede no bastar una luz roja muy intensa?",
+    "Para salir de un metal un electrón necesita una energía mínima, la *función de trabajo* W. Aquí la recibe de un solo paquete de luz, un fotón. Aumentar el número de paquetes no cambia el contenido de cada uno.",
+    "=Eph = hc/λ     ·     Kₘₐₓ = Eph − W",
+    "Multiplica la constante de Planck h por la velocidad de la luz c y divide por la longitud de onda λ. Si la energía supera W, la diferencia es la energía cinética máxima de los electrones emitidos.",
+    "=eUstop = Kₘₐₓ",
+    "Una tensión opuesta frena los electrones. Cuando incluso el más rápido se detiene, el valor absoluto de la carga e multiplicado por la tensión de frenado da esa energía. Un electronvoltio es la energía que gana un electrón al acelerarse a través de un voltio.",
+    ">Para el cesio elige tensión nula y compara 700 y 400 nm con flujo positivo.",
+    "Divide 1240 eV·nm por cada longitud. A 700 nm obtienes 1,77 eV, por debajo del umbral de 2,14 eV. A 400 nm obtienes 3,10 eV. Sobran hasta 0,96 eV."
+  ],
+  "atom": [
+    "¿Por qué un átomo emite solo ciertos colores?",
+    "Imagina una escalera de peldaños desiguales. Un átomo solo puede tener ciertos valores de energía, los *niveles energéticos*. Al bajar puede emitir un fotón que se lleva exactamente la diferencia.",
+    "=Eₙ ≈ −13,6 eV / n²     ·     ΔE = Ehigh − Elow",
+    "En el hidrógeno n numera los peldaños desde 1. La energía se mide en electronvoltios. El cero corresponde al electrón libre y lejano. El signo menos indica que está ligado. Resta el nivel inferior del superior para hallar el salto ΔE.",
+    "=λ = hc/ΔE",
+    "El producto de la constante de Planck h por la velocidad de la luz c vale unos 1240 eV·nm. Divídelo por el salto en electronvoltios para hallar la longitud de onda λ en nanómetros.",
+    ">Compara el salto de 3 a 2 con el inverso. ¿Cambia el color?",
+    "La diferencia es de unos 1,89 eV, que corresponden a unos 656 nm en el rojo. Al bajar se emite el fotón y al subir se absorbe. El color es el mismo."
+  ],
+  "molecule": [
+    "¿Por qué una molécula puede devolver otro color?",
+    "Dos átomos unidos pueden girar juntos o acercarse y alejarse. También los electrones pueden cambiar de estado. Una molécula puede transferir parte de la energía recibida a otros movimientos antes de volver a emitir luz. Esto puede ocurrir en la *fluorescencia*.",
+    "=Erot = BJ(J + 1)     ·     ΔErot = 2BJ",
+    "Para dos átomos a distancia fija J cuenta los niveles de rotación desde cero. B es una escala de energía que depende de sus masas y separación. Al restar la energía del nivel J − 1 de la del nivel J obtienes el salto 2BJ.",
+    "=Ein = Eout + ΔEother     ·     λ = hc/Eph",
+    "La energía entrante se reparte entre el fotón saliente y otros movimientos. Para hallar la longitud de onda λ divide el producto de la constante de Planck h y la velocidad de la luz c por la energía del fotón. Menos energía significa una onda más larga.",
+    ">Si entran 3,10 eV y otros movimientos reciben 0,70 eV, ¿qué luz sale?",
+    "Quedan 2,40 eV. Con hc ≈ 1240 eV·nm obtienes unos 517 nm, en el verde, frente a los 400 nm iniciales. Los valores corresponden a este ejemplo."
+  ],
+  "sky": [
+    "¿Por qué ves luz lejos del disco de la estrella?",
+    "Parte de la luz cambia de dirección al encontrar moléculas o partículas y llega a tus ojos desde otra zona del cielo. Este proceso se llama *dispersión*. La luz recibida depende del color inicial y de las direcciones en las que se desvía.",
+    "=Idir / I₀ = exp(−τ)",
+    "Sigue solo el haz directo. Divide la intensidad restante por la inicial I₀. La cantidad sin unidades τ, la profundidad óptica del recorrido, mide el efecto de la dispersión y la absorción. La función exp da la fracción restante, cerca del 37 % para τ = 1.",
+    "En la misma atmósfera un camino más largo puede encontrar más partículas. La luz desviada hacia ti también depende del ángulo respecto a la estrella. Mantén fija la exposición y cambia la dirección de observación.",
+    ">¿Un haz directo más débil oscurece todo el cielo?",
+    "No necesariamente. Algunas partículas desvían luz justo hacia ti. Compara dos direcciones a la misma altura, una cerca de la estrella y otra lejos. Observa qué colores aumentan en el espectro."
+  ],
+  "blackbody": [
+    "¿De qué colores pueden ser las estrellas?",
+    "Al calentar un filamento se ve primero rojo y después casi blanco. Emite muchas longitudes de onda a la vez. La gráfica que muestra cómo se reparte la energía entre ellas se llama *espectro*. Usamos un emisor térmico ideal, el cuerpo negro.",
+    "=λₘₐₓ T ≈ 2 898 000 nm·K",
+    "Busca el punto más alto de la gráfica por unidad de longitud de onda. Divide 2 898 000 nm·K por la temperatura absoluta T en kelvin para obtener la posición del máximo en nanómetros. A mayor temperatura se desplaza hacia ondas más cortas.",
+    "=L = 4πR² σT⁴",
+    "Multiplica la superficie de una estrella de radio R por la potencia emitida por metro cuadrado, σT⁴. La constante σ es la de Stefan y Boltzmann. El resultado L es la luminosidad total, la energía emitida cada segundo en todas las direcciones.",
+    ">A 5800 K el máximo está cerca de 500 nm. ¿Qué color ves al combinar todo el espectro?",
+    "El rojo y el azul también contribuyen mucho. Juntos dan una luz casi blanca. Las estrellas más frías parecen rojizas y las más calientes blanco-azuladas. Duplicar R con temperatura fija cuadruplica L sin desplazar el máximo."
+  ]
+};

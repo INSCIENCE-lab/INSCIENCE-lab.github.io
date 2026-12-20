@@ -1,0 +1,23 @@
+.lesson-reader{--accent-ink:#a03821;--paper:#fff;--tint:#fff4ed;--rule:#edd5c9;--text-ink:#322621;box-sizing:border-box;grid-column:1/-1;min-width:0;width:100%;margin:2rem auto;padding:clamp(1rem,4vw,3.5rem);border:1px solid var(--rule);border-radius:1.25rem;color:var(--text-ink);background:var(--paper);scroll-margin-top:6rem;text-align:left}
+.lesson-reader.gravity{--accent-ink:#d5e451;--paper:#0f1929;--tint:#18273a;--rule:#334661;--text-ink:#e5ebf3}
+.lesson-reader.energy{--accent-ink:#7021a4;--paper:#fff;--tint:#f6f0fc;--rule:#e5d6ef;--text-ink:#312539}
+.lesson-reader>*{max-width:75ch;margin-inline:auto}
+.lesson-reader h2#lesson-heading{margin:0 auto 1rem;max-width:43rem;color:inherit;font-size:clamp(1.55rem,2.5vw,2.05rem);line-height:1.24;letter-spacing:normal;text-transform:none}
+body main .lesson-reader p:not([class]){color:inherit;font-size:var(--lesson-size,1.125rem);line-height:1.65;margin:1rem auto;max-width:43rem}
+.lesson-reader strong,.lesson-reader a,.lesson-step>span{color:var(--accent-ink)}
+.lesson-step,.lesson-question{padding:clamp(.8rem,2vw,1.6rem);margin:1.4rem auto;border-radius:.85rem;background:var(--tint);overflow-wrap:anywhere}
+.lesson-step>span,.lesson-question>strong{font-size:.95rem;font-weight:700}
+.lesson-math{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;margin-top:.6rem;font:500 clamp(1.125rem,2vw,1.5rem)/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.lesson-reader .lesson-question{background:transparent;border:1px solid var(--rule)}
+.lesson-reader details{background:transparent;color:inherit;border:0;border-top:1px solid var(--rule);border-radius:0;padding:0;margin:0}
+.lesson-reader summary{cursor:pointer;color:var(--accent-ink);font-size:1.05rem;padding:.85rem 0 .4rem;line-height:1.5}
+.lesson-end{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;font-size:1rem;line-height:1.5}
+.lesson-end a{text-decoration:underline;text-underline-offset:.18em}
+.lesson-end button{margin-right:auto}
+button.lesson-jump,.lab-switches button.lesson-jump{background:none;border:0;text-decoration:underline;text-underline-offset:.24em;font:inherit;min-height:44px;cursor:pointer;padding:.45rem;color:inherit;white-space:normal}
+#simulation>.lesson-jump{display:block;margin:0 auto}
+.lesson-reader :focus-visible,button.lesson-jump:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.lesson-reader sub{font-size:.72em;line-height:0;vertical-align:sub}
+.lesson-math>span{min-width:0;max-width:100%}
+.lesson-math>span+span{border-inline-start:2px solid var(--rule);padding-inline-start:.8rem}
+@media(max-width:640px){.lesson-math{flex-direction:column}.lesson-math>span+span{border:0;padding:0}}
