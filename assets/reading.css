@@ -10,3 +10,52 @@
 #energyGraph svg#chart{min-width:570px}
 #energyGraph #chart text{font-size:15px;fill:#624a75}
 .lab-visual svg text:not([font-size="74"]){font-size:15px}
+
+/* Shared type scale for lessons, controls and plot labels. */
+:root{
+ --lesson-size:clamp(1.125rem,1.06rem + .25vw,1.25rem);
+ --control-size:clamp(1rem,.945rem + .23vw,1.125rem);
+ --plot-size:clamp(.875rem,.82rem + .23vw,1rem);
+}
+body main :is(p,li):not([class]),
+body :is(.theory-content,.theoryarticle,.intro-prose,.hero-copy,.lab-body,.model-list,.worked-card,.energy-theory,.theory-section,.black-hole-guide,.geometry-learning,.investigate,.cardbody,.theorycard,.task,.insight-card,.gp-theory-block) :is(p,li):not(.eyebrow,.micro-label,.intro-kicker,.law-tag),
+#gravity-projectile-stable .gp-theory-block p{
+ font-size:var(--lesson-size);line-height:1.6;overflow-wrap:anywhere
+}
+body :is(.settings,.settings-card,.controls-card,.sat-settings,.transfer-controls,.gp-controls) p,
+:is(#lab,#laboratory,#main) :is(.param-head,.parameter-label,.sat-control,.transfer-controls,.settings .field,.gp-field,.parameter,.sat-settings,.gp-controls) :is(label,output,select,input[type=number]),
+#lab #gravity-projectile-stable .gp-field label,
+#lab .sat-settings input.sat-number{
+ font-size:var(--control-size);line-height:1.45;min-width:0;overflow-wrap:anywhere
+}
+#lab .experiment-nav .experiment-button :is(small,span:first-child),
+#lab .experiment-nav .experiment-button>span:first-child,
+body :is(.hero-copy .hero-topic,.earth-time,.earth-time span,.science-kids),
+body :is(main,article) th{font-size:.875rem;line-height:1.4}
+#lab .experiment-nav button strong{font-size:1rem}
+#lab .experiment-button{column-gap:.6rem}
+#lab .experiment-button>span:first-child{min-width:2ch}
+#energyGraph svg#chart{min-width:660px}
+#energyGraph #chart text{font-size:16px}
+#laboratory .energy-scene-viewport{container-type:inline-size}
+#laboratory #scene text{font-size:clamp(17px,3.4vw,23px)}
+@supports (font-size:1cqi){
+ #laboratory #scene text{font-size:clamp(17px,calc(49px - 4cqi),36px)}
+}
+#laboratory #scene text:is([fill="#907e9d"],[fill="#8e7b9b"],[fill="#8f7c9d"],[fill="#856e95"]){fill:#634975}
+#lab #gp-svg text{font-size:var(--plot-size)}
+.hero-metric>div:not(.orbit-art) span{max-width:8rem;overflow-wrap:anywhere}
+.site-header .brand-sub,.brand .brand-sub{max-width:9rem;overflow-wrap:anywhere}
+.system-picture .exchange.heat{width:auto;right:3px;left:74%;overflow-wrap:anywhere}
+#lab #gravity-projectile-stable .gp-field-head{flex-wrap:wrap}
+#lab #gravity-projectile-stable .gp-field output{flex-shrink:0;white-space:normal}
+#gravity-projectile-stable .gp-math-line{overflow-x:auto}
+#laboratory .scene-wrap{display:flex;flex-direction:column;align-items:stretch}
+#laboratory .scene-caption,#laboratory .scene-scale{position:static;max-width:100%;margin:.5rem .75rem;overflow-wrap:anywhere}
+#laboratory .scene-caption{order:-1;align-self:flex-start}
+#laboratory .scene-scale{color:#6e587e}
+.stage canvas#scene{min-height:390px}
+.stage canvas#scene.interferenceScene{min-height:720px}
+#laboratory #scene text[fill="#8c7bc0"],#laboratory #scene text[fill="#8c7bbd"]{fill:#70539c}
+#lab .transfer-controls,#lab .transfer-controls label{grid-template-columns:minmax(0,1fr)}
+#lab .transfer-controls select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}

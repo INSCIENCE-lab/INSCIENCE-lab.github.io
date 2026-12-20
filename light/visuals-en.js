@@ -2,7 +2,7 @@ import {skyCanvasCaption} from './sky-content.js?v=sky-guide1';
 import {sunCameraRay,sampleSkyRGB,skyDisplay} from './sky-camera.js';
 import {atmosphere,selectedSky,exposureRGB,dayPosition,gasSigma,skyLinearRGB,displaySkyRGB,getTransfer} from './atmosphere.js';
 import * as P from './physics-en.js?v=red2';
-export function art(id,hero=false){let content='',col='#FF4E29';if(id==='wave'||hero){for(let j=0;j<8;j++){let pts=Array.from({length:101},(_,i)=>{let x=30+i*4.4;return `${x},${145+Math.sin(i*.13+j*.22)*45+j*5}`}).join(' ');content+=`<polyline points="${pts}" fill="none" stroke="${j%2?'#FFB19D':col}" stroke-width="${j===0?2:1}" opacity="${1-j*.09}"/>`}content+='<circle cx="370" cy="135" r="5" fill="#f4d5ac"/><path d="M30 250H470" stroke="#6E4A3E"/><text x="30" y="70" fill="#FF4E29" font-size="13" letter-spacing="3">WAVE. PHOTON. DISCOVERY.</text><text x="30" y="280" fill="#E2C4B9" font-size="11">380 nm</text><text x="430" y="280" fill="#E2C4B9" font-size="11">780 nm</text>';for(let i=0;i<88;i++)content+=`<rect x="${30+i*5}" y="244" width="5" height="8" fill="hsl(${270-i*3.1} 65% 65%)"/>`}
+export function art(id,hero=false){let content='',col='#FF4E29';if(id==='wave'||hero){for(let j=0;j<8;j++){let pts=Array.from({length:101},(_,i)=>{let x=30+i*4.4;return `${x},${145+Math.sin(i*.13+j*.22)*45+j*5}`}).join(' ');content+=`<polyline points="${pts}" fill="none" stroke="${j%2?'#FFB19D':col}" stroke-width="${j===0?2:1}" opacity="${1-j*.09}"/>`}content+='<circle cx="370" cy="135" r="5" fill="#f4d5ac"/><path d="M30 250H470" stroke="#6E4A3E"/><text x="30" y="70" fill="#FF4E29" font-size="13" letter-spacing="3">WAVE. PHOTON. DISCOVERY.</text><text x="30" y="280" fill="#E2C4B9" font-size="22">380 nm</text><text x="470" text-anchor="end" y="280" fill="#E2C4B9" font-size="22">780 nm</text>';for(let i=0;i<88;i++)content+=`<rect x="${30+i*5}" y="244" width="5" height="8" fill="hsl(${270-i*3.1} 65% 65%)"/>`}
 else if(id==='interference'||id==='diffraction'){for(let i=0;i<15;i++)content+=`<path d="M${160+i*10} 30 Q${210+i*10} 150 ${160+i*10} 270" fill="none" stroke="${col}" opacity="${.9-i*.045}"/>`;for(let i=0;i<17;i++)content+=`<rect x="430" y="${40+i*13}" width="8" height="${3+6*Math.cos(i*1.2)**2}" fill="${col}" opacity="${.3+.7*Math.cos(i*1.2)**2}"/>`;content+='<path d="M150 20V126M150 136V160M150 170V280" stroke="#A57C6E" stroke-width="5"/>'}
 else if(id==='atom'||id==='molecule'){for(let i=0;i<5;i++)content+=`<path d="M100 ${65+i*i*10}H300" stroke="${col}" opacity="${1-i*.12}"/>`;content+='<path d="M220 75V200l-8-15m8 15 8-15" fill="none" stroke="#f2cc98" stroke-width="3"/>';for(let i=0;i<6;i++)content+=`<path d="M${350+i*12} 90V230" stroke="hsl(${i*40+10} 65% 65%)" stroke-width="3"/>`}
 else if(id==='blackbody'||id==='sky'){content+='<circle cx="190" cy="155" r="63" fill="#f4d8a7"/><circle cx="190" cy="155" r="85" fill="none" stroke="#D6876D"/><path d="M310 230Q340 20 360 100T470 215" fill="none" stroke="#FF4E29" stroke-width="3"/>';if(id==='sky')content+='<path d="M0 250Q250 160 500 250V300H0" fill="#3e566f"/>'}
@@ -12,7 +12,7 @@ else{content+='<path d="M190 60V250M400 60V250" stroke="#FFD1C3" stroke-width="8
 content=content.replace(/(<text[^>]*fill=")[^"]+/g,'$1#ffffff');return `<svg viewBox="0 0 500 320" aria-hidden="true">${content}</svg>`}
 export function setup(canvas){let box=canvas.getBoundingClientRect(),w=box.width||600,h=box.height||300,d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}let c=canvas.getContext('2d');c._darkLabels=false;c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return {c,w,h};}
 function line(c,pts,color,width=1){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=width;c.stroke()}
-function text(c,s,x,y,color='#F5D8CD',size=11){if(globalThis.lightExportText)s=globalThis.lightExportText(s);if(c._darkLabels){color='#ffffff';size=Math.max(size,c.canvas.clientWidth>=540?13:12);let width=c.canvas.width/(c.getTransform().a||1);c.font=`${size}px NAMU, sans-serif`;let words=String(s).split(' '),rows=[''];let available=Math.max(70,width-Math.max(12,x)-12);for(let word of words){let i=rows.length-1,next=rows[i]?(rows[i]+' '+word):word;if(c.measureText(next).width>available&&rows[i])rows.push(word);else rows[i]=next}if(rows.length>1){rows.forEach((row,i)=>textLine(c,row,x,y+i*(size+5),color,size));return}}textLine(c,s,x,y,color,size)}
+function text(c,s,x,y,color='#F5D8CD',size=11){if(globalThis.lightExportText)s=globalThis.lightExportText(s);size=Math.max(size,c.canvas.clientWidth>=640?16:14);if(c._darkLabels||c.canvas.id==='curve'){if(c._darkLabels)color='#ffffff';let width=c.canvas.width/(c.getTransform().a||1);c.font=`${size}px NAMU, sans-serif`;let words=String(s).split(' '),rows=[''];let available=Math.max(70,width-Math.max(12,x)-12);for(let word of words){let i=rows.length-1,next=rows[i]?(rows[i]+' '+word):word;if(c.measureText(next).width>available&&rows[i])rows.push(word);else rows[i]=next}if(rows.length>1){const top=Math.min(y,c.canvas.height/(c.getTransform().d||1)-6-(rows.length-1)*(size+5));rows.forEach((row,i)=>textLine(c,row,x,top+i*(size+5),color,size));return}}textLine(c,s,x,y,color,size)}
 function textLine(c,s,x,y,color,size){c.fillStyle=color;if(c._darkLabels){let width=c.canvas.width/(c.getTransform().a||1);c.font=`${size}px NAMU, sans-serif`;x=Math.max(10,Math.min(x,width-c.measureText(String(s)).width-12));c.save();c.fillStyle='#181513';c.fillRect(x-3,y-size-2,c.measureText(String(s)).width+6,size+7);c.restore()}let parts=String(s).split(/(E₀,ref|Bλ,ₘₐₓ|Bλ|λₘₐₓ|Kₘₐₓ|Kmax|Iin|Iout|n1|n2|R☉|L☉)/g);for(let part of parts){let match={'E₀,ref':['E','0,ref'],'Bλ':['B','λ'],'Bλ,ₘₐₓ':['B','λ,max'],'λₘₐₓ':['λ','max'],'Kₘₐₓ':['K','max'],'Kmax':['K','max'],'Iin':['I','in'],'Iout':['I','out'],'n1':['n','1'],'n2':['n','2'],'R☉':['R','☉'],'L☉':['L','☉']}[part];c.font=`${size}px NAMU, sans-serif`;if(match){c.fillText(match[0],x,y);x+=c.measureText(match[0]).width;c.font=`${size*.72}px NAMU, sans-serif`;c.fillText(match[1],x,y+size*.25);x+=c.measureText(match[1]).width}else{c.fillText(part,x,y);x+=c.measureText(part).width}}}
 function dot(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
 function arrow(c,x1,y1,x2,y2,col){line(c,[[x1,y1],[x2,y2]],col,2);let a=Math.atan2(y2-y1,x2-x1);line(c,[[x2-8*Math.cos(a-.4),y2-8*Math.sin(a-.4)],[x2,y2],[x2-8*Math.cos(a+.4),y2-8*Math.sin(a+.4)]],col,2)}
@@ -58,15 +58,21 @@ function drawMolecularMotion(c,w,h,p,t){
  if(absorb&&cycle<event)photon(cycle/event,true,q.lambda);
  if(!absorb&&!fluor&&cycle>=event&&cycle<6.5)photon((cycle-event)/3.3,false,q.lambda);
  if(fluor){if(cycle<1.5)photon(cycle/1.5,true,P.H*P.C/(q.inE*P.EV)*1e9);if(cycle>=event&&cycle<6.5)photon((cycle-event)/3.3,false,q.lambda)}
- text(c,absorb?'Photon → molecule':after?'Molecule → photon':'Molecule before the transition',18,h-77,'white',11);
- text(c,`λ = ${fmt(q.lambda,1)} nm`,18,h-55,'white',11);
- text(c,photonBand(q.lambda),18,h-35,'white',11);
- text(c,q.lambda>=380&&q.lambda<=780?'Photon-marker colour is approximate':'Invisible range: marker colour is illustrative',18,h-15,'white',11);
+ text(c,absorb?'Photon → molecule':after?'Molecule → photon':'Molecule before the transition',18,h-104,'white',11);
+ text(c,`λ = ${fmt(q.lambda,1)} nm`,18,h-82,'white',11);
+ text(c,photonBand(q.lambda),18,h-60,'white',11);
+ text(c,q.lambda>=380&&q.lambda<=780?'Photon-marker colour is approximate':'Invisible range: marker colour is illustrative',18,h-38,'white',11);
 }
 export function chartData(e,p,t){let pts=[],other=[],xlabel=e.axis[0],ylabel=e.axis[1],marker=null;const sample=(a,b,n,fn)=>Array.from({length:n+1},(_,i)=>{let x=a+(b-a)*i/n;return [x,fn(x)]});if(e.id==='wave'){pts=sample(0,1.65,660,x=>p.amp*Math.sin(2*Math.PI*(x*1000/p.lambda-.4*t*550/p.lambda)));xlabel='Position x, μm';ylabel='E / E₀,ref';}if(e.id==='interference'){let extent=.015;pts=sample(-extent*1e3,extent*1e3,600,x=>P.fringe(x/1e3,p))}if(e.id==='diffraction')pts=sample(-15,15,4000,x=>P.diffraction(P.rad(x),p));if(e.id==='polarization'){let key=Number(p.count||1)===1?'first':'angle';pts=sample(0,180,180,x=>P.polarization({...p,[key]:x}).intensity*(p.mode==='water'?100:1));marker=[p[key],P.polarization(p).intensity*(p.mode==='water'?100:1)];xlabel=Number(p.count||1)===1?'First-filter angle, °':'Last-filter angle, °';ylabel=p.mode==='water'?'Glare after filters, % of illumination':'Output intensity / initial intensity'}if(e.id==='refraction'){pts=sample(380,750,150,x=>P.index(x,p.material));if(!p.prism)marker=[p.lambda,P.index(p.lambda,p.material)]}if(e.id==='photoelectric'){let q=P.photo(p);pts=sample(0,7,180,x=>Math.max(0,x-q.w));marker=[q.e,q.ke]}if(e.id==='atom'){let q=P.atom(p),width=q.lambda*.003;pts=sample(q.lambda*.8,q.lambda*1.2,700,x=>p.kind==='emission'?Math.exp(-(((x-q.lambda)/width)**2)):1-.8*Math.exp(-(((x-q.lambda)/width)**2)));xlabel='Wavelength, nm · zoomed around the selected line'}if(e.id==='molecule'){let lines=P.molecularLines(p),centers=lines.map(q=>Math.log10(q[0])),min=Math.min(...centers)-.015,max=Math.max(...centers)+.015,sigma=p.transition==='electronic'?.0005:p.transition==='vibration'?.0002:.001;pts=sample(min,max,1000,x=>lines.reduce((a,[l,v])=>a+v*Math.exp(-(((x-Math.log10(l))/sigma)**2)),0));xlabel='log₁₀(λ / nm)';ylabel=p.transition==='electronic'?'Absorption lines · illustrative strengths':'Emission lines · illustrative strengths'}if(e.id==='sky'){let q=p.mode==='simulation'?selectedSky(p):P.sky(p);if(p.mode==='simulation'&&p.skyPlot==='tau'){pts=q.skySamples.map(([x])=>[x,q.q.f.reduce((a,f,k)=>a+f*gasSigma(x,k),0)*q.q.pressure/(q.q.mass*q.q.g)]);ylabel='Vertical gas optical depth'}else if(p.mode==='simulation'&&p.skyPlot!=='shape'){pts=q.skySamples;pts=q.skySamples.map(([x,y],i)=>[x,y/(q.binWidths?.[i]||q.binWidth||10)]);ylabel='Sky radiance, relative/sr/nm'}else{let max=Math.max(...q.skySamples.map(q=>q[1]),1e-40),max2=Math.max(...q.direct.map(q=>q[1]),1e-40);pts=q.skySamples.map(([x,y])=>[x,y/max]);other=q.direct.map(([x,y])=>[x,y/max2]);ylabel='Normalised spectra: sky / star'}}if(e.id==='blackbody'){let max=P.planck(P.star(p).peak,p.T);pts=sample(100,2500,600,x=>p.normal?P.planck(x,p.T)/max:P.planck(x,p.T)*1e-9);marker=[P.star(p).peak,p.normal?1:max*1e-9];ylabel=p.normal?'Bλ / Bλ,ₘₐₓ':'Bλ, W·m⁻²·sr⁻¹·nm⁻¹'}return {pts,other,xlabel,ylabel,marker,visibleBand:e.id==='blackbody',fixedY:e.id==='wave'?[-2.1,2.1]:null};}
-export function drawChart(canvas,data,hover=null){let {c,w,h}=setup(canvas),{pts,other=[],xlabel='',ylabel='',marker=null}=data;if(!pts.length){text(c,'Record at least two measurements to compare.',20,80,'#71635D');return null}let all=pts.concat(other).filter(q=>q.every(Number.isFinite));if(!all.length)return null;let xmin=Math.min(...all.map(q=>q[0])),xmax=Math.max(...all.map(q=>q[0])),ymin=Math.min(0,...all.map(q=>q[1])),ymax=Math.max(...all.map(q=>q[1]));if(data.fixedY){[ymin,ymax]=data.fixedY;}if(xmin===xmax){xmin-=1;xmax+=1}if(ymax===ymin)ymax=ymin+1;let left=w<450?49:67,right=16,top=35,bottom=40,ww=w-left-right,hh=h-top-bottom;let X=x=>left+(x-xmin)/(xmax-xmin)*ww,Y=y=>top+hh-(y-ymin)/(ymax-ymin)*hh;
+export function drawChart(canvas,data,hover=null){let {c,w,h}=setup(canvas),{pts,other=[],xlabel='',ylabel='',marker=null}=data;if(!pts.length){text(c,'Record at least two measurements to compare.',20,80,'#71635D');return null}let all=pts.concat(other).filter(q=>q.every(Number.isFinite));if(!all.length)return null;let xmin=Math.min(...all.map(q=>q[0])),xmax=Math.max(...all.map(q=>q[0])),ymin=Math.min(0,...all.map(q=>q[1])),ymax=Math.max(...all.map(q=>q[1]));if(data.fixedY){[ymin,ymax]=data.fixedY;}if(xmin===xmax){xmin-=1;xmax+=1}if(ymax===ymin)ymax=ymin+1;const fontSize=w>=640?16:14;
+ c.font=fontSize+'px NAMU, sans-serif';
+ const measure=value=>c.measureText(String(value)).width;
+ const ticks=Array.from({length:5},(_,i)=>fmt(ymax-i*(ymax-ymin)/4,5));
+ let left=Math.max(46,...ticks.map(v=>measure(v)+12)),right=20,top=45,bottom=60,ww=w-left-right,hh=h-top-bottom;let X=x=>left+(x-xmin)/(xmax-xmin)*ww,Y=y=>top+hh-(y-ymin)/(ymax-ymin)*hh;
 if(data.visibleBand){for(let l=380;l<780;l+=4){c.fillStyle=P.colour(l);c.globalAlpha=.13;c.fillRect(X(l),top,Math.max(1,X(l+4)-X(l)),hh);c.globalAlpha=1;}text(c,'Visible: 380–780 nm',left,top+14,'#51413A',10);}
-for(let i=0;i<=4;i++){let x=left+i*ww/4,y=top+i*hh/4;line(c,[[x,top],[x,top+hh]],'#EAD8D1');line(c,[[left,y],[left+ww,y]],'#EAD8D1');text(c,fmt(xmin+i*(xmax-xmin)/4,2),x-10,h-22,'#71635D',9);text(c,fmt(ymax-i*(ymax-ymin)/4,5),3,y+3,'#71635D',9)}text(c,ylabel,4,15,'#FF4E29',10);text(c,xlabel,Math.max(left,w-xlabel.length*5.4-12),h-4,'#71635D',9);line(c,pts.filter(q=>q.every(Number.isFinite)).map(([x,y])=>[X(x),Y(y)]),'#FF4E29',2);if(other.length)line(c,other.map(([x,y])=>[X(x),Y(y)]),'#be7b35',1.5);if(data.scatter)for(let [x,y]of pts)if(Number.isFinite(x)&&Number.isFinite(y))dot(c,X(x),Y(y),4,'#FF4E29');if(marker)dot(c,X(marker[0]),Y(marker[1]),4,'#bd7839');if(hover!==null){let value=xmin+(hover-left)/ww*(xmax-xmin),nearest=pts.reduce((a,b)=>Math.abs(b[0]-value)<Math.abs(a[0]-value)?b:a);if(nearest.every(Number.isFinite)){line(c,[[X(nearest[0]),top],[X(nearest[0]),top+hh]],'#D6876D');dot(c,X(nearest[0]),Y(nearest[1]),4,'#FF4E29');return nearest}}return null;}
+for(let i=0;i<=4;i++){let x=left+i*ww/4,y=top+i*hh/4;line(c,[[x,top],[x,top+hh]],'#EAD8D1');line(c,[[left,y],[left+ww,y]],'#EAD8D1');const tick=fmt(xmin+i*(xmax-xmin)/4,2);
+ if(ww>=300||i%2===0)text(c,tick,Math.min(x-measure(tick)/2,w-measure(tick)-4),h-36,'#71635D',14);
+ text(c,ticks[i],3,y+3,'#71635D',14)}text(c,ylabel,4,15,'#FF4E29',10);text(c,xlabel,Math.max(4,w-measure(xlabel)-12),h-9,'#71635D',9);line(c,pts.filter(q=>q.every(Number.isFinite)).map(([x,y])=>[X(x),Y(y)]),'#FF4E29',2);if(other.length)line(c,other.map(([x,y])=>[X(x),Y(y)]),'#be7b35',1.5);if(data.scatter)for(let [x,y]of pts)if(Number.isFinite(x)&&Number.isFinite(y))dot(c,X(x),Y(y),4,'#FF4E29');if(marker)dot(c,X(marker[0]),Y(marker[1]),4,'#bd7839');if(hover!==null){let value=xmin+(hover-left)/ww*(xmax-xmin),nearest=pts.reduce((a,b)=>Math.abs(b[0]-value)<Math.abs(a[0]-value)?b:a);if(nearest.every(Number.isFinite)){line(c,[[X(nearest[0]),top],[X(nearest[0]),top+hh]],'#D6876D');dot(c,X(nearest[0]),Y(nearest[1]),4,'#FF4E29');return nearest}}return null;}
 
 // Orthographic projection of transverse fields. B = k-hat cross E / c.
 export function polarizationField(p,x,t,stage=0){
@@ -164,7 +170,7 @@ function drawPrismBoundary(c,w,h,p){
 
 export function atomEvent(p,t){const q=P.atom(p),emission=p.kind==='emission',event=1,done=5;return {...q,emission,changed:t>=event,level:t>=event?(emission?q.lower:q.upper):(emission?q.upper:q.lower),progress:emission?P.clamp((t-event)/(done-event),0,1):P.clamp(t/event,0,1),showPhoton:emission?t>=event:t<event,complete:t>=done,visible:q.lambda>=380&&q.lambda<=780};}
 function drawAtomTransition(c,w,h,p,t){
- const q=atomEvent(p,t),left=w*.12,right=w*.43,base=h-92,top=92,Y=n=>q.tabled?(n===2?top:base):base-(1-1/n**2)*(base-top),x=left+18,from=q.emission?q.upper:q.lower,to=q.emission?q.lower:q.upper;
+ const q=atomEvent(p,t),left=w*.12,right=w*.43,base=h-160,top=103,Y=n=>q.tabled?(n===2?top:base):base-(1-1/n**2)*(base-top),x=left+18,from=q.emission?q.upper:q.lower,to=q.emission?q.lower:q.upper;
  for(let n=1;n<=(q.tabled?2:10);n++){const y=Y(n);line(c,[[left,y],[right,y]],n===q.upper||n===q.lower?'#FFD1C3':'#956E60',n===q.upper||n===q.lower?2:1)}
  text(c,q.tabled?'Lower state':'n = 1',left-5,base+17);
  if(!q.changed)arrow(c,right-10,Y(from),right-10,Y(to),'#FFD1C3');
@@ -175,9 +181,9 @@ function drawAtomTransition(c,w,h,p,t){
  text(c,q.visible?'Visible light':q.lambda<380?'Ultraviolet':'Infrared',tx,136);
  const source=[right+8,h*.65],target=[w*.85,h*.65],v=q.emission?q.progress:1-q.progress,px=source[0]+(target[0]-source[0])*v,py=source[1]+(target[1]-source[1])*v,color=q.visible?P.colour(q.lambda):'#FFD1C3',spacing=q.visible?22*q.lambda/550:22;
  if(q.showPhoton){let packet=[];for(let i=0;i<=100;i++){let z=(i/100-.5)*Math.min(70,w*.22),amp=10*Math.exp(-z*z/500);packet.push([px+z,py+amp*Math.sin(2*Math.PI*z/spacing)])}line(c,packet,color,3);if(v>.5){const yy=py-24;line(c,[[px-spacing/2,yy],[px+spacing/2,yy]],color,1);line(c,[[px-spacing/2,yy-3],[px-spacing/2,yy+3]],color);line(c,[[px+spacing/2,yy-3],[px+spacing/2,yy+3]],color)}}
- text(c,q.emission?(q.changed?'Photon emitted':'A photon will appear during the transition'):(q.changed?'Photon absorbed':'A photon approaches the atom'),18,h-49);
- text(c,q.visible?'Colour and wave spacing correspond to λ.':'Invisible range: colour and wave are illustrative.',18,h-29,'#fff',10);
- text(c,'The wave is a schematic photon marker.',18,h-10,'#fff',10);
+ text(c,q.emission?(q.changed?'Photon emitted':'A photon will appear during the transition'):(q.changed?'Photon absorbed':'A photon approaches the atom'),18,h-105);
+ text(c,q.visible?'Colour and wave spacing correspond to λ.':'Invisible range: colour and wave are illustrative.',18,h-63,'#fff',10);
+ text(c,'The wave is a schematic photon marker.',18,h-23,'#fff',10);
 }
 
 function drawMolecularLevels(c,w,h,p,t){
@@ -213,17 +219,17 @@ function drawMolecularLevels(c,w,h,p,t){
 }
 
 function drawInterference(c,w,h,p,t,photons){
- const wave=p.mode==='wave',left=22,right=w-22,W=right-left,col=P.colour(p.lambda),wall=w*.34,screen=w*.87,center=108,sep=12+12*p.d;
+ const wave=p.mode==='wave',left=22,right=w-22,W=right-left,col=P.colour(p.lambda),wall=w*.41,screen=w*.87,center=108,sep=12+12*p.d;
  text(c,'1. Apparatus · top view, not to scale',18,48,'#fff',11);
  dot(c,w*.12,center,6,'#fff');arrow(c,w*.15,center,wall-12,center,'#fff');
  for(const [a,b]of [[70,center-sep-4],[center-sep+4,center+sep-4],[center+sep+4,150]])line(c,[[wall,a],[wall,b]],'#EEAA94',4);
  line(c,[[screen,68],[screen,151]],'#FFD1C3',4);
- text(c,'Source',18,173);text(c,'Two slits',wall-24,173);text(c,'Screen',screen-25,173);
+ text(c,'Source',18,173);text(c,'Two slits',wall-20,173);text(c,'Screen',screen-25,173);
  if(wave&&!p.path){c.save();c.beginPath();c.rect(wall+4,66,screen-wall-8,88);c.clip();for(let i=0;i<14;i++)for(const y of[center-sep,center+sep]){const r=(i*18*p.lambda/550+t*25)%(W*.65);c.beginPath();c.arc(wall,y,r,-Math.PI/2,Math.PI/2);c.strokeStyle=col;c.globalAlpha=.33;c.stroke()}c.restore();}
  if(!wave)text(c,'Individual photon paths are not drawn.',18,196,'#fff',11);
  else text(c,p.path?'Without a stable phase relationship, fine fringes vanish.':'Wave contributions add at the screen.',18,196,'#fff',11);
- const y=244,H=h-440,X=x=>left+(x/.015+1)*W/2;
- text(c,wave?'2. Screen from the front · calculated intensity':`2. Screen from the front · ${photons.length.toLocaleString('en-GB')} detections`,18,225,'#fff',11);
+ const y=282,H=h-520,X=x=>left+(x/.015+1)*W/2;
+ text(c,wave?'2. Screen from the front · calculated intensity':`2. Screen from the front · ${photons.length.toLocaleString('en-GB')} detections`,18,241,'#fff',11);
  c.fillStyle='#080B0D';c.fillRect(left,y,W,H);
  if(wave||p.prediction){for(let i=0;i<Math.ceil(W);i++){const x=(i/W*2-1)*.015,v=P.fringe(x,p);c.fillStyle=col;c.globalAlpha=wave?v**.65:.16*v;c.fillRect(left+i,y,1.2,H)}c.globalAlpha=1;}
  c.save();c.beginPath();c.rect(left,y,W,H);c.clip();
@@ -234,12 +240,12 @@ function drawInterference(c,w,h,p,t,photons){
  if(!wave&&photons.length===0)text(c,'Click “+1” or start accumulating.',left+8,y+H*.52,'#fff',11);
  const bins=60,counts=new Array(bins).fill(0);for(const q of photons)counts[Math.min(bins-1,Math.max(0,Math.floor((q.x/.015+1)*bins/2)))]++;
  const total=Array.from({length:bins*8},(_,i)=>P.fringe(-.015+(i+.5)*.03/(bins*8),p)).reduce((a,b)=>a+b,0),expected=counts.map((_,i)=>{let sum=0;for(let j=0;j<8;j++)sum+=P.fringe(-.015+(i*8+j+.5)*.03/(bins*8),p);return wave?sum/8:photons.length*sum/total;});
- const hy=h-83,HH=48,max=wave?1:Math.max(1,...counts,...(p.prediction?expected:[]));
- text(c,wave?'3. Calculated brightness profile':'3. Events in 0.5 mm bins',18,h-142,'#fff',11);
+ const hy=h-102,HH=42,max=wave?1:Math.max(1,...counts,...(p.prediction?expected:[]));
+ text(c,wave?'3. Calculated brightness profile':'3. Events in 0.5 mm bins',18,h-180,'#fff',11);
  if(wave||p.prediction){line(c,expected.map((v,i)=>[left+(i+.5)*W/bins,hy-v/max*HH]),'#FFD1C3',1.5);}
- if(!wave){for(let i=0;i<bins;i++){c.fillStyle=col;c.fillRect(left+i*W/bins,hy-counts[i]/max*HH,Math.max(1,W/bins-1),counts[i]/max*HH);}text(c,`Highest bin: ${Math.max(0,...counts)}`,18,h-41,'#fff',10);}
+ if(!wave){for(let i=0;i<bins;i++){c.fillStyle=col;c.fillRect(left+i*W/bins,hy-counts[i]/max*HH,Math.max(1,W/bins-1),counts[i]/max*HH);}text(c,`Highest bin: ${Math.max(0,...counts)}`,18,h-76,'#fff',10);}
  line(c,[[left,hy],[right,hy]],'#6E4A3E');
- text(c,wave?'This predicts the pattern of many detections.':p.prediction?'Dots and bars: events; pale line: prediction.':'One dot is one event. Fringes emerge gradually.',18,h-16,'#fff',10);
+ text(c,wave?'This predicts the pattern of many detections.':p.prediction?'Dots and bars: events; pale line: prediction.':'One dot is one event. Fringes emerge gradually.',18,h-49,'#fff',10);
 }
 
 function drawMarsSky(c,w,h,p){
@@ -276,6 +282,6 @@ export function drawSunCloseup(canvas,p){
  const solar=display(skyLinearRGB(q.direct).map(x=>x/6.8e-5)),radius=Math.max(1.2,w/2*Math.tan(.266*Math.PI/180)/Math.tan(fov*Math.PI/360));
  // At the geometric horizon only the upper half of the solar disk is visible.
  c.save();c.beginPath();c.rect(0,0,w,p.sun===0?h/2:h);c.clip();dot(c,w/2,h/2,radius,'rgb('+solar.join(',')+')');c.restore();
- c.fillStyle='#181513bb';c.fillRect(8,8,Math.min(w-16,255),26);c.fillStyle='white';c.font='11px NAMU, sans-serif';c.fillText(skyCanvasCaption(p,'closeup'),15,26);
+ c.fillStyle='#181513bb';c.fillRect(8,8,Math.min(w-16,255),26);c.fillStyle='white';c.font='14px NAMU, sans-serif';c.fillText(skyCanvasCaption(p,'closeup'),15,26,w-30);
  canvas.dataset.solarCenter='0.5,0.5';canvas.dataset.exposure='shared-with-panorama';
 }
