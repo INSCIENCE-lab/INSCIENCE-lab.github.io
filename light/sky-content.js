@@ -192,11 +192,16 @@ export function showSkyTheory(doc,planet,fields){
   `<section><h3>${title[i]}</h3><p>${body[i]}</p>${formula?`<div class="formula">${i===0?formula.replaceAll('550 nm','550 нм'):formula}</div>`:''}<p class="skyTheoryRefs">${refLinks(refs).join(' · ')}</p></section>`
  ).join('');
  const rows=glossary.map(([keys,body])=>[keys.filter(k=>active.includes(k)),keys[0]==='dustH'&&planet==='mars'?marsHeightGuide[i]:body[i]]).filter(([keys])=>keys.length);
- article.innerHTML=`<h2>${mode.title[i]}</h2>${chapters}<section><h3>${headings[6][i]}</h3><div class="formula">I<sub>dir</sub> = I₀ exp(−τ) &nbsp; · &nbsp; σ<sub>R</sub>(λ) ∝ λ<sup>−4</sup></div><p>${headings[7][i]}</p><p class="skyTheoryRefs">${refLinks(['optical','transport']).join(' · ')}</p></section><section id="sky-parameters" aria-labelledby="sky-parameters-title"><h3 id="sky-parameters-title" tabindex="-1">${headings[0][i]}</h3><dl class="skyControlGuide">${rows.map(([keys,body])=>`<div><dt><strong>${keys.map(terms).join(' · ')}</strong></dt><dd>${body}</dd></div>`).join('')}</dl></section><section class="sources"><h3>${headings[1][i]}</h3><ul>${refLinks(mode.links).map(link=>'<li>'+link+'</li>').join('')}</ul></section>`;
+ const notes=article.querySelector('details.model-notes');
+ const limits=notes.querySelector('.callout');
+ notes.replaceChildren(notes.querySelector('summary'),limits);
+ notes.insertAdjacentHTML('beforeend',`<section><h3>${headings[6][i]}</h3><div class="formula">I<sub>dir</sub> = I₀ exp(−τ) &nbsp; · &nbsp; σ<sub>R</sub>(λ) ∝ λ<sup>−4</sup></div><p>${headings[7][i]}</p><p class="skyTheoryRefs">${refLinks(['optical','transport']).join(' · ')}</p></section>`);
+ article.innerHTML=`<h2>${mode.title[i]}</h2>${chapters}<section id="sky-parameters" aria-labelledby="sky-parameters-title"><h3 id="sky-parameters-title" tabindex="-1">${headings[0][i]}</h3><dl class="skyControlGuide">${rows.map(([keys,body])=>`<div><dt><strong>${keys.map(terms).join(' · ')}</strong></dt><dd>${body}</dd></div>`).join('')}</dl></section><section class="sources"><h3>${headings[1][i]}</h3><ul>${refLinks(mode.links).map(link=>'<li>'+link+'</li>').join('')}</ul></section>`;
+ article.querySelector('#sky-parameters').before(notes);
  addParameterHelp(doc,i);
  writeText(doc,'.settings .note p',mode.note[i]);
  writeText(doc,'.theoryaside .task p',mode.task[i]);
- writeText(doc,'.theoryaside .callout p',mode.limit[i]);
+ writeText(doc,'.model-notes .callout p',mode.limit[i]);
  writeText(doc,'.stage > p.stagefoot:last-child',headings[3][i]);
  writeText(doc,'#skySunset',headings[2][i]);
  writeText(doc,'#preset',headings[2][i]);

@@ -1,0 +1,43 @@
+details.model-notes {
+  --model-ink:#933519;--model-sub:#654536;--model-paper:#fff4ed;--model-rule:#edccbb;
+  min-width:0;max-width:100%;margin-block:1.25rem;scroll-margin-top:5rem;
+  overflow-wrap:anywhere;
+}
+#lab .model-notes {
+  --model-ink:#d5e451;--model-sub:#d9e3ee;--model-paper:#152337;--model-rule:#344661;
+}
+#energyHome .model-notes {
+  --model-ink:#69299c;--model-sub:#574364;--model-paper:#f7f1fc;--model-rule:#deceeb;
+}
+#why .model-notes {
+  --model-ink:#153f9c;--model-sub:#3b4665;--model-paper:#f1f5ff;--model-rule:#d3dcf3;
+  padding:0;background:none;border:0
+}
+details.model-notes > summary {
+  display:grid;grid-template-columns:1rem minmax(0,1fr);gap:.22rem .75rem;
+  min-height:44px;padding:1rem clamp(.85rem,2vw,1.5rem);
+  text-align:start;cursor:pointer;list-style:none;
+  color:var(--model-ink);background:var(--model-paper);border:1px solid var(--model-rule);
+  border-radius:.85rem;font:600 clamp(1.05rem,1rem + .25vw,1.25rem)/1.4 NAMU,sans-serif;
+}
+details.model-notes > summary::-webkit-details-marker{display:none}
+details.model-notes > summary::before {
+  content:"";grid-area:1/1;place-self:start center;width:0;height:0;margin-top:.36em;
+  border-left:.54em solid currentColor;border-block:.36em solid transparent;
+}
+details.model-notes[open] > summary::before{transform:rotate(90deg)}
+details.model-notes > summary > span{grid-column:2}
+details.model-notes > summary > span+span {
+  color:var(--model-sub);font:400 clamp(.95rem,.92rem + .18vw,1.1rem)/1.45 NAMU,sans-serif
+}
+details.model-notes > summary:hover{border-color:currentColor}
+details.model-notes > summary:focus-visible{outline:3px solid var(--model-ink);outline-offset:3px}
+details.model-notes[open] > summary{margin-bottom:1rem}
+#lab .model-notes > :is(.transfer-theory,.sat-theory){margin-top:0}
+#lab .model-notes > .sources{margin-top:1rem}
+#main .model-notes section{margin-block:1.25rem}
+#main .model-notes .callout{margin:1rem 0}
+#main .sourceshome .model-notes > strong {display:block;margin-bottom:.5rem}
+#energyHome .model-notes .model-list{color:#624e70}
+#energyHome .model-notes .model-list > li+li{margin-block-start:.7rem}
+#energyHome .model-notes .model-list > li::marker{color:#812ab7}
