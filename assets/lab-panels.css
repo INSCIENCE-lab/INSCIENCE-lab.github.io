@@ -1,0 +1,42 @@
+.lab-switches{display:flex;gap:.55rem;flex-wrap:wrap;margin:0 0 1rem}
+.lab-switches button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:.65rem;padding:.5rem .85rem;min-height:44px;font:inherit;font-size:1rem;cursor:pointer;line-height:1.3}
+.lab-switches button:hover,.lab-switches button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.lab-switches button[aria-expanded=false]{border-style:dashed}
+#lab.fold-catalog,.fold-options :is(.simulation-grid,.sat-layout,.transfer-layout,.labgrid,.workspace),#lab.fold-options #gravity-projectile-stable .gp-grid{grid-template-columns:minmax(0,1fr)!important}
+#lab.fold-catalog>.experiment-nav,#laboratory.fold-catalog>:is(.section-line,.experiment-tabs),
+#lab.fold-options :is(.controls-card,.sat-settings,.transfer-controls,.gp-controls),
+#laboratory.fold-options .workspace>.sidebar,#main.fold-options .labgrid>.settings{display:none!important}
+:is(#lab,#laboratory,#main) :is(.param-head,.parameter-label,.sat-control,.transfer-controls,.gp-field,.settings .field) :is(label,output,select),
+#lab #gravity-projectile-stable .gp-field label{font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+:is(#lab,#laboratory,#main) :is(.parameter,.sat-settings,.settings,.transfer-controls,.gp-controls) :is(select,input[type=number]){font-size:1rem;min-width:0;max-width:100%;min-height:42px}
+:is(#lab,#laboratory,#main) :is(.parameter,.sat-settings,.settings,.transfer-controls,.gp-controls) input[type=range]{min-height:30px}
+:is(#lab,#laboratory,#main) :is(.transport,.event-strip,.view-tabs,.experiment-nav,.live-data,.stage,.sceneTools,.sat-media,.transfer-play,.time-control,.controls-card,.sat-settings,.experiment-tabs) :is(button,label,output,strong),
+:is(#lab,#laboratory,#main) :is(.event-strip,.live,.small,.scene-caption,.settings-note,.scene-bottom-label,.scene-top-label,.stagefoot,.sat-media p,.field small,.experiment-nav button span,.time-control b){font-size:.9rem;line-height:1.45}
+#lab .experiment-nav button strong{font-size:1rem}
+#lab .transfer-controls h3{margin:0 0 .75rem;font-size:1.25rem}
+#lab :is(.scene-top-label,.scene-bottom-label)[hidden]{display:none!important}
+#lab .param-head,#laboratory .parameter-label,#main .settings .field label{flex-wrap:wrap;gap:.3rem}
+#lab .param-head output,#laboratory .parameter-label output{white-space:normal}
+@media(max-width:480px){
+ .lab-switches button{font-size:.9rem;padding:.45rem .6rem}
+ #lab .scene-bottom-label{font-size:.78rem}
+}
+#lab .experiment-button>span:last-child{min-width:0;overflow-wrap:anywhere}
+#lab .experiment-button small{font-size:.82rem;color:#9facbf}
+#lab .experiment-button.active small{color:#c3cb78}
+#lab .camera-controls button{min-width:36px;min-height:36px}
+#lab .scene-bottom-label{max-width:calc(100% - 150px)}
+@media(max-width:760px){
+ #lab .experiment-button{flex:1 1 140px;min-width:0}
+ #lab .experiment-nav button strong{font-size:.9rem}
+ #lab .experiment-nav button>span:first-child{font-size:.8rem}
+}
+@media(max-width:480px){
+ #lab .scene-bottom-label{display:none}
+ .stage .sceneViewport{max-height:none}
+}
+@media(max-width:760px){
+ #laboratory #scene text{font-size:23px}
+}
+#lab .sat-settings input.sat-number{font-size:1rem;min-height:42px}
+#lab .view-tabs[hidden]{display:none}

@@ -4,7 +4,10 @@ export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const rad=d=>d*Math.PI/180;
 export function planck(nm,T){let l=nm*1e-9;return 2*H*C*C/(l**5*Math.expm1(H*C/(l*K*T)));}
 export function cmf(l){const g=(m,a,b)=>{let t=(l-m)*(l<m?a:b);return Math.exp(-t*t/2)};return [1.056*g(599.8,.0264,.0323)+.362*g(442,.0624,.0374)-.065*g(501.1,.049,.0382),.821*g(568.8,.0213,.0247)+.286*g(530.9,.0613,.0322),1.217*g(437,.0845,.0278)+.681*g(459,.0385,.0725)];}
-export function spectralRGB(samples){let xyz=[0,0,0];for(let [l,v]of samples){let q=cmf(l);q.forEach((x,i)=>xyz[i]+=x*v)}let [x,y,z]=xyz;let rgb=[3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z];let m=Math.max(...rgb,1e-40);return rgb.map(v=>Math.round(255*(clamp(v/m,0,1)<=.0031308?12.92*clamp(v/m,0,1):1.055*clamp(v/m,0,1)**(1/2.4)-.055)));}
+export function spectralRGB(samples){let xyz=[0,0,0];for(let [l,v]of samples){// The Gaussian fit drifts towards green in the far red when
+// normalized. Keep a saturated red hue for monochromatic displays
+// only. Integrated spectra still use the actual wavelength.
+let q=cmf(samples.length===1 && l>660 && l<=780 ? 660 : l);q.forEach((x,i)=>xyz[i]+=x*v)}let [x,y,z]=xyz;let rgb=[3.2406*x-1.5372*y-.4986*z,-.9689*x+1.8758*y+.0415*z,.0557*x-.204*y+1.057*z];let m=Math.max(...rgb,1e-40);return rgb.map(v=>Math.round(255*(clamp(v/m,0,1)<=.0031308?12.92*clamp(v/m,0,1):1.055*clamp(v/m,0,1)**(1/2.4)-.055)));}
 export function colour(nm){if(nm<380||nm>780)return '#FFD1C3';return `rgb(${spectralRGB([[nm,1]]).join(',')})`;}
 export const sinc=x=>Math.abs(x)<1e-7?1:Math.sin(x)/x;
 export function fringe(x,p){let s=x/Math.hypot(p.L,x),beta=Math.PI*p.a*1e-6*s/(p.lambda*1e-9),phi=Math.PI*p.d*1e-3*s/(p.lambda*1e-9);return sinc(beta)**2*(p.path?0.5:Math.cos(phi)**2);}

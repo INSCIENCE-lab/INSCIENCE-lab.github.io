@@ -245,6 +245,19 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
 
 .lab-back{display:inline-block;margin-top:12px;color:#073ca7;font-weight:bold;text-underline-offset:3px}
 .lab-back+.hero{margin-top:14px}
+
+#setup-toggle,.controls button,.demo-play{min-height:44px}
+#setup-toggle{padding:.5rem .85rem;margin-bottom:12px}
+.controls h3{grid-column:1/-1;font-size:1.25rem;margin:0}
+.controls[hidden]{display:none}
+.sim-layout.wide{grid-template-columns:minmax(0,1fr)}
+@media(max-width:480px){
+ .hero .space-scene{position:relative;inset:auto;width:100%;height:159px}
+ .hero .earth-wrap{left:50%;top:47%}
+ .hero .hero-copy>p:last-child{max-width:none}
+ .hero .hero-copy{padding-bottom:0}
+ .controls .presets button{font-size:.9rem}
+}
 </style>
 </head>
 <body>
@@ -284,6 +297,7 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
       <div><h2 id="simTitle">Вечір над Україною</h2><p>Натисни на місто на мапі, щоб дізнатися час заходу.</p></div>
       <span class="timezone" id="timezone">Київський час</span>
     </div>
+    <button id="setup-toggle" type="button" aria-controls="setup-panel" aria-expanded="true">− Налаштування</button>
     <div class="sim-layout">
       <div class="map-card">
         <p id="mapDescription" class="sr-only">Мапа показує освітлену частину України, цивільні сутінки та території після цивільних сутінків. Міста можна вибирати клавішами Enter або Пробіл.</p>
@@ -319,7 +333,8 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
         </div>
       </div>
 
-      <aside class="controls" aria-label="Керування симуляцією">
+      <aside class="controls" id="setup-panel" aria-label="Налаштуй дослід">
+        <h3>Налаштуй дослід</h3>
         <div class="date-block">
           <div class="control-heading"><label for="date">Обери дату</label><button id="today" class="text-button" type="button">Сьогодні</button></div>
           <div class="date-field">
@@ -1047,5 +1062,13 @@ connectWhyDemo(document.querySelector('[data-demo=tilt]'), renderTiltDemo, 12000
 connectWhyDemo(document.querySelector('[data-demo=twilight]'), renderTwilightDemo, 9500);
 
 </script>
-</body>
+<script>
+document.querySelector('#setup-toggle').onclick=function(){
+ const panel=document.querySelector('#setup-panel');
+ panel.hidden=!panel.hidden;
+ panel.parentElement.classList.toggle('wide',panel.hidden);
+ this.setAttribute('aria-expanded',String(!panel.hidden));
+ this.textContent=(panel.hidden?'+':'−')+' Налаштування';
+};
+</script></body>
 </html>
