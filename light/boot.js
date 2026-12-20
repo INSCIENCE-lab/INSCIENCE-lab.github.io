@@ -18,8 +18,8 @@ if(language!=='uk'){
  for(const a of document.querySelectorAll('.inscience-network a[href]')){const url=new URL(a.href);url.searchParams.set('lang',language);a.href=url;}
 }
 document.querySelector('link[rel=canonical]').href='https://inscience-lab.github.io/light/?lang='+language;
-if(language==='it'||language==='es'){const {installLanguage}=await import('./romance.js?v=editorial1');installLanguage(language);}
-await import(language!=='uk'?'./app-en.js?v=red2':'./app.js?v=red2');
+if(language==='it'||language==='es'){const {installLanguage}=await import('./romance.js?v=explanations2');installLanguage(language);}
+await import(language!=='uk'?'./app-en.js?v=explanations2':'./app.js?v=explanations2');
 
 document.getElementById('lightLoading')?.remove();
 }

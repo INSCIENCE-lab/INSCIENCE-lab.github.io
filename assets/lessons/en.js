@@ -3,7 +3,7 @@ export default {
     "What would a scale read in a falling lift?",
     "The scale under your feet measures how hard you press on it. This is your *apparent weight*. In free fall you and the scale accelerate together. Nothing compresses the scale, yet Earth still pulls you down.",
     "=g = GM / (R + h)²",
-    "Add height h to Earth’s radius R to get the distance from its centre. G is the gravitational constant and M is Earth’s mass. The result g tells you how much speed a falling object gains each second.",
+    "Add height h to Earth’s radius R to get the distance from its centre. G is the gravitational constant and M is Earth’s mass. The result g is the local acceleration due to gravity. Near Earth’s surface, an object dropped from rest gains about 9.82 m/s of downward speed in the first second.",
     "=F = mg     ·     N − mg = ma",
     "Multiply by your mass m to get the pull F. Taking up as positive, the upward support force N minus mg gives mass times acceleration a. At rest N equals mg. Falling freely, N is zero.",
     ">Change 50 kg to 100 kg. What doubles?",
@@ -15,7 +15,7 @@ export default {
     "=m₁r₁ = m₂r₂     ·     r₁ + r₂ = d",
     "Each mass m times its distance r from the pivot gives the same result. Both distances add up to the separation d. The subscripts tell you which star to follow.",
     "=v² = G(m₁ + m₂) / d     ·     T = 2πd / v",
-    "For a circle, the sum of the masses and the gravitational constant G set the relative speed v. Divide the circumference of the relative orbit by that speed to get the time for one turn, the *period* T.",
+    "For a circular orbit, the relative speed v depends on the separation d and the sum of the two masses. G is the gravitational constant. Divide the circumference of the relative orbit by that speed to get the time for one turn, the *period* T.",
     ">Try 1 and 2 solar masses, one astronomical unit apart, with the speed factor at 1. Where is the pivot?",
     "One third of the way from the heavier star. Tilt the view. A circle can look oval even while the separation stays constant."
   ],
@@ -23,7 +23,7 @@ export default {
     "What happens at the top of a jump?",
     "As soon as your feet leave the ground, the push ends. You keep rising while gravity takes away upward speed. At the top your speed is zero for an instant. Gravity still acts, so you start falling.",
     "=v = v₀ − gt     ·     t↑ = v₀ / g",
-    "Each figure leaves with the same speed v₀. Each second the planet takes away g units of upward speed. Set v to zero to find the time to the top.",
+    "Each figure leaves with the same speed v₀. Over a short vertical jump we treat the downward acceleration g as constant and ignore air resistance. After time t the upward velocity has decreased by gt. Set v to zero to find the time to the top.",
     "=h = (v₀ / 2)t↑ = v₀² / (2g)",
     "Speed decreases evenly, so its average is half the starting speed. Multiply by the time going up to find height h.",
     ">Would a 0.50 m jump on Earth clear a metre on Mars?",
@@ -36,8 +36,8 @@ export default {
     "Imagine the launch arrow casting shadows onto horizontal and vertical rulers. Cosine and sine give the fractions of launch speed v₀ along each ruler for angle α above the horizontal.",
     "=x = v₀ₓt     ·     y = h₀ + v₀ᵧt − gt²/2",
     "In time t the ball moves x horizontally. Add the upward motion to starting height h₀ and subtract the drop due to gravity g. The downward speed added by gravity grows from zero to gt, averaging gt/2.",
-    ">Launch at 20 m/s and 45°. How fast is the ball at the top?",
-    "Both components start at 14.14 m/s. About 1.44 seconds later the vertical one vanishes. Without air resistance the horizontal one is still 14.14 m/s."
+    ">Set g to 9.81 m/s² and launch at 20 m/s at 45° above the horizontal. How fast is the ball at the top?",
+    "Both components start at 14.14 m/s. About 1.44 seconds later the vertical one vanishes. Without air resistance the horizontal one is still 14.14 m/s. Only a vertical throw brings the ball to a complete stop at the top."
   ],
   "satellite": [
     "How do you fall and keep missing Earth?",
@@ -45,9 +45,9 @@ export default {
     "=v²/r = GM/r²     →     vₖ = √(GM/r)",
     "Turning at speed v in a circle of radius r requires inward acceleration v²/r. Earth supplies GM/r², where G is the gravitational constant and M its mass. Equate them to find circular speed. At 250 km altitude, use 6621 km from the centre.",
     "=ε = v²/2 − GM/r     ·     v₂ = √2 vₖ",
-    "The energy per kilogram ε adds motion and gravitational interaction. We set the latter to zero infinitely far away. Zero total energy gives escape speed v₂. Negative energy can still mean a path through Earth.",
+    "Add kinetic and gravitational potential energy per kilogram to get ε. We take the potential energy to be zero at infinity. For a tangential launch without drag, setting ε to zero gives the escape speed v₂. Negative energy can still mean a path through Earth.",
     ">Switch off drag. Try 7.76, 9 and 11 km/s at 250 km. What changes?",
-    "Expect a near circle, an ellipse and escape. Tilt the orbit to change its plane. The node sets where that plane crosses the equator. Dragging the scene changes only your view."
+    "Expect a near circle, an ellipse and escape. Tilt the orbit to change its plane. Change the longitude of the ascending node to rotate the line where the orbital plane meets the equatorial plane. Dragging the scene changes only your view."
   ],
   "transfer": [
     "Where should you aim for Mars?",
@@ -55,13 +55,13 @@ export default {
     "=a = (r₁ + r₂)/2     ·     t = π√(a³/μ)",
     "Average the orbital radii to get half the long axis a. The Sun’s gravitational parameter μ is G times its mass. Kepler’s law gives the travel time t for half an orbit, hence π instead of 2π.",
     "=v² = μ(2/r − 1/a)     ·     Eₖ = mv²/2",
-    "At solar distance r the first relation gives speed v. The second gives kinetic energy for mass m. Subtract the initial energy from the final one to compare boosts in the same direction. Fuel use also depends on the engine.",
-    ">Why aim about 44° ahead in the Earth–Mars model?",
-    "The trip takes about 259 days. Mars covers about 136° while you cover 180°. During a flyby, a planet turns your velocity. Adding the planet’s motion can then give a different speed relative to the Sun. That is a gravity assist."
+    "The first equation gives speed v at distance r from the Sun. The second gives the kinetic energy of a craft of mass m in the Sun’s frame. For each burn, subtract the initial velocity vector from the final one. The length of this difference is Δv. Even a change of direction at constant speed costs Δv. Add the magnitudes for the two burns. Fuel use also depends on the craft’s mass and its engine.",
+    ">Where should Mars be relative to Earth when you leave for a Hohmann transfer?",
+    "The craft travels halfway around the Sun in about 259 days. Mars moves about 136° in that time, so it must start about 180° − 136° = 44° ahead of Earth, measured at the Sun. The craft leaves along the tangent to Earth’s orbit. Try a flyby next. In the planet’s frame the craft can turn while keeping the same speed far before and after the encounter. In the Sun’s frame it can gain or lose speed. This is a *gravity assist*."
   ],
   "pn": [
     "Why does the orbit draw petals?",
-    "Mark the direction of closest approach. After another circuit it has turned slightly. This rotation of the nearest point, the *pericentre*, is called *precession*.",
+    "Mark the direction of closest approach. For an isolated Newtonian pair it points the same way on the next pass. With the relativistic correction it turns slightly. This rotation of the nearest point, the *pericentre*, is called *precession*.",
     "=r_g = GM/c²     ·     ε = r_g/r",
     "Turn total mass M into a length using G and light speed c. Compare this length with separation r. When this ratio and speeds relative to light are small, a first correction to Newton’s model makes sense. It is called *1PN*.",
     "=Δφ ≈ 6πr_g / [a(1 − e²)]",
@@ -75,13 +75,13 @@ export default {
     "=r_g = GM/c²     ·     R = r/r_g",
     "The mass M sets a length through the gravitational constant G and light speed c. R counts these lengths from the centre. At R = 2 lies the horizon of this nonrotating black hole.",
     "=vₖ/c = 1/√(R − 2)     ·     vφ = f vₖ",
-    "An observer hovering at R measures circular speed vₖ. The slider f multiplies this speed along the tangent. The radial component is negative inward. Circular orbits are stable above R = 6.",
+    "An observer hovering at R measures circular speed vₖ. The slider f multiplies this speed along the tangent. The radial component is negative inward. Circular orbits are stable above R = 6. A massive craft can follow a circular geodesic only for R > 3. Between 3 and 6 these orbits are unstable. R = 6 is the boundary of stability.",
     ">Start at R = 12 with no radial motion. Change f from 1 to 0.9.",
     "A circle needs about 0.316 c. At f = 0.9 the ship starts at 0.285 c and plunges towards the horizon. Try f = 0.95 instead. The radius falls to about 8.46 gravitational radii and then rises. Both paths start inward. Watch long enough to tell them apart."
   ],
   "lens": [
     "Why does massless light bend?",
-    "Trace two incoming rays. The closer one can change direction much more. Extend its final direction backwards and the star appears displaced. This is *gravitational lensing*. Light locally travels at c along a path of zero spacetime interval, a *null geodesic*.",
+    "Trace two rays arriving from far away with different offsets from the centre of a non-rotating black hole. The closer one can change direction much more. Extend its final direction backwards and the star appears displaced. This is *gravitational lensing*. Light locally travels at c along a path of zero spacetime interval, a *null geodesic*.",
     "=r_g = GM/c²     ·     α ≈ 4r_g/b",
     "Extend the incoming line straight ahead. Its perpendicular distance from the centre is b, the *impact parameter*. G is the gravitational constant and M the mass. Far from the hole the angle α in radians falls roughly as 1/b.",
     "=bcrit = 3√3 r_g ≈ 5.196 r_g",
@@ -97,35 +97,35 @@ export default {
     "=τ = T √(1 − rₛ/r)     ·     Δt = T − τ",
     "Multiply by T, then subtract the reading from T to find the lag. A freely orbiting clock also moves. For a circular orbit replace rₛ/r by 3rₛ/(2r) under the root.",
     ">Set r/rₛ to 5 and distant time to one day. What does a hovering clock near either black hole record?",
-    "24 × √0.8 gives about 21.47 hours. Both holes give the same fraction at equal scaled radii. This location would be inside Earth, where this exterior formula cannot be used."
+    "24 × √0.8 gives about 21.47 hours. At the same radius a freely orbiting clock records 24 × √0.7 ≈ 20.08 hours. Both black holes give the same result for the same radius ratio and type of motion. This location would be inside Earth, where this exterior formula cannot be used."
   ],
   "pendulum": [
     "Where is a swing fastest?",
-    "Release a raised swing. The energy stored by lifting it, *potential energy*, becomes energy of motion, *kinetic energy*. Watch the bars as it crosses the bottom.",
+    "Turn off drag and release a raised swing from rest. The energy stored by lifting it, *potential energy*, becomes energy of motion, *kinetic energy*. Watch the bars as it crosses the bottom.",
     "=h = L(1 − cos θ)     ·     Ep = mgh",
     "A string of length L tilted by θ from vertical reaches down L cos θ. The missing length is the height h above the bottom. Multiply by mass m and gravitational acceleration g to get joules.",
     "=Ek = mv²/2     ·     mgh₀ = mv²/2",
     "With no drag all the initial energy at height h₀ becomes motion at the bottom. Cancel m on both sides to get speed v = √(2gh₀).",
     ">Try 2 m, 60° and 1 kg without drag. What speed do you predict?",
-    "Cosine of 60° is 0.5. A one-metre drop converts 9.81 J into motion, giving 4.43 m/s. Turn on drag and follow the internal energy bar."
+    "The cosine of 60° is 0.5. A one-metre drop converts 9.81 J into motion, giving 4.43 m/s. Turn on drag and follow the internal energy bar."
   ],
   "track": [
     "Can the cart climb higher than its start?",
-    "Release a cart without pushing. It speeds up downhill and slows uphill. Add energy of height and motion to get *mechanical energy*.",
+    "Release a cart without pushing. It speeds up downhill and slows uphill. Add the gravitational potential energy and the kinetic energy to get *mechanical energy*.",
     "=Emech = mgh + mv²/2",
     "The cart has mass m, height h and speed v along the track. Gravity g sets the energy gained per metre of height per kilogram. At both turning points v is zero. Without losses the heights match.",
     "=Fd = −mγv     ·     P = mγv²",
     "Drag opposes motion, hence the minus sign. The rate γ in inverse seconds sets the strength of this resistance. Multiply force magnitude by speed to find power P transferred to internal energy.",
     ">Start a 2 kg cart at 3 m. What if it converts a third of its initial energy into internal energy before turning?",
-    "Initially 2 × 9.81 × 3 = 58.86 J. Two thirds remain, enough for 2 m. Try dividing your measured remaining mechanical energy by mg."
+    "Initially 2 × 9.81 × 3 = 58.86 J. Two thirds remain, enough for 2 m. At the turning point the cart stops for an instant. Divide its remaining mechanical energy by mg to find the height."
   ],
   "spring": [
     "Why does the block overshoot the middle?",
     "Stretch a spring and release it. At the middle the pull vanishes, but the block is already moving. This position is called *equilibrium*.",
     "=F = −kx",
     "Displacement x tells you how far and which way. The force F points back, hence the minus sign. Force per metre measures the *stiffness* k.",
-    "=Es = (kx/2)x = kx²/2",
-    "Stretch slowly. Your force grows from zero to kx. Average force times distance gives the work stored as elastic energy.",
+    "=E_s = (kx/2)x = kx²/2",
+    "Stretch the spring slowly from equilibrium without friction. Your force grows from zero to kx. Average force times distance gives the work stored as elastic energy.",
     ">At 40 N/m, double the stretch from 0.20 to 0.40 m. Does the energy double?",
     "It rises from 0.8 to 3.2 J. Both average force and distance double. With no drag a 1 kg block then reaches about 2.53 m/s at the middle."
   ],
@@ -136,36 +136,38 @@ export default {
     "Opposite velocities v₁ and v₂ can cancel in the momentum sum for equal masses. Squaring them makes both contributions to kinetic energy positive.",
     "=e = (u₂ − u₁)/(v₁ − v₂)",
     "Divide separation speed after impact by approach speed before. The resulting *coefficient of restitution* e is 1 for an elastic impact and 0 when the carts move together.",
-    ">Use 1 kg each at +2 and −2 m/s. Compare e = 1 and e = 0.",
+    ">Set each cart to 1 kg and their velocities to +2 and −2 m/s. Try “Elastic collision” (e = 1), then choose “Inelastic collision” and set e = 0. Where do the 4 J go?",
     "Each has 2 J. In an elastic impact they exchange velocities. If they stick, both stop and the model counts 4 J as internal energy."
   ],
   "lamp": [
     "Does more light always drain the battery faster?",
     "Imagine a battery holding 1000 J. Each second it pays out a portion. Some becomes visible light and the rest heats the surroundings in this model.",
     "=P = E/t     →     E = Pt",
-    "Energy E used per time t is *power* P. One watt means one joule each second. At steady power multiply by running time to get the energy used.",
+    "Divide the energy E used by the time t to find the *average power* P. One watt means one joule each second. At steady power multiply by running time to get the energy used.",
     "=Evis = ηPt     ·     Eheat = (1 − η)Pt",
     "Divide the percentage going into visible light by 100 to get η. Subtract that fraction from one for the heating share. Perceived brightness also depends on colour.",
     ">At 40 W compare 5% and 35% after 10 s.",
-    "Both use 400 J. Light receives 20 or 140 J and heating 380 or 260 J. A 1000 J battery lasts 25 seconds either way."
+    "Both use 400 J. The lamps emit 20 J and 140 J as visible light, leaving 380 J and 260 J for heating, respectively. A 1000 J battery lasts 25 seconds either way."
   ],
   "wave": [
-    "What waves in empty space?",
+    "What oscillates as light travels through empty space?",
     "Watch one point. A tiny charge there would feel a force changing direction. That reveals an *electric field*. Light also has a magnetic field. The curves show fields, not the path of a particle.",
     "=c = λν     ·     ν = c/λ",
-    "The crest spacing is wavelength λ. The number passing each second is frequency ν. Multiply them for vacuum light speed c. One nanometre is a billionth of a metre.",
+    "The crest spacing is wavelength λ. The number of crests passing a fixed point each second is the frequency ν. Multiply them for vacuum light speed c. One nanometre is a billionth of a metre.",
     "=Eph = hν = hc/λ     ·     I ∝ E₀²",
     "One packet of light, a *photon*, carries energy equal to Planck’s constant h times frequency. Intensity I measures power per area and scales with the square of peak electric field E₀.",
+    "At 800 nm the radiation is infrared, so the colour on screen is a visual aid. At 400 nm the light is visible as violet.",
     ">Halve the wavelength from 800 to 400 nm. Then separately double the field amplitude.",
     "Halving wavelength doubles energy per photon. Doubling amplitude at fixed wavelength gives four times the intensity at unchanged energy per photon."
   ],
   "interference": [
     "How do dots become stripes?",
     "Add one hit, then a thousand. Waves from the two slits can reinforce when crests meet or cancel when a crest meets a trough. This pattern of reinforcement and cancellation is *interference*.",
-    "=Δ = d sin θ     ·     Δ = kλ",
-    "The difference in travel distances Δ depends on slit separation d and viewing angle θ. An integer k of wavelengths λ gives reinforcement.",
+    "=Δ ≈ d sin θ     ·     Δ = kλ",
+    "For a distant screen, the path difference Δ depends on slit separation d and the angle θ from straight ahead. Here crests leave both slits together, or *in phase*. When one path is longer by a whole number k of wavelengths λ, crests meet again. An extra half wavelength makes a crest meet a trough.",
     "=Δx ≈ λL/d",
     "Near the centre, angle in radians is approximately sideways distance divided by screen distance L. This gives the fringe spacing Δx. Individual slit width sets the broader envelope.",
+    "A steady phase difference keeps the fringes in place. This is *coherence*. With complete loss of coherence, the fine fringes disappear but the broad pattern from each slit remains.",
     ">Try coherent light at 600 nm, L = 2 m and d = 0.30 mm. Where is the next bright stripe?",
     "Convert lengths to metres. The result is 0.004 m or 4 mm. Double d to get 2 mm. More hits reveal the distribution more clearly."
   ],
@@ -173,9 +175,9 @@ export default {
     "Why does a narrower slit give a wider spot?",
     "Light from different parts of an opening reaches a distant screen along different paths. This spreading around an opening is *diffraction*.",
     "=(a/2) sin θ = λ/2     →     sin θ = λ/a",
-    "Pair each point in one half of the slit with its partner half a width a away. A path difference of half a wavelength λ cancels each pair. The angle θ marks the first dark band.",
+    "Call the slit width a. Pair each point in the upper half with a point a/2 below it. A path difference of half a wavelength λ cancels each pair. The angle θ marks the first dark band.",
     "=sin θ₁ ≈ 1.22λ/D     ·     d sin θ = kλ",
-    "A circular hole of diameter D gives a dark ring instead. For a row of slits spaced by d, integer orders k mark the main bright peaks. More slits sharpen them.",
+    "A circular hole of diameter D gives a dark ring instead. For a row of slits spaced by d, integer orders k mark the main bright peaks. More slits sharpen them. For a circular opening use the diameter shown as a in the controls for D.",
     ">At 500 nm reduce one slit from 10 to 5 micrometres. Does the first dark band move?",
     "Yes. Divide 0.5 micrometres by each width. The sine rises from 0.05 to 0.10. The angle changes from about 2.87° to 5.74°."
   ],
@@ -183,15 +185,15 @@ export default {
     "Can adding a filter let light through?",
     "Cross two filters at 0° and 90°. Insert a third at 45° between them. The direction of electric field oscillations is part of what we call *polarization*. Each filter selects its own direction.",
     "=Eout = Ein cos θ     ·     Iout = Iin cos² θ",
-    "Project the incoming field E onto the filter axis like a shadow. The amplitude picks up a cosine of angle θ. Intensity I scales as amplitude squared, giving Malus’s law.",
+    "Project the incoming field E onto the filter axis like a shadow. For linearly polarised light, θ is the angle between its polarisation direction and the filter axis. The signed field component is the incident field times cos θ. Intensity I scales as amplitude squared, giving Malus’s law.",
     "=I₁ = I₀/2     ·     I₃ = I₁ cos² 45° cos² 45°",
     "Unpolarized light has no preferred direction, so half the initial intensity passes the first filter. Use the angle between neighbouring axes for each next step.",
-    ">What fraction survives 0°, 45° and 90°?",
+    ">What fraction of unpolarised light passes through filters at 0°, 45° and 90°?",
     "Half, then a quarter, then an eighth or 12.5%. The middle filter changes the direction reaching the last one. Rotate it to zero and the output disappears."
   ],
   "refraction": [
     "Why does a spoon look bent in water?",
-    "One end of a wavefront slows first as it enters water at an angle. The front turns. This change of direction is *refraction*. Your eye traces the last segment straight back.",
+    "Light from the submerged part of the spoon speeds up as it passes from water to air. At an angle, one side of a wave crest reaches the air first, so the crest turns. This bending is *refraction*. Your eye traces the outgoing light straight back, making the submerged part appear shifted.",
     "=n = c/v     ·     n₁ sin θ₁ = n₂ sin θ₂",
     "Divide vacuum speed c by wave speed v to get refractive index n. Measure both angles from the line perpendicular to the boundary. Higher index means a smaller angle for the transmitted ray.",
     "=sin θcrit = n₂/n₁     (n₁ > n₂)",
@@ -201,31 +203,31 @@ export default {
   ],
   "photoelectric": [
     "Why can bright red light fail to release electrons?",
-    "An electron needs a minimum energy to leave a metal. This is the *work function* W. In this model each electron gets one photon per attempt. More photons give more attempts.",
+    "An electron needs a minimum energy to leave a metal. This is the *work function* W. In this model an electron can escape by absorbing a single photon if it carries enough energy. More photons give more attempts.",
     "=Eph = hc/λ     ·     Kₘₐₓ = Eph − W",
     "Planck’s constant h times light speed c divided by wavelength λ gives photon energy. Subtract W to find maximum kinetic energy. A negative difference means no emission.",
     "=eUstop = Kₘₐₓ",
-    "A retarding voltage can stop even the fastest electrons. Multiply stopping voltage by charge magnitude e for the energy barrier. One electron crossing one volt exchanges one electronvolt.",
+    "Raise the opposing voltage until even the fastest electrons can no longer reach the collector. This minimum voltage is the *stopping voltage*. Multiply it by the magnitude e of the electron’s charge to get the energy barrier. An electron gains one electronvolt of energy when accelerated through a potential difference of one volt.",
     ">Try caesium at zero voltage. Compare 700 and 400 nm.",
     "Divide 1240 eV·nm by each wavelength. The first gives 1.77 eV, below 2.14 eV. The second gives 3.10 eV, leaving 0.96 eV. About one volt stops the current."
   ],
   "atom": [
     "Why do atoms produce fine lines of colour?",
-    "Imagine steps with only certain heights available. Atoms have allowed *energy levels*. The diagram shows energy, not height above a nucleus.",
+    "Imagine steps with only certain heights available. While the electron is bound, only certain energies are possible. We call these *energy levels*. A downward transition can release the energy difference as a photon. The diagram shows energy, not height above a nucleus.",
     "=Eₙ ≈ −13.6 eV / n²     ·     ΔE = Ehigh − Elow",
-    "Hydrogen levels are numbered by integers n. Zero means separated particles at rest. Bound levels are negative. Subtract the lower energy from the higher one to find photon energy.",
+    "In this hydrogen model, n is a positive integer starting at 1. Zero means separated particles at rest. Bound levels are negative. Subtract the lower energy from the higher one to find photon energy.",
     "=λ = hc/ΔE",
     "Divide Planck’s constant h times light speed c by this gap for wavelength λ. Other atoms use tabulated levels.",
     ">Compare the hydrogen transition from 3 to 2 with the reverse.",
-    "A gap of about 1.89 eV gives 1240/1.89 ≈ 656 nm, a red line. Absorption and emission reverse the energy flow but preserve the gap."
+    "The gap is about 1.89 eV. Using unrounded values, the model gives a vacuum wavelength of 656.47 nm, the red Hα line. The atom emits a photon going from 3 to 2 and absorbs a photon of the same energy going from 2 to 3."
   ],
   "molecule": [
     "How can a molecule store energy?",
     "Picture two balls joined by a spring. Together they can rotate or vibrate. A molecule can also change electronic state. Each kind of motion has allowed energy levels.",
     "=Erot = BJ(J + 1)     ·     ΔErot = 2BJ",
-    "J numbers rotational states. The constant B sets their spacing. Subtract the energy at J − 1 from that at J to get 2BJ. Here B is 0.00024 eV.",
+    "For two atoms a fixed distance apart, J labels the rotational states starting at zero. The constant B sets their spacing. Subtract the energy at J − 1 from that at J to get 2BJ. Here B is 0.00024 eV.",
     "=Ein = Eout + ΔEother     ·     λ = hc/Eph",
-    "A molecule can absorb light, transfer some energy to other motion and emit light. This is *fluorescence*. The outgoing photon has less energy, hence a longer wavelength since hc is constant.",
+    "A molecule can absorb light, transfer some energy to other motion and emit light. This is *fluorescence*. The outgoing photon has less energy, hence a longer wavelength λ. Here h is Planck’s constant and c is the speed of light in vacuum.",
     ">If 3.10 eV enters and 0.70 eV goes elsewhere, what colour comes out?",
     "The remaining 2.40 eV gives about 517 nm instead of the incoming 400 nm. These values describe the example molecule only."
   ],
@@ -233,8 +235,9 @@ export default {
     "Why is there light away from the star?",
     "Light arriving from another part of the sky has changed direction. Molecules and suspended particles do this through *scattering*. Taking up energy is called absorption.",
     "=Idir / I₀ = exp(−τ)",
-    "Optical depth τ measures how much the direct beam is weakened along a path. Divide its remaining intensity by its starting value. Identical layers each transmit the same fraction.",
+    "At each wavelength, absorption and scattering weaken the direct beam along its path. The dimensionless quantity that measures this effect is the *optical depth* τ. Divide its remaining intensity by its starting value. Identical layers each transmit the same fraction.",
     "At τ = 1 about 37% remains. At τ = 2 roughly 14% remains. The exponential describes repeated multiplication.",
+    "On Earth, air molecules scatter shorter visible wavelengths more strongly, which usually makes the daytime sky blue. On Mars, fine dust scatters blue light strongly in the forward direction. At sunset compare the bluish region close to the Sun with the rest of the sky. The colour depends on the amount and properties of the dust.",
     ">Does a weaker direct beam always mean a darker sky everywhere?",
     "Some light can scatter into your line of sight. Keep exposure fixed and compare the distribution of colours in two directions at the same elevation."
   ],
@@ -244,8 +247,8 @@ export default {
     "=λₘₐₓ T ≈ 2 898 000 nm·K",
     "Multiply peak wavelength by temperature T in kelvin for a constant. Doubling T halves the peak wavelength. This is Wien’s law for a spectrum per wavelength.",
     "=L = 4πR² σT⁴",
-    "Surface area is 4πR² for radius R. Each square metre emits power σT⁴, with σ the Stefan–Boltzmann constant. Their product is total power, or *luminosity* L.",
-    ">At 5800 K, why is the star not green if the peak is near 500 nm?",
+    "Surface area is 4πR² for radius R. The emitted power per unit area is σT⁴ in W/m², where σ is the Stefan–Boltzmann constant. Their product is total power, or *luminosity* L.",
+    ">Set 5800 K and choose “Calculated blackbody colour”. Why does the star look nearly white when its spectrum peaks near 500 nm?",
     "Look on both sides of the peak. The broad mix reaching our eyes looks nearly white. Doubling radius at fixed temperature quadruples luminosity without moving the peak."
   ]
 };

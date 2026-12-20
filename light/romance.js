@@ -1,6 +1,8 @@
-import {dictionaries,theories,models} from './romance-data.js?v=editorial1';
-import {exps} from './english-content.js?v=editorial1';
+import {dictionaries,theories,models} from './romance-data.js?v=explanations2';
+import {exps} from './english-content.js?v=explanations2';
 const angleLabels={
+ 'small angles':['piccoli angoli','ángulos pequeños'],
+ 'Waiting for the new result…':['In attesa del nuovo risultato…','Esperando el nuevo resultado…'],
  'Angle θ, °':['Angolo θ, °','Ángulo θ, °'],
  'Analyser angle, °':['Angolo dell’analizzatore, °','Ángulo del analizador, °'],
  'filter angle, °':['angolo del filtro, °','ángulo del filtro, °']
@@ -9,9 +11,15 @@ export function installLanguage(language){
  const dictionary={...dictionaries[language]};
  for(const [label,values] of Object.entries(angleLabels))dictionary[label]=values[language==='it'?0:1];
  for(const e of exps){const m=models[language][e.id];dictionary[e.note]=m.note;dictionary[e.observe]=m.task;dictionary[e.task]=m.task;dictionary[e.limit]=m.note;
+ // A phrase containing a subscript spans several DOM text nodes.
+ if(e.id==='photoelectric')e.task=m.task.replace('Kmax','K<sub>max</sub>');
  const equations=e.theory.flatMap(([,body])=>[...body.matchAll(/<div class="formula">[\s\S]*?<\/div>/g)].map(m=>m[0].replace(/(\d)\.(?=\d)/g,'$1,')));
  const references=e.theory.filter(([title])=>title==='Research references');
- e.theory=[...theories[language][e.id],...(equations.length?[[language==='it'?'Equazioni':'Ecuaciones',equations.join('').replaceAll('<sub>in</sub>',language==='it'?'<sub>ing</sub>':'<sub>ent</sub>')]]:[]),...references];}
+ e.theory=[...theories[language][e.id],...(equations.length?[[language==='it'?'Equazioni':'Ecuaciones',equations.join('').replaceAll('<sub>in</sub>',language==='it'?'<sub>ing</sub>':'<sub>ent</sub>')
+  .replace(/<sub>(upper|lower|photon|water|air|radiative|direct|star|column)<\/sub>/g,(_,word)=>{
+   const terms={upper:['sup','sup'],lower:['inf','inf'],photon:['fotone','fotón'],water:['acqua','agua'],air:['aria','aire'],radiative:['rad','rad'],direct:['dir','dir'],star:['stella','estrella'],column:['col','col']};
+   return '<sub>'+terms[word][language==='it'?0:1]+'</sub>';
+  })]]:[]),...references];}
  const escaped=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length);
  const pattern=new RegExp('(?<![A-Za-z])(?:'+keys.map(escaped).join('|')+')(?![A-Za-z])','g');

@@ -1,5 +1,5 @@
 import {english} from './english-labels.js?v=uk-copy1';
-import {exps,defaults} from './content.js?v=editorial1';import {enhance} from './enhancements.js?v=editorial1';import {theories,notes,tasks,limits,observe} from './english-theory.js?v=editorial1';enhance(exps);
+import {exps,defaults} from './content.js?v=explanations2';import {enhance} from './enhancements.js?v=editorial1';import {theories,notes,tasks,limits,observe} from './english-theory.js?v=explanations2';enhance(exps);
 export const groups=['Wave optics','Photons and matter','Light in the Universe'];
 const canonicalTitles=Object.fromEntries(exps.map(e=>[e.id,e.title]));
 const fieldKeys=new Map();

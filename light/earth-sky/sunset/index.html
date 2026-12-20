@@ -259,7 +259,7 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
  .controls .presets button{font-size:.9rem}
 }
 </style>
-<link rel="stylesheet" href="/assets/reading.css?v=1"><script src="/assets/feedback.js?v=1" defer></script><script defer src="/assets/brand.js?v=mao2"></script><link rel="stylesheet" href="/assets/lessons/reader.css"><script type="module" src="/assets/lessons/reader.js"></script></head>
+<link rel="stylesheet" href="/assets/reading.css?v=1"><script src="/assets/feedback.js?v=1" defer></script><script defer src="/assets/brand.js?v=mao2"></script><link rel="stylesheet" href="/assets/lessons/reader.css"><script type="module" src="/assets/lessons/reader.js?v=explanations2"></script></head>
 <body>
 <a class="skip" href="#simulation">До симуляції</a>
 <header class="top">
@@ -383,7 +383,7 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
         </div>
         <article class="experiment">
           <h3>Спробуй перевірити</h3>
-          <p>Порівняй Львів, Київ, Херсон чи будь-яке інше місто 21 грудня. Потім вибери 21 червня. Чи змінився порядок заходу в цих трьох містах?</p>
+          <p>Порівняй час заходу Сонця у Львові, Києві й Херсоні 21 грудня. Потім обери 21 червня. У яких двох містах змінилася черговість заходу?</p>
         </article>
       </aside>
     </div>
@@ -498,7 +498,7 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
     </div>
     <details class="method">
       <summary>Як розраховано час заходу?</summary>
-      <p>Для кожної дати й координат центру міста розраховуємо положення Сонця за рівняннями <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer">NOAA</a>. Захід настає, коли центр Сонця опускається до висоти −0,833°. Цей поріг наближено враховує видимий розмір сонячного диска та атмосферну рефракцію.</p>
+      <p>Для обраної дати й координат центра міста розраховуємо положення Сонця за рівняннями <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer">NOAA</a>. Захід настає, коли центр Сонця опускається до висоти −0,833°. Цей поріг наближено враховує видимий розмір сонячного диска та атмосферну рефракцію.</p>
       <p>Час округлено до хвилини й подано за часовим поясом Києва з урахуванням сезонного переведення годинника за даними браузера. Розрахунок використовує рівний горизонт. Пагорби, будівлі, хмари та фактичний стан атмосфери можуть змінити те, коли Сонце зникне з поля зору.</p>
       <p>Географічна основа — <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/" target="_blank" rel="noopener noreferrer">Natural Earth</a>.</p>
     </details>

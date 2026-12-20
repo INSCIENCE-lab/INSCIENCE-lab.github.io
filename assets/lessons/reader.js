@@ -22,7 +22,7 @@ let current, chapter, shortcut, pending, revision=0;
 const books=new Map();
 // Write subscripts as text nodes so a formula remains selectable at any zoom.
 function notation(el,text){
- const token=/r_g|E(?:пруж|мех|нагр|верх|низ|вих|вх|св|об|ін|п|к|ф|mech|heat|high|low|other|out|in|rot|vis|ph|p|k|s)|I(?:пр|вих|вх|dir|out|in)|F(?:оп|d)|U(?:з|stop)|[θb](?:кр|crit)|vφ/gu;
+ const token=/r_g|E(?:пруж|мех|нагр|верх|низ|вих|вх|св|об|ін|п|к|ф|mech|heat|high|low|other|out|in|rot|vis|ph|p|k|_s)|I(?:пр|вих|вх|dir|out|in)|F(?:оп|d)|U(?:з|stop)|[θb](?:кр|crit)|vφ/gu;
  let offset=0;
  for(const match of text.matchAll(token)){
   const word=match[0];
@@ -61,12 +61,14 @@ function readingKey(lines,lang){
  const help=node('details','','lesson-key');
  help.append(node('summary',['Як читати ці формули?','How do I read these equations?','Come si leggono queste formule?','¿Cómo se leen estas fórmulas?'][index]));
  const notes=[
-  [/./,'По обидва боки знака = записано ту саму величину. Риска / означає ділення. Сусідні позначення величин множимо, наприклад 2x = 2 × x.','Both sides of = give the same value. A slash / means division. Symbols for quantities written side by side multiply, as in 2x = 2 × x.','I due lati di = hanno lo stesso valore. La barra / indica la divisione. I simboli di quantità affiancati si moltiplicano, come in 2x = 2 × x.','Ambos lados de = tienen el mismo valor. La barra / indica división. Multiplica las cantidades escritas una junto a otra, como en 2x = 2 × x.'],
-  [/²|³|⁴/,'Маленька цифра вгорі вказує, скільки однакових множників узяти. Наприклад, 3² = 3 × 3 = 9.','A raised number counts equal factors. For example, 3² = 3 × 3 = 9.','Il numero in alto conta i fattori uguali. Per esempio, 3² = 3 × 3 = 9.','El número de arriba cuenta los factores iguales. Por ejemplo, 3² = 3 × 3 = 9.'],
+  [/./,'Знак = означає, що вирази ліворуч і праворуч мають однакове значення. Риска / означає ділення. Якщо дві величини записано поряд, їх множимо. Наприклад, 2x = 2 × x.','Both sides of = give the same value. A slash / means division. Multiply quantities written side by side, as in 2x = 2 × x.','I due lati di = hanno lo stesso valore. La barra / indica la divisione. I simboli di quantità affiancati si moltiplicano, come in 2x = 2 × x.','Ambos lados de = tienen el mismo valor. La barra / indica división. Multiplica las cantidades escritas una junto a otra, como en 2x = 2 × x.'],
+  [/²|³|⁴/,'Маленька цифра вгорі вказує, скільки однакових множників узяти. Наприклад, 3² = 3 × 3 = 9.','A positive whole number written above a symbol tells you how many equal factors to multiply. For example, 3² = 3 × 3 = 9.','Il numero in alto conta i fattori uguali. Per esempio, 3² = 3 × 3 = 9.','El número de arriba cuenta los factores iguales. Por ejemplo, 3² = 3 × 3 = 9.'],
   [/√/,'Яке невід’ємне число, помножене саме на себе, дає 9? Відповідь 3 записують як √9 = 3. Це квадратний корінь.','Which nonnegative number times itself gives 9? The answer is 3. We write this square root as √9 = 3.','Quale numero non negativo moltiplicato per se stesso dà 9? La risposta è 3. Scriviamo questa radice quadrata come √9 = 3.','¿Qué número no negativo multiplicado por sí mismo da 9? Es 3. Escribimos esta raíz cuadrada como √9 = 3.'],
   [/Δ/,'Грецька літера Δ (дельта) позначає різницю. Якщо координата x змінилася з 2 до 5 м, то Δx = 5 м − 2 м = 3 м.','The Greek letter Δ (delta) marks a difference. If x changes from 2 to 5 m, then Δx = 5 m − 2 m = 3 m.','La lettera greca Δ (delta) indica una differenza. Se x passa da 2 a 5 m, Δx = 5 m − 2 m = 3 m.','La letra griega Δ (delta) indica una diferencia. Si x pasa de 2 a 5 m, Δx = 5 m − 2 m = 3 m.'],
   [/sin|cos/,'Намалюй прямокутний трикутник і вибери гострий кут. Поділи довжину протилежного катета на довжину найдовшої сторони — отримаєш синус (sin). Для косинуса (cos) візьми прилеглий катет.','Pick an acute angle in a right triangle. Divide the opposite side by the longest side to get its sine (sin). Use the adjacent leg instead for the cosine (cos).','Scegli un angolo acuto in un triangolo rettangolo. Dividi il cateto opposto per il lato più lungo per ottenere il seno (sin). Usa il cateto adiacente per il coseno (cos).','Elige un ángulo agudo en un triángulo rectángulo. Divide el cateto opuesto por el lado más largo para obtener el seno (sin). Usa el cateto adyacente para el coseno (cos).'],
   [/π/,'Поділи довжину кола на його діаметр. Це число π (пі), приблизно 3,14. Повний оберт становить 2π радіанів, тобто 360°.','Divide the circumference by the diameter to get π (pi), about 3.14. A full turn is 2π radians or 360°.','Dividendo la circonferenza per il diametro ottieni π (pi greco), circa 3,14. Un giro misura 2π radianti, cioè 360°.','Al dividir la longitud de la circunferencia por el diámetro obtienes π (pi), aproximadamente 3,14. Una vuelta mide 2π radianes, es decir, 360°.'],
+  [/∝/,'Знак ∝ читаємо «пропорційно». Наприклад, якщо I ∝ E₀², то збільшення E₀ утричі збільшує I у 3² = 9 разів.','The symbol ∝ means “is proportional to”. If I ∝ E₀², tripling E₀ multiplies I by 3² = 9.','Il segno ∝ significa «è proporzionale a». Se I ∝ E₀², triplicando E₀ moltiplichi I per 3² = 9.','El signo ∝ se lee «es proporcional a». Si I ∝ E₀², al triplicar E₀ multiplicas I por 3² = 9.'],
+  [/exp\(/,'Запис exp(x) означає число e ≈ 2,718, піднесене до степеня x. Наприклад, exp(−1) = 1/e ≈ 0,368.','The notation exp(x) means the number e ≈ 2.718 raised to the power x. For example, exp(−1) = 1/e ≈ 0.368.','La scrittura exp(x) indica il numero e ≈ 2,718 elevato alla potenza x. Per esempio, exp(−1) = 1/e ≈ 0,368.','La expresión exp(x) indica el número e ≈ 2,718 elevado a la potencia x. Por ejemplo, exp(−1) = 1/e ≈ 0,368.'],
   [/≈/,'Знак ≈ читаємо «приблизно дорівнює». У розрахунку є округлення або спрощення.','Read ≈ as “approximately equal to”. The calculation uses rounding or a simplification.','Il segno ≈ significa «circa uguale a». Il calcolo usa un arrotondamento o una semplificazione.','El signo ≈ significa «aproximadamente igual a». El cálculo usa un redondeo o una simplificación.']
  ];
  for(const [test,...translations] of notes)if(test.test(formulas))help.append(node('p',translations[index]));
@@ -125,7 +127,7 @@ async function sync(){
  const key=lang+'/'+id;
  if(!id||!anchor||!bar||gravity?.hidden||energy?.hidden){current=null;return}
  if(current===key&&chapter?.isConnected&&shortcut?.isConnected)return;
- if(!books.has(lang))books.set(lang,import('./'+lang+'.js').then(m=>m.default));
+ if(!books.has(lang))books.set(lang,import('./'+lang+'.js?v=explanations2').then(m=>m.default));
  const book=await books.get(lang);
  if(request!==revision||!Object.hasOwn(book,id)||!anchor.isConnected||!bar.isConnected)return;
  chapter?.remove();shortcut?.remove();
