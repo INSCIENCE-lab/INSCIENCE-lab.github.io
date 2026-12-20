@@ -1,4 +1,4 @@
-import {typesetStep,watchEquations} from './equations.js?v=vectors1';
+import {typesetStep,watchEquations} from './equations.js?v=locale2';
 // Add a reading path without replacing the simulation or its detailed reference.
 const find = s => document.querySelector(s);
 const words = {

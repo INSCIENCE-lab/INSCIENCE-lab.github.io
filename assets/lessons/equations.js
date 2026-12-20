@@ -235,12 +235,17 @@ function typesetRegion(root){
 export function watchEquations(){
  // Localisation retains the original nodes as translation keys. Put them back
  // before a language switch, then typeset the newly translated text.
- document.addEventListener('click',event=>{
-  if(!event.target.closest?.('[data-lang],[data-language]'))return;
+ function restore(){
   for(const el of document.querySelectorAll('.lab-typeset')){
    const original=saved.get(el);
    if(original)el.replaceWith(...original);
   }
+ }
+ // Energy also translates on initial load. Restore in the same call stack
+ // as its dictionary pass so the observer cannot reformat the old language.
+ document.addEventListener('lab-before-translate',restore);
+ document.addEventListener('click',event=>{
+  if(event.target.closest?.('[data-lang]'))restore();
  },true);
  const pending=new Set();
  let scheduled=false;
