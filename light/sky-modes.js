@@ -1,4 +1,4 @@
-import {fixedAtmosphere,normaliseMix} from './atmosphere.js';
+import {fixedAtmosphere,normaliseMix} from './atmosphere.js?v=labreview1';
 
 const tunable = {
  earth:['dust','dustH','ozone','ground'],

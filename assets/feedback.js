@@ -122,6 +122,12 @@
  }
  const button=trigger(anchor,'feedback-trigger');
  button.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8L5 21v-3.5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><path d="M7.5 8.5h9m-9 4h6"/></svg><span></span>';
+ // Keep the primary action in the header and repeat it after the content on compact screens.
+ const endStrip=document.createElement('div');
+ endStrip.className='feedback-strip feedback-end';
+ endStrip.dataset.brandManaged='';
+ const footer=$('footer');if(footer)footer.before(endStrip);else document.body.append(endStrip);
+ const endButton=trigger(endStrip,'feedback-trigger');
  const label=button.querySelector('span');
  // Native modal journals make the rest of the page inert. Give them their own trigger.
  const journalActions=$('#journal .actions,#journalDialog .journal-actions,#notebook .notebook-actions');
@@ -132,16 +138,21 @@
   if(homeNotice)homeNotice.textContent=t[0];
   anchor.dataset.label=t[1];
   label.textContent=t[1];
-  button.title=t[1];
+  button.title=t[1];endButton.textContent=t[1];button.setAttribute("aria-label",t[1]);
   if(journalButton)journalButton.textContent=t[1];
  }
  localise();
  new MutationObserver(localise).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  // Observe the space reserved for the button, never the moving button itself.
  // This keeps the layout stable when scrolling back and forth across the header.
+ const wide=matchMedia('(min-width: 1600px)');
+ wide.addEventListener('change',pin);
  let outside=false;
  function pin(){
-  const floating=outside||document.body.classList.contains('scene-is-expanded');
+  const expanded=document.body.classList.contains('scene-is-expanded');
+  const toolbar=expanded&&$('.workbench.is-expanded .sceneToolbar,.is-expanded .sceneToolbar');
+  if(toolbar&&!toolbar.querySelector('.scene-feedback'))trigger(toolbar,'scene-feedback').textContent=label.textContent;
+  const floating=outside&&!expanded&&wide.matches;
   button.classList.toggle('is-floating',floating);
  }
  if('IntersectionObserver' in window){

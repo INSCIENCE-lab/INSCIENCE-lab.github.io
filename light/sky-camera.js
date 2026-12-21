@@ -1,4 +1,4 @@
-import {skyLinearRGB} from './atmosphere.js';
+import {skyLinearRGB} from './atmosphere.js?v=labreview1';
 // Geometry and interpolation shared by the panorama, solar camera and clicks.
 const D=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export function sunCameraRay(p,u,v,fov=20,aspect=1){

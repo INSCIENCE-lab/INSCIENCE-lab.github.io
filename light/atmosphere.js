@@ -1,4 +1,4 @@
-import {rad,clamp,planck,cmf} from './physics.js';
+import {rad,clamp,planck,cmf} from './physics.js?v=labreview1';
 import {dustData} from './dust-tables.js';
 const PI=Math.PI,N0=2.68678e25,kB=1.380649e-23,u=1.6605390666e-27;
 const gases=[[29.06,.0077,.030,28.014],[26.63,.00507,.054,31.998],[43.9,.0064,.09,44.01],[13.58,.00752,.02,2.016]];

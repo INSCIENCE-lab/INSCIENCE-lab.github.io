@@ -1,9 +1,9 @@
 // Spherical, scalar, elastic radiative transfer. Backward Monte Carlo with
 // null collisions and next-event estimation; no hand-coloured atmosphere.
 import {referenceOptics as D} from './reference-optics.js';
-import {configuration,gasSigma} from './atmosphere.js';
+import {configuration,gasSigma} from './atmosphere.js?v=labreview1';
 import {dustData} from './dust-tables.js';
-import {planck} from './physics.js';
+import {planck} from './physics.js?v=labreview1';
 const PI=Math.PI;
 export const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const len=a=>Math.hypot(...a),add=(p,v,t)=>p.map((x,i)=>x+v[i]*t),unit=v=>{let n=len(v);return v.map(x=>x/n)};

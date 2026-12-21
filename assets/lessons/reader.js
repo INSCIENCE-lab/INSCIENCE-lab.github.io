@@ -1,3 +1,4 @@
+import {prompts} from './first-step.js?v=labreview1';
 import {typesetStep,watchEquations} from './equations.js?v=locale2';
 // Add a reading path without replacing the simulation or its detailed reference.
 const find = s => document.querySelector(s);
@@ -93,6 +94,13 @@ function readingKey(lines,lang){
 }
 function write(id,lang,content,anchor,bar){
  const [title,...lines]=content;
+ const host=sunset?find('#simulation'):energy?find('#laboratory .scene-header'):gravity?find('#lab .lab-heading'):find('#main .exphead');
+ find('.first-observation')?.remove();
+ if(host&&prompts[id]){
+   const hint=node('p',prompts[id][lang],'first-observation '+theme);
+   hint.dataset.brandManaged='';hint.lang=lang;
+   if(sunset)host.prepend(hint);else host.after(hint);
+ }
  const [why,predict,check,back,sources,step]=words[lang];
  const section=node('article','','lesson-reader '+theme);
  section.dataset.brandManaged='';
@@ -164,6 +172,7 @@ async function sync(){
  const anchor=sunset?find('#why'):gravity?find(({satellite:'#satelliteTheory',transfer:'#transferTheory',projectile:'#projectileTheory'})[id]||'#standardExperiment .lab-procedure'):energy?find('#laboratory .investigate'):find('#calculations');
  const bar=sunset?find('#simulation'):find('.lab-switches');
  const key=lang+'/'+id;
+ if(!id||id==='cosmic')find('.first-observation')?.remove();
  if(!id||!anchor||!bar||gravity?.hidden||energy?.hidden){current=null;return}
  if(current===key&&chapter?.isConnected&&shortcut?.isConnected)return;
  if(!books.has(lang)){

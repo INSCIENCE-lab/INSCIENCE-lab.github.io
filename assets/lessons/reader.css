@@ -201,3 +201,7 @@ body>.lab-notice{padding:.875rem 1rem}
   .lab-notice{font-size:.9375rem}
   .feedback-strip{padding-block:.75rem}
 }
+
+body main p.first-observation,body p.first-observation{grid-column:1/-1;max-width:none;display:block;margin:0 0 1rem;padding:.65rem 1rem;background:#fff1e9;border-left:3px solid #e3431f;font:1rem/1.5 NAMU,system-ui,sans-serif;color:#412b22;text-wrap:pretty;box-sizing:border-box}
+body #lab p.first-observation{background:#182739;border-color:#c5da46;color:#e6edf5}
+body #laboratory p.first-observation{background:#f5effa;border-color:#8024c8;color:#31213c;margin:.25rem 1rem 1rem}

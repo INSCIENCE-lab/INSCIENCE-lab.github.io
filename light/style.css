@@ -104,3 +104,9 @@ main :is(p,li):not([class]),.theory-content p,.theoryarticle p,.intro-prose p,.h
 :is(header,.site-header,.topbar){padding-block:.85rem}
 :is(.languages,.language-switch) button{font-size:.875rem;min-height:36px}
 @media(max-width:760px){header nav,.header-tools,.site-header nav{flex-wrap:wrap;gap:.65rem}.eyebrow,.active-badge{letter-spacing:.06em}}
+
+.further-reading>summary{cursor:pointer;font-weight:bold;color:#853415;padding:1rem;border:1px solid #dbb7a8;border-radius:14px;background:#fff9f6;line-height:1.45}
+.further-reading[open]>summary{margin-bottom:1.25rem}
+#minimumView[aria-pressed=true]{color:#201912;background:#ffe28f}
+.skyViewportGrid[aria-busy=true] figure figcaption::after{content:' …';color:#ffb895}
+.skyViewportGrid[aria-busy=true] canvas{opacity:.55}

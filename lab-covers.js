@@ -190,7 +190,7 @@ sync();
 mount('light',(c,t,still)=>drawPrism(c,t,still?'still':'cover'));
 button.hidden=false;
 import('./gravity-lab/cube-warp.js?v=palette2').then(api=>mount('gravity',gravity(api)));
-import('./energy/physics.js?v=editorial1').then(api=>mount('energy',energy(api)));
+import('./energy/physics.js?v=labreview1').then(api=>mount('energy',energy(api)));
 
 // Keep the bar labels in sync even when the animation is paused.
 function updateLabels(){

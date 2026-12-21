@@ -1,6 +1,6 @@
-import {makeMedium,firstOrder,estimateSpectrum,wavelengths,transmission,prepareBands} from './transfer.js?v=mars2';
-import {configuration,gasSigma,skyLinearRGB} from './atmosphere.js';
-import {horizonElevation} from './sky-camera.js?v=mars2';
+import {makeMedium,firstOrder,estimateSpectrum,wavelengths,transmission,prepareBands} from './transfer.js?v=labreview1';
+import {configuration,gasSigma,skyLinearRGB} from './atmosphere.js?v=labreview1';
+import {horizonElevation} from './sky-camera.js?v=labreview1';
 const D=Math.PI/180;
 export function solveSky(p,progress=()=>{},cached=null){
  const source=wavelengths(p),media=prepareBands(source.map(([nm])=>makeMedium(p,nm))),q=configuration(p),width=180,center=90,maxElev=90;

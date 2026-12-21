@@ -1,3 +1,4 @@
+import {emission} from './molecular-data.js?v=1';
 import {drawPrism} from './prism-preview.js?v=1';
 const {sin,cos,PI,exp,sqrt,hypot,pow,abs}=Math;
 const tau=2*PI, W=420,H=200, ice='#68edff', hot='#ff7954', gold='#ffc968', violet='#c098ff';
@@ -205,26 +206,36 @@ function atom(c,t){
   }
 }
 function molecule(c,t){
-  // Linear triatomic molecule, asymmetric stretch and an emitted wave packet.
-  const s=sin(t*2.9);
-  const x=[69+s*5,154-s*13.33,239+s*5];
-  c.save();c.translate(154,100);c.rotate(-.28);c.translate(-154,-100);
-  for(const y of [93,107])rect(c,x[0],y-3,x[2]-x[0],7,gradient(c,[0,y-3],[0,y+4],['#6d98b9','#d9f8ff','#486480']));
-  for(const [k,v] of x.entries()){
-    const col=k===1?'#84bcde':'#ff7457';
-    glow(c,v,100,65,col+'3e');
-    sphere(c,v,100,k===1?27:32,col);
+  // Excite a cuvette of fluorescein in ethanol. Trace the measured spectrum.
+  const pulse=(t*.36+.28)%1,beam=pulse*365;
+  const light=Math.exp(-((beam-139)**2)/2200);
+  const glass=gradient(c,[101,0],[189,0],['#bfeaff55','#bde8ff10','#bde8ff0d','#d9fffa66']);
+  glow(c,145,113,92,'#12e89938');
+  rect(c,101,34,88,136,glass);
+  rect(c,106,65,78,99,gradient(c,[105,60],[186,163],['#94ffc53a','#0ff48a52','#056949b3']));
+  for(const y of [34,65,166])oval(c,145,y,43,6,y===65?'#8bffd4':'#d8fbff99',1.5,y===65?'#14ef815c':'#a9e3ff25');
+  for(const x of [101,189])rect(c,x,34,1.5,132,'#e4fcff99');
+  rect(c,10,100,159,14,gradient(c,[0,100],[0,114],['#9265ff00','#9967ffb5','#9265ff00']));
+  rect(c,10,106,159,2,gradient(c,[8,0],[169,0],['#b79bff','#f9deff','#c196ff00']));
+  if(beam<163)glow(c,beam,107,20,'#c4aaff');
+  c.globalCompositeOperation='lighter';
+  glow(c,131,107,44+light*24,'#28ed8199');
+  for(let i=0;i<32;i++){
+    const a=i*2.39996,r=(i*4.7+t*29)%62;
+    const x=137+r*cos(a),y=107+r*sin(a);
+    c.globalAlpha=(1-r/62)*.9;
+    glow(c,x,y,6,'#5bff9b');disc(c,x,y,1.6,'#b0ffd4');
   }
-  c.restore();
-  const p=(t*2.9/tau+.35)%1;
-  packet(c,277+153*p,74,hot);
-  for(let j=0;j<3;j++){
-    const y=156;
-    for(let i=0;i<14;i++){
-      const a=(i-6)/6;
-      rect(c,244+j*58+i*3.4,y,1.5,29*exp(-a*a*2)*(.76+.18*sin(t*2-j)),['#fd7664','#ffaa72','#ffd598'][j]);
-    }
-  }
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';
+  const X=x=>225+173*(x-435)/315,Y=y=>152-99*y;
+  const color=c.createLinearGradient(225,0,398,0);
+  for(const [l,col] of [[435,'#8f79fc'],[470,'#77d6ff'],[515.5,'#44ffa0'],[572,'#f6f872'],[670,'#ff8060'],[750,'#db5792']])color.addColorStop((l-435)/315,col);
+  rect(c,224,153,175,1,'#b2d5ed88');
+  c.beginPath();emission.forEach(([x,y])=>c.lineTo(X(x),Y(y)));
+  c.strokeStyle=color;c.lineWidth=2.4;c.stroke();
+  c.lineTo(398,152);c.lineTo(225,152);c.closePath();c.globalAlpha=.17;c.fillStyle=color;c.fill();c.globalAlpha=1;
+  const [x,y]=emission[Math.floor(((t*.21+.24)%1)*emission.length)];
+  glow(c,X(x),Y(y),12,'#abffe7cc');disc(c,X(x),Y(y),2.5,'#fff');
 }
 function atmosphere(c,t){
   // A limb view from space. The sun passes behind the opaque planet.
@@ -336,7 +347,7 @@ export function mountPreviews(catalogue){
     const item={elapsed:0,visible:false,paint(){
       c.save();
       rect(c,0,0,W,H,gradient(c,[0,0],[420,200],['#0c1224','#111c33','#080e1c']));
-      if(id==='sky'||id==='atom'||id==='blackbody'||id==='molecule'){
+      if(id==='sky'||id==='atom'||id==='blackbody'){
         for(let i=0;i<96;i++)disc(c,(i*131.63)%420,(i*67.22)%200,.33+(i%4)*.18,'#b1defa63');
       }
       draw(c,item.elapsed);c.restore();

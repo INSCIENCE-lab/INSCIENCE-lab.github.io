@@ -77,3 +77,10 @@ body :is(main,article) th{font-size:.875rem;line-height:1.4}
 #laboratory #scene text[fill="#8c7bc0"],#laboratory #scene text[fill="#8c7bbd"]{fill:#70539c}
 #lab .transfer-controls,#lab .transfer-controls label{grid-template-columns:minmax(0,1fr)}
 #lab .transfer-controls select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+
+@media (min-width:1600px){
+ .feedback-end{display:none}
+ .feedback-strip .feedback-trigger.is-floating{width:48px;padding:0}
+ .feedback-trigger.is-floating span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+}
+.feedback-end{margin-block:1.2rem}

@@ -1,5 +1,5 @@
-import {dictionaries,theories,models} from './romance-data.js?v=mol1';
-import {exps} from './english-content.js?v=mol1';
+import {dictionaries,theories,models} from './romance-data.js?v=labreview1';
+import {exps} from './english-content.js?v=labreview1';
 const angleLabels={
  'small angles':['piccoli angoli','ángulos pequeños'],
  'Waiting for the new result…':['In attesa del nuovo risultato…','Esperando el nuevo resultado…'],
