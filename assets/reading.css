@@ -1,10 +1,28 @@
-.feedback-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;padding:.5rem 1rem;font:1rem/1.45 NAMU,sans-serif}
-.feedback-strip span{color:#293e70}
-.feedback-strip button,.lab-switches .feedback-strip button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.65rem;min-height:44px;padding:.45rem .9rem}
-.feedback-strip button:hover,.feedback-strip button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.lab-switches .feedback-strip{margin-inline-start:auto;padding:0}
-#simulation .feedback-strip{display:inline-flex;padding:0;margin:0 0 12px .5rem}
-@media(max-width:540px){.lab-switches .feedback-strip{margin:0;font-size:.9rem}#simulation .feedback-strip{margin-left:0}}
+.feedback-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.4rem 1rem;padding:.5rem 1rem;font:1rem/1.45 NAMU,sans-serif;text-align:center}
+.feedback-strip>span{color:#293e70;text-wrap:balance}
+.feedback-anchor{display:grid;max-width:100%}
+.feedback-strip .feedback-trigger,.feedback-anchor::before,dialog button.journal-feedback{box-sizing:border-box;font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.65rem;min-height:44px;padding:.45rem .9rem;max-width:100%}
+.feedback-anchor::before,.feedback-trigger{grid-area:1/1}
+.feedback-anchor::before{content:attr(data-label);visibility:hidden;pointer-events:none}
+.feedback-trigger svg{display:none}
+.feedback-strip .feedback-trigger:hover,.feedback-strip .feedback-trigger:focus-visible,dialog button.journal-feedback:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+dialog .has-feedback{flex-wrap:wrap}
+dialog button.journal-feedback{font:1rem/1.3 NAMU,sans-serif}
+.feedback-strip .feedback-trigger.is-floating{
+ position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:1010;
+ display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;
+ border:1px solid #ffffff60;border-radius:32px;background:#0945ce;color:#fff;
+ box-shadow:0 3px 14px #15133333;font:1rem/1.25 NAMU,system-ui,sans-serif;
+}
+.feedback-strip .feedback-trigger.is-floating svg{display:block;flex:none}
+.feedback-strip .feedback-trigger.is-floating:hover{background:#0738aa;outline:none}
+.feedback-strip .feedback-trigger.is-floating:focus-visible{outline:3px solid #84adff;outline-offset:2px}
+.topbar+.feedback-strip .feedback-trigger.is-floating{background:#d4e942;color:#101825}
+@media(max-width:1100px),(max-height:540px){
+ .feedback-strip .feedback-trigger.is-floating{width:46px;height:46px;min-height:46px;padding:0;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+ .feedback-trigger.is-floating span{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media print{.feedback-strip,.journal-feedback{display:none}}
 .inscience-network a.inscience-home,.system-picture .system-boundary span,.system-picture span.exchange,.map-clock span,.map-legend span,.time-bounds span,.city-list-head span,.control-heading .text-button,.selected-card .text-button,.section-head .timezone,.city-row .city-state,#lab .metric span{font-size:.875rem}
 #energyGraph{overflow-x:auto}
 #energyGraph svg#chart{min-width:570px}

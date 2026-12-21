@@ -63,8 +63,13 @@
  select,textarea,button,input{font:inherit;max-width:100%;min-width:0;min-height:44px;color:inherit}select,textarea{width:100%;padding:9px;border:1px solid #89859c;background:white;border-radius:8px}input{width:100%}button,summary{cursor:pointer}button{border:0;padding:9px 15px;border-radius:10px;background:#eaeef8}button[type=submit]{color:white;background:#073fd0}button:disabled{opacity:.65}footer{display:flex;flex-wrap:wrap;gap:10px}pre,p,summary{font:15px/1.5 NAMU,system-ui,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}summary{color:#073fd0}p[role=status]{font-weight:bold}
  </style><dialog aria-labelledby="feedback-title"></dialog>`;
  const dialog=root.querySelector('dialog');
- function open(){
+ // Keep typing in this dialog from triggering simulation shortcuts.
+ root.addEventListener('keydown',event=>event.stopPropagation());
+ function open(event){
   const info=context(),t=copy[info.lang],id=crypto.randomUUID();
+  const journal=event.currentTarget.closest('dialog');
+  const heading=journal?.querySelector('h2')?.textContent.trim();
+  if(heading)info.title=heading+' · '+info.title;
   dialog.innerHTML=`<form><h2 id="feedback-title">${t[1]}</h2><p></p>
   <label>${t[2]}<select name="kind">${t[3].split('|').map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')}</select></label>
   <label>${t[4]}<textarea name="body" rows="4" required maxlength="3000"></textarea></label>
@@ -92,26 +97,59 @@
   };
   dialog.showModal();
  }
- function place(){
-  const t=copy[language()];
-  const bar=$('.lab-switches')||$('#setup-toggle')?.parentElement;
-  const home=location.pathname==='/';
-  const slot=bar&&visible(bar)?bar:null;
-  const parent=slot||$('header')||document.body;
-  let strip=$('.feedback-strip');
-  if(!strip){
-   strip=document.createElement('div');strip.className='feedback-strip';strip.dataset.brandManaged='';
-   const b=document.createElement('button');b.type='button';b.onclick=open;strip.append(b);
-  }
-  if(home&&!strip.querySelector('span'))strip.prepend(document.createElement('span'));
-  if(home&&strip.firstChild.textContent!==t[0])strip.firstChild.textContent=t[0];
-  if(strip.lastChild.textContent!==t[1])strip.lastChild.textContent=t[1];
-  if(slot&&strip.parentElement!==slot){if(slot.id==='simulation')slot.querySelector('#setup-toggle').after(strip);else slot.append(strip)}
-  else if(!slot&&strip.previousElementSibling!==parent)parent.after(strip);
+
+ // All pages use the same location, independent of experiment controls and routes.
+ const strip=document.createElement('div');
+ strip.className='feedback-strip';
+ strip.dataset.brandManaged='';
+ const header=$('header');
+ if(header)header.after(strip);
+ else document.body.prepend(strip);
+ // On laboratory pages the lesson reader places the localized beta notice here.
+ const homeNotice=location.pathname==='/'?document.createElement('span'):null;
+ if(homeNotice)strip.append(homeNotice);
+ const anchor=document.createElement('div');
+ anchor.className='feedback-anchor';
+ strip.append(anchor);
+ function trigger(parent,css){
+  const b=document.createElement('button');
+  b.type='button';
+  b.className=css;
+  b.dataset.brandManaged='';
+  b.addEventListener('click',open);
+  parent.append(b);
+  return b;
  }
- place();
- const observer=new MutationObserver(place);
- observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- for(const el of document.querySelectorAll('#main,#lab,#laboratory,.laboratory'))observer.observe(el,{childList:true,attributes:true,attributeFilter:['hidden']});
- window.addEventListener('hashchange',place);
+ const button=trigger(anchor,'feedback-trigger');
+ button.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3.5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8L5 21v-3.5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><path d="M7.5 8.5h9m-9 4h6"/></svg><span></span>';
+ const label=button.querySelector('span');
+ // Native modal journals make the rest of the page inert. Give them their own trigger.
+ const journalActions=$('#journal .actions,#journalDialog .journal-actions,#notebook .notebook-actions');
+ const journalButton=journalActions?trigger(journalActions,'journal-feedback'):null;
+ if(journalActions)journalActions.classList.add('has-feedback');
+ function localise(){
+  const t=copy[language()];
+  if(homeNotice)homeNotice.textContent=t[0];
+  anchor.dataset.label=t[1];
+  label.textContent=t[1];
+  button.title=t[1];
+  if(journalButton)journalButton.textContent=t[1];
+ }
+ localise();
+ new MutationObserver(localise).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ // Observe the space reserved for the button, never the moving button itself.
+ // This keeps the layout stable when scrolling back and forth across the header.
+ let outside=false;
+ function pin(){
+  const floating=outside||document.body.classList.contains('scene-is-expanded');
+  button.classList.toggle('is-floating',floating);
+ }
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+   outside=entry.intersectionRatio<0.75;
+   pin();
+  },{threshold:[0,0.75,1]}).observe(anchor);
+ }
+ new MutationObserver(pin).observe(document.body,{attributes:true,attributeFilter:['class']});
+ pin();
 })();
