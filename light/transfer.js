@@ -1,9 +1,9 @@
 // Spherical, scalar, elastic radiative transfer. Backward Monte Carlo with
 // null collisions and next-event estimation; no hand-coloured atmosphere.
 import {referenceOptics as D} from './reference-optics.js';
-import {configuration,gasSigma} from './atmosphere.js?v=labreview1';
+import {configuration,gasSigma} from './atmosphere.js?v=skylight1';
 import {dustData} from './dust-tables.js';
-import {planck} from './physics.js?v=labreview1';
+import {planck} from './physics.js?v=skylight1';
 const PI=Math.PI;
 export const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const len=a=>Math.hypot(...a),add=(p,v,t)=>p.map((x,i)=>x+v[i]*t),unit=v=>{let n=len(v);return v.map(x=>x/n)};
@@ -112,7 +112,8 @@ function solarPath(p,s,media,out){
  if(sphere(p,s,m.R)<distance){out.fill(0);return}
  const column=m.components.map(()=>0);
  for(let i=0;i<32;i++){
-  const a=(i/32)**2*distance,b=((i+1)/32)**2*distance,z=len(add(p,s,(a+b)/2))-m.R;
+  const a=(i/32)**2*distance,b=((i+1)/32)**2*distance,t=(a+b)/2;
+  const z=Math.sqrt(radius*radius+2*radius*mu*t+t*t)-m.R;
   for(let j=0;j<column.length;j++)column[j]+=m.components[j].density(z)*(b-a);
  }
  for(let k=0;k<media.length;k++){
@@ -171,4 +172,29 @@ export function estimateSpectrum(media,sun,view,azimuth,N=1024,seed=1,{backgroun
   for(let k=0;k<K;k++){sum[k]+=L[k];sum2[k]+=L[k]*L[k];}
  }
  return {means:sum.map(x=>x/N),errors:sum.map((x,k)=>Math.sqrt(Math.max(0,sum2[k]/N-(x/N)**2)/N)),cut};
+}
+
+// Spherical single scattering at all wavelengths. A long twilight ray
+// crosses the same air columns in every band. Share geometry, never opacity.
+export function firstOrderBands(media,sun,view,azimuth,steps=64){
+ const s=direction(sun),v=direction(view,azimuth),m=media[0],o=[0,0,m.R+m.alt+1e-5];
+ const distance=sphere(o,v,m.R+m.top),cosine=dot(s,v),K=media.length;
+ const I=new Float64Array(K),tau=new Float64Array(K),light=new Float64Array(K);
+ const scatter=media.map(band=>band.components.map(c=>c.beta*c.omega*c.phase(cosine)));
+ const densities=new Float64Array(m.components.length);
+ for(let i=0;i<steps;i++){
+  const a=(i/steps)**2*distance,b=((i+1)/steps)**2*distance,p=add(o,v,(a+b)/2),h=len(p)-m.R;
+  solarPath(p,s,media,light);
+  for(let j=0;j<densities.length;j++)densities[j]=m.components[j].density(h);
+  for(let k=0;k<K;k++){
+   let ext=0,source=0;
+   for(let j=0;j<densities.length;j++){
+    ext+=media[k].components[j].beta*densities[j];
+    source+=scatter[k][j]*densities[j];
+   }
+   I[k]+=Math.exp(-tau[k]-ext*(b-a)/2)*light[k]*source*(b-a);
+   tau[k]+=ext*(b-a);
+  }
+ }
+ return I;
 }

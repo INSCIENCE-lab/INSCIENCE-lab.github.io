@@ -1,9 +1,9 @@
 const ui=(uk,en,it,es)=>({uk,en,it,es})[globalThis.document?.documentElement.lang]||en;
 import {drawDye,moleculeChart} from './molecular-view.js?v=1';
-import {skyCanvasCaption} from './sky-content.js?v=links1';
-import {sunCameraRay,sampleViewRGB as sampleSkyRGB,skyDisplay,solarRadius,solarColour,normalisedDensity,markSample,drawSolarView,horizonElevation,panoramaLabels,describeSkyView} from './sky-camera.js?v=labreview1';
-import {atmosphere,selectedSky,exposureRGB,dayPosition,gasSigma,skyLinearRGB,displaySkyRGB,getTransfer} from './atmosphere.js?v=labreview1';
-import * as P from './physics-en.js?v=labreview1';
+import {skyCanvasCaption} from './sky-content.js?v=skylight1';
+import {sunCameraRay,sampleViewRGB as sampleSkyRGB,skyDisplay,solarRadius,solarColour,normalisedDensity,markSample,drawSolarView,horizonElevation,panoramaLabels,describeSkyView} from './sky-camera.js?v=skylight1';
+import {atmosphere,selectedSky,exposureRGB,dayPosition,gasSigma,skyLinearRGB,displaySkyRGB,getTransfer} from './atmosphere.js?v=skylight1';
+import * as P from './physics-en.js?v=skylight1';
 export function art(id,hero=false){let content='',col='#FF4E29';if(id==='wave'||hero){for(let j=0;j<8;j++){let pts=Array.from({length:101},(_,i)=>{let x=30+i*4.4;return `${x},${145+Math.sin(i*.13+j*.22)*45+j*5}`}).join(' ');content+=`<polyline points="${pts}" fill="none" stroke="${j%2?'#FFB19D':col}" stroke-width="${j===0?2:1}" opacity="${1-j*.09}"/>`}content+='<circle cx="370" cy="135" r="5" fill="#f4d5ac"/><path d="M30 250H470" stroke="#6E4A3E"/><text x="30" y="70" fill="#FF4E29" font-size="13" letter-spacing="3">WAVE. PHOTON. DISCOVERY.</text><text x="30" y="280" fill="#E2C4B9" font-size="22">380 nm</text><text x="470" text-anchor="end" y="280" fill="#E2C4B9" font-size="22">780 nm</text>';for(let i=0;i<88;i++)content+=`<rect x="${30+i*5}" y="244" width="5" height="8" fill="hsl(${270-i*3.1} 65% 65%)"/>`}
 else if(id==='interference'||id==='diffraction'){for(let i=0;i<15;i++)content+=`<path d="M${160+i*10} 30 Q${210+i*10} 150 ${160+i*10} 270" fill="none" stroke="${col}" opacity="${.9-i*.045}"/>`;for(let i=0;i<17;i++)content+=`<rect x="430" y="${40+i*13}" width="8" height="${3+6*Math.cos(i*1.2)**2}" fill="${col}" opacity="${.3+.7*Math.cos(i*1.2)**2}"/>`;content+='<path d="M150 20V126M150 136V160M150 170V280" stroke="#A57C6E" stroke-width="5"/>'}
 else if(id==='atom'||id==='molecule'){for(let i=0;i<5;i++)content+=`<path d="M100 ${65+i*i*10}H300" stroke="${col}" opacity="${1-i*.12}"/>`;content+='<path d="M220 75V200l-8-15m8 15 8-15" fill="none" stroke="#f2cc98" stroke-width="3"/>';for(let i=0;i<6;i++)content+=`<path d="M${350+i*12} 90V230" stroke="hsl(${i*40+10} 65% 65%)" stroke-width="3"/>`}
@@ -337,5 +337,5 @@ export function drawSunCloseup(canvas,p){
  drawSolarView(c,w,h,p,q,display,canvas);
  describeSkyView(canvas);
  c.fillStyle='#181513bb';c.fillRect(8,8,Math.min(w-16,255),26);c.fillStyle='white';c.font='14px NAMU, sans-serif';c.fillText(skyCanvasCaption(p,'closeup'),15,26,w-30);
- canvas.dataset.solarCenter='0.5,0.5';canvas.dataset.exposure='shared-with-panorama';
+ canvas.dataset.solarCenter=p.sun<horizonElevation(p)-solarRadius(p)?'below':'0.5,0.5';canvas.dataset.exposure='shared-with-panorama';
 }

@@ -1,4 +1,4 @@
-import {rad,clamp,planck,cmf} from './physics.js?v=labreview1';
+import {rad,clamp,planck,cmf} from './physics.js?v=skylight1';
 import {dustData} from './dust-tables.js';
 const PI=Math.PI,N0=2.68678e25,kB=1.380649e-23,u=1.6605390666e-27;
 const gases=[[29.06,.0077,.030,28.014],[26.63,.00507,.054,31.998],[43.9,.0064,.09,44.01],[13.58,.00752,.02,2.016]];
@@ -51,7 +51,7 @@ export function displaySkyRGB(rgb,exposure=1){const peak=Math.max(...rgb);if(pea
 export function exposureRGB(samples,exposure=1){return displaySkyRGB(skyLinearRGB(samples),exposure);}
 
 // Equinox (declination 0): diurnal rotation at a chosen northern latitude.
-export function dayPosition(phase,latitude=45){const H=rad(phase-90),phi=rad(latitude);return {sun:Math.max(0,Math.round(Math.asin(clamp(Math.cos(phi)*Math.cos(H),-1,1))*180/PI*1e10)/1e10),sunAz:Math.atan2(Math.sin(H),Math.sin(phi)*Math.cos(H))*180/PI};}
+export function dayPosition(phase,latitude=45){const H=rad(phase-90),phi=rad(latitude);return {sun:Math.round(Math.asin(clamp(Math.cos(phi)*Math.cos(H),-1,1))*180/PI*1e10)/1e10,sunAz:Math.atan2(Math.sin(H),Math.sin(phi)*Math.cos(H))*180/PI};}
 
 export function normaliseMix(p,edited){const keys=['oxygen','co2','hydrogen'];for(const k of keys)p[k]=clamp(Number(p[k])||0,0,100);let sum=keys.reduce((a,k)=>a+p[k],0);if(sum>100){const others=keys.filter(k=>k!==edited),target=edited?100-p[edited]:100,total=others.reduce((a,k)=>a+p[k],0);for(const k of others)p[k]=total?p[k]/total*target:0;}return p;}
 export function fixedAtmosphere(planet){return planet==='custom'?{}:planet==='mars'?{logP:Math.log10(600),airT:210,gravity:3.71,oxygen:0,co2:95,hydrogen:0,dust:.2,dustH:10,radius:1.4,ozone:0,ground:.15,displayMode:'auto',aerosol:'mineral',exposure:2.5}:{logP:Math.log10(101325),airT:288,gravity:9.81,oxygen:21,co2:0,hydrogen:0,dust:.05,dustH:1.2,radius:1.6,ozone:300,ground:.15,displayMode:'auto',aerosol:'haze',angstrom:1.3,asymmetry:.7,albedo:.95,exposure:2.5};}

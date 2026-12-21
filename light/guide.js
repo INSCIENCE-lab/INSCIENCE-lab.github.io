@@ -1,8 +1,10 @@
+import {mountEarth,syncEarth} from './sky-story.js?v=skylight1';
 // Extra controls describe the active model without changing recorded measurements.
 const L=(uk,en,it,es)=>({uk,en,it,es})[document.documentElement.lang]||uk;
 export const vacuum=()=>L('у вакуумі','in vacuum','nel vuoto','en el vacío');
 export const noElectrons=()=>L('Електрони не вилітають','No electrons emitted','Nessun elettrone emesso','No se emiten electrones');
 export function guide(id,get,render){
+ if(id==='sky')mountEarth(get);
  const scene=document.getElementById('scene');
  const tools=document.querySelector('.sceneToolbar');
  const article=document.querySelector('.theoryarticle');
@@ -36,4 +38,5 @@ export function skyLabels(p){
  const choice=document.querySelector('#p-sunFov option[value="20"]');
  const option=custom?L('20° · околиця зорі','20° · around the star','20° · intorno alla stella','20° · alrededor de la estrella'):L('20° · околиця Сонця','20° · around the Sun','20° · intorno al Sole','20° · alrededor del Sol');
  if(choice&&choice.textContent!==option){choice.dataset.brandManaged='';choice.textContent=option;}
+ syncEarth(p);
 }

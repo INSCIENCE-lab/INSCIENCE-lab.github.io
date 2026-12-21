@@ -1,5 +1,5 @@
-import {dayPosition} from './atmosphere.js?v=labreview1';
-import {solarGlareEnabled,setSolarGlare} from './sky-camera.js?v=labreview1';
+import {dayPosition} from './atmosphere.js?v=skylight1';
+import {solarGlareEnabled,setSolarGlare} from './sky-camera.js?v=skylight1';
 
 const words={
  uk:['Схід','Полудень','Захід','Засвічення від Сонця','Кожна кнопка встановлює напрям для спектра приблизно на 1° вище Сонця. Засвічення змінює лише зображення.','Висота Сонця','Формули й приклад розрахунку','прямого світла','нм','Обчислюю…','Порівняй час доби','До спостерігача доходить'],

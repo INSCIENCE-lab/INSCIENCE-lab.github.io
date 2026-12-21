@@ -1,4 +1,6 @@
 import {marsIntro,skyReading} from './sky-reading.js?v=1';
+import {stories} from './sky-text.js?v=skylight1';
+import {underHorizon} from './sky-story.js?v=skylight1';
 const languages=['uk','en','it','es'];
 const references={
  geometry:['USNO · Computing Altitude and Azimuth','https://aa.usno.navy.mil/faq/alt_az'],
@@ -188,7 +190,7 @@ export function showSkyTheory(doc,planet,fields){
  article.dataset.skyTheory=key;
  article.setAttribute('data-brand-managed','');
  for(const field of active)writeText(doc,'label[for="p-'+field+'"] > span',terms(field));
- const chapters=mode.chapters.map(([title,body,formula,refs])=>
+ const chapters=(planet==="earth"?mode.chapters.slice(2):mode.chapters).map(([title,body,formula,refs])=>
   `<section><h3>${title[i]}</h3><p>${body[i]}</p>${formula?`<div class="formula">${i===0?formula.replaceAll('550 nm','550 нм'):formula}</div>`:''}<p class="skyTheoryRefs">${refLinks(refs).join(' · ')}</p></section>`
  ).join('');
  const rows=glossary.map(([keys,body])=>[keys.filter(k=>active.includes(k)),keys[0]==='dustH'&&planet==='mars'?marsHeightGuide[i]:body[i]]).filter(([keys])=>keys.length);
@@ -203,6 +205,10 @@ export function showSkyTheory(doc,planet,fields){
  writeText(doc,'.settings .note p',mode.note[i]);
  writeText(doc,'.theoryaside .task p',mode.task[i]);
  writeText(doc,'.model-notes .callout p',mode.limit[i]);
+ if(planet==='earth'){
+   const first=article.querySelector('dd');
+   if(first)first.textContent+=' '+stories[languages[i]].controls[15];
+ }
  writeText(doc,'.stage > p.stagefoot:last-child',headings[3][i]);
  writeText(doc,'#skySunset',headings[2][i]);
  writeText(doc,'#preset',headings[2][i]);
@@ -226,6 +232,7 @@ export function skyCanvasCaption(p,view){
   ][i];
  }
  const star=p.planet==='custom',fov=Number(p.sunFov||20)+'°';
+ if(underHorizon(p))return stories[languages[i]].controls[14]+' · '+fov;
  return [
   (star?'У напрямку зорі':'У напрямку Сонця')+' · поле '+fov,
   (star?'Towards the star':'Towards the Sun')+' · field '+fov,

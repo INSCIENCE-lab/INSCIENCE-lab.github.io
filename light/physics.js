@@ -1,5 +1,5 @@
 import {emission,peak,excitation,coWavelength,coLines} from './molecular-data.js?v=1';
-import {selectedSky} from './atmosphere.js?v=labreview1';
+import {selectedSky} from './atmosphere.js?v=skylight1';
 export const C=299792458,H=6.62607015e-34,K=1.380649e-23,EV=1.602176634e-19,SIGMA=5.670374419e-8;
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const rad=d=>d*Math.PI/180;

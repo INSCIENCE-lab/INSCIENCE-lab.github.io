@@ -1,8 +1,13 @@
-import {skyLinearRGB} from './atmosphere.js?v=labreview1';
+import {skyLinearRGB} from './atmosphere.js?v=skylight1';
 // Geometry and interpolation shared by the panorama, solar camera and clicks.
 const D=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// Keep a visible strip of sky in the close-up during terrestrial twilight.
+export function cameraElevation(p){
+ const edge=horizonElevation(p);
+ return p.planet==='earth'&&p.sun<edge-solarRadius(p)?edge:p.sun;
+}
 export function sunCameraRay(p,u,v,fov=20,aspect=1){
- const h=p.sun*D,a=(p.sunAz||0)*D,tx=(2*u-1)*Math.tan(fov*D/2),ty=(1-2*v)*Math.tan(fov*D/2)/aspect;
+ const h=cameraElevation(p)*D,a=(p.sunAz||0)*D,tx=(2*u-1)*Math.tan(fov*D/2),ty=(1-2*v)*Math.tan(fov*D/2)/aspect;
  const s=[Math.cos(h)*Math.cos(a),Math.cos(h)*Math.sin(a),Math.sin(h)],right=[-Math.sin(a),Math.cos(a),0],up=[-Math.sin(h)*Math.cos(a),-Math.sin(h)*Math.sin(a),Math.cos(h)];
  const ray=s.map((x,i)=>x+tx*right[i]+ty*up[i]),n=Math.hypot(...ray);
  return {elevation:Math.asin(clamp(ray[2]/n,-1,1))/D,azimuth:Math.atan2(ray[1],ray[0])/D};
@@ -114,7 +119,7 @@ export function markSample(c,x,y){
  c.strokeStyle='white';c.lineWidth=1.5;c.stroke();c.restore();
 }
 export function projectedSample(p,w,h){
- const sun=p.sun*D,v=p.view*D,a=p.azimuth*D;
+ const sun=cameraElevation(p)*D,v=p.view*D,a=p.azimuth*D;
  const forward=Math.cos(sun)*Math.cos(v)*Math.cos(a)+Math.sin(sun)*Math.sin(v);
  if(forward<=0)return null;
  const scale=w/(2*forward*Math.tan(Number(p.sunFov||20)*D/2));
@@ -126,9 +131,11 @@ export function drawSolarView(c,w,h,p,q,display,canvas){
  const fov=Number(p.sunFov||20),focal=w/(2*Math.tan(fov*D/2));
  const radius=focal*Math.tan(solarRadius(p)*D);
  const edge=h/2+focal*Math.tan((p.sun-horizonElevation(p))*D);
+ if(p.sun>=horizonElevation(p)-solarRadius(p)){
  c.save();
  if(p.sun<solarRadius(p)){c.beginPath();c.rect(0,0,w,edge);c.clip()}
  c.fillStyle=solarColour(q,p,display);c.beginPath();c.arc(w/2,h/2,radius,0,Math.PI*2);c.fill();c.restore();
+ }
  const target=projectedSample(p,w,h);
  if(target)markSample(c,...target);
  canvas.dataset.solarDiameter=String(2*solarRadius(p));
