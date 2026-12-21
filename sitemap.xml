@@ -257,6 +257,70 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=projectile&amp;lang=uk" />
   </url>
   <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=satellite&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=transfer&amp;lang=uk" />
+  </url>
+  <url>
     <loc>https://inscience-lab.github.io/gravity-lab/?experiment=pn&amp;lang=uk</loc>
     <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=pn&amp;lang=uk" />
     <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=pn&amp;lang=en" />
@@ -351,6 +415,38 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=lens&amp;lang=it" />
     <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=lens&amp;lang=es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=lens&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/gravity-lab/?experiment=cosmic&amp;lang=uk" />
   </url>
   <url>
     <loc>https://inscience-lab.github.io/gravity-lab/?experiment=clocks&amp;lang=uk</loc>
@@ -576,7 +672,68 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/energy/?experiment=lamp&amp;lang=es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/energy/?experiment=lamp&amp;lang=uk" />
   </url>
-  <url><loc>https://inscience-lab.github.io/light/</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://inscience-lab.github.io/light/?lang=en</loc><xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/?lang=uk"/><xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/?lang=en"/></url>
-<url><loc>https://inscience-lab.github.io/light/?lang=it</loc></url><url><loc>https://inscience-lab.github.io/light/?lang=es</loc></url>
+  <url>
+    <loc>https://inscience-lab.github.io/light/?lang=uk</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/light/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/light/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/light/?lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/light/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/light/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/light/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/light/?lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/light/?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/light/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/light/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/light/?lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/light/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/light/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/light/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/light/?lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/light/earth-sky/sunset/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/light/earth-sky/sunset/?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk" />
+  </url>
+  <url>
+    <loc>https://inscience-lab.github.io/light/earth-sky/sunset/?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inscience-lab.github.io/light/earth-sky/sunset/?lang=uk" />
+  </url>
 </urlset>

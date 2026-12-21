@@ -258,8 +258,16 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
  .hero .hero-copy{padding-bottom:0}
  .controls .presets button{font-size:.9rem}
 }
+.sunTools{display:flex;align-items:center;gap:12px}
+.presets button{white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+#setup-toggle{padding:8px 12px;border-radius:10px;background:white;color:#122343;border:1px solid #7584a0}
+@media(max-width:800px){.sunTools .science-kids{display:none}}
+#sunLanguage{font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid #bab8b4;border-radius:16px;padding:6px 9px;cursor:pointer}
+.top-inner{flex-wrap:wrap} .top-inner nav{flex-wrap:wrap}
+@media(max-width:670px){.top-inner{gap:8px}.top-inner nav{order:4;flex:1 0 100%;justify-content:space-between}.top-inner .brand img{max-width:52vw}}
+@media(max-width:420px){.hero h1{font-size:clamp(2.2rem,10vw,3rem)}}
 </style>
-<link rel="stylesheet" href="/assets/reading.css?v=1"><script src="/assets/feedback.js?v=1" defer></script><script defer src="/assets/brand.js?v=mao2"></script><link rel="stylesheet" href="/assets/lessons/reader.css?v=layout3"><script type="module" src="/assets/lessons/reader.js?v=layout3"></script><link rel="stylesheet" href="/assets/lessons/models.css?v=1"><script type="module" src="/assets/lessons/models.js?v=1"></script></head>
+<link rel="stylesheet" href="/assets/reading.css?v=1"><script src="/assets/feedback.js?v=1" defer></script><script defer src="/assets/brand.js?v=mao2"></script><link rel="stylesheet" href="/assets/lessons/reader.css?v=layout3"><script type="module" src="/assets/lessons/reader.js?v=sunset4"></script><link rel="stylesheet" href="/assets/lessons/models.css?v=1"><script type="module" src="/assets/lessons/models.js?v=1"></script></head>
 <body>
 <a class="skip" href="#simulation">До симуляції</a>
 <header class="top">
@@ -272,7 +280,7 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
       <a href="#cities-section">Міста</a>
       <a href="#why">Чому так?</a>
     </nav>
-    <span class="science-kids">Science Kids</span>
+    <div class="sunTools"><span class="science-kids">Science Kids</span><select id="sunLanguage" aria-label="Мова · Language · Lingua · Idioma"><option value="uk">UA</option><option value="en">EN</option><option value="it">IT</option><option value="es">ES</option></select></div>
   </div>
 </header>
 <main class="wrap" id="top">
@@ -506,11 +514,12 @@ input[type=range]{width:100%;margin:0;display:block;min-height:25px;accent-color
 </main>
 <footer class="page-foot"><p class="wrap" data-inscience-credit data-brand-managed>Створено астрофізикинею <a href="https://www.mao.kiev.ua/index.php/ua" target="_blank" rel="noopener"><strong>Головної астрономічної обсерваторії Національної академії наук України</strong></a> та освітньою координаторкою <a href="https://www.instagram.com/inscience.io/" target="_blank" rel="noopener"><strong>INSCIENCE</strong></a> <strong>Оленою Компанієць</strong><br>за допомогою GPT-6 Astra та Sol.</p><div class="wrap"><span>INSCIENCE Lab · Science Kids</span><a href="#top">На початок</a></div></footer>
 <noscript><p class="script-note">Увімкни JavaScript у браузері, щоб користуватися симуляцією.</p></noscript>
+<script src="language.js?v=1"></script>
 <script>
 'use strict';
 
 const outline = [[32.1594,52.0613],[32.4121,52.2887],[32.7158,52.2385],[33.7527,52.3351],[34.3917,51.7689],[34.142,51.5664],[34.2248,51.256],[35.0222,51.2076],[35.3779,50.7739],[35.3561,50.5772],[36.6262,50.2256],[37.3935,50.384],[38.0106,49.9157],[38.595,49.9265],[40.069,49.601],[40.0808,49.3074],[39.6746,48.7838],[39.8956,48.2324],[39.7383,47.8989],[38.7706,47.8256],[38.2551,47.5464],[38.2235,47.1022],[37.4251,47.0222],[36.7599,46.6987],[35.8237,46.646],[34.9623,46.2732],[35.0127,45.7377],[35.0208,45.6512],[35.51,45.41],[36.53,45.47],[36.3347,45.1132],[35.24,44.94],[33.8825,44.3615],[33.3264,44.5649],[33.5469,45.0348],[32.4542,45.3275],[32.6308,45.5192],[33.5882,45.8516],[33.436,45.9719],[33.2986,46.0806],[31.7441,46.3333],[31.6753,46.7062],[30.7487,46.5831],[30.3776,46.0324],[29.6033,45.2933],[29.1497,45.4649],[28.6798,45.304],[28.2336,45.4883],[28.4853,45.5969],[28.66,45.94],[28.9337,46.2588],[28.863,46.4379],[29.0721,46.5177],[29.1707,46.3793],[29.76,46.35],[30.0247,46.4239],[29.8382,46.5253],[29.9089,46.6744],[29.5597,46.9286],[29.4151,47.3466],[29.0509,47.5102],[29.1227,47.8491],[28.6709,48.1181],[28.2595,48.1556],[27.5225,48.4671],[26.8578,48.3682],[26.6193,48.2207],[26.1975,48.2209],[25.9459,47.9871],[25.2077,47.8911],[24.8663,47.7375],[24.4021,47.9819],[23.761,47.9856],[23.1422,48.0963],[22.7105,47.8822],[22.6408,48.1502],[22.0856,48.4223],[22.2808,48.8254],[22.5581,49.0857],[22.7764,49.0274],[22.5185,49.4768],[23.4265,50.3085],[23.9228,50.4249],[24.03,50.7054],[23.5271,51.5785],[24.0051,51.6174],[24.5531,51.8885],[25.3278,51.9107],[26.338,51.8323],[27.4541,51.5923],[28.2416,51.5722],[28.6176,51.4277],[28.9928,51.602],[29.2549,51.3682],[30.1574,51.4161],[30.5551,51.3195],[30.6195,51.8228],[30.9275,52.0424],[31.786,52.1017],[32.1594,52.0613]];
-const cities = [{name:'Ужгород',lat:48.6208,lon:22.2879,dx:10,dy:22,minor:true},{name:'Львів',lat:49.8397,lon:24.0297,dx:10,dy:-12},{name:'Київ',lat:50.4501,lon:30.5234,dx:9,dy:-12},{name:'Харків',lat:49.9935,lon:36.2304,dx:9,dy:-11},{name:'Луганськ',lat:48.5740,lon:39.3078,dx:-10,dy:-14,anchor:'end'},{name:'Донецьк',lat:48.0159,lon:37.8028,dx:-10,dy:21,anchor:'end',minor:true},{name:'Дніпро',lat:48.4647,lon:35.0462,dx:-10,dy:-11,anchor:'end',minor:true},{name:'Одеса',lat:46.4825,lon:30.7233,dx:-8,dy:-13,anchor:'end',minor:true},{name:'Херсон',lat:46.6354,lon:32.6169,dx:9,dy:-12},{name:'Сімферополь',lat:44.9521,lon:34.1024,dx:10,dy:21}];
+const cities = [{name:sunText('Ужгород'),lat:48.6208,lon:22.2879,dx:10,dy:22,minor:true},{name:sunText('Львів'),lat:49.8397,lon:24.0297,dx:10,dy:-12},{name:sunText('Київ'),lat:50.4501,lon:30.5234,dx:9,dy:-12},{name:sunText('Харків'),lat:49.9935,lon:36.2304,dx:9,dy:-11},{name:sunText('Луганськ'),lat:48.5740,lon:39.3078,dx:-10,dy:-14,anchor:'end'},{name:sunText('Донецьк'),lat:48.0159,lon:37.8028,dx:-10,dy:21,anchor:'end',minor:true},{name:sunText('Дніпро'),lat:48.4647,lon:35.0462,dx:-10,dy:-11,anchor:'end',minor:true},{name:sunText('Одеса'),lat:46.4825,lon:30.7233,dx:-8,dy:-13,anchor:'end',minor:true},{name:sunText('Херсон'),lat:46.6354,lon:32.6169,dx:9,dy:-12},{name:sunText('Сімферополь'),lat:44.9521,lon:34.1024,dx:10,dy:21}];
 const byId = id => document.getElementById(id);
 const radians = Math.PI / 180;
 const degrees = 1 / radians;
@@ -522,7 +531,7 @@ const minuteMs = 60000;
 const dateInput = byId('date');
 const timeInput = byId('time');
 const presets = [...document.querySelectorAll('.presets button')];
-const phaseLabels = ['День', 'Сутінки', 'Після сутінків'];
+const phaseLabels = [sunText('День'), sunText('Сутінки'), sunText('Після сутінків')];
 const phaseColors = ['var(--day)', 'var(--twilight)', 'var(--after)'];
 const kyivZone = (() => {
   try {
@@ -531,12 +540,12 @@ const kyivZone = (() => {
     return 'Europe/Kiev';
   }
 })();
-const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
+const dateFormat = new Intl.DateTimeFormat(sunsetLang, { dateStyle: 'long', timeZone: 'UTC' });
 const kyivDateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: kyivZone });
 const offsetFormat = new Intl.DateTimeFormat('en', { timeZone: kyivZone, timeZoneName: 'longOffset' });
 const state = {
   date: '', utcMidnight: 0, offset: 0, minute: 0, start: 0, end: 0,
-  selected: 'Київ', stats: [], playing: false, frame: 0, lastFrame: null, carry: 0,
+  selected: sunText('Київ'), stats: [], playing: false, frame: 0, lastFrame: null, carry: 0,
 };
 
 function clockText(minutes) {
@@ -758,14 +767,14 @@ function updateTime() {
   for (const id of ['mapTime', 'timeValue', 'earthTime']) byId(id).textContent = value;
   byId('mapTime').dateTime = value;
   timeInput.value = Math.round(state.minute);
-  timeInput.setAttribute('aria-valuetext', value + ' за Києвом');
+  timeInput.setAttribute('aria-valuetext', value + sunText(' за Києвом'));
   for (const city of state.stats) {
     const currentPhase = phase(city);
     if (currentPhase === city.lastPhase) continue;
     city.lastPhase = currentPhase;
     city.phaseLabel.textContent = phaseLabels[currentPhase];
     city.phaseLabel.style.setProperty('--phase', phaseColors[currentPhase]);
-    city.marker.setAttribute('aria-label', city.name + ', захід о ' + clockText(city.sunset) + '. ' + phaseLabels[currentPhase]);
+    city.marker.setAttribute('aria-label', city.name + ', '+sunText('захід о')+' ' + clockText(city.sunset) + '. ' + phaseLabels[currentPhase]);
   }
   drawGlobe(sun);
 }
@@ -820,9 +829,9 @@ function setDate(date) {
   byId('timeMin').textContent = clockText(state.start);
   byId('timeMax').textContent = clockText(state.end);
   byId('mapDate').textContent = dateFormat.format(state.utcMidnight);
-  byId('timezone').textContent = 'Київський час · UTC+' + state.offset / 60;
+  byId('timezone').textContent = sunText('Київський час')+' · UTC+' + state.offset / 60;
   for (const button of presets) button.setAttribute('aria-pressed', String(date.slice(5) === button.dataset.day));
-  byId('spreadTime').textContent = (Math.round(last.sunset) - Math.round(first.sunset)) + ' хв';
+  byId('spreadTime').textContent = (Math.round(last.sunset) - Math.round(first.sunset)) + sunText(' хв');
   byId('firstCity').textContent = first.name + ' · ' + clockText(first.sunset);
   byId('lastCity').textContent = last.name + ' · ' + clockText(last.sunset);
   buildCityRows();
@@ -836,7 +845,7 @@ function setMinute(value) {
 }
 
 function setPlayLabel(playing) {
-  byId('playText').textContent = playing ? 'Пауза' : 'Відтворити';
+  byId('playText').textContent = playing ? sunText('Пауза') : sunText('Відтворити');
   byId('playIcon').classList.toggle('pause', playing);
 }
 
@@ -908,8 +917,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function renderRotationDemo(progress) {
-  const west = cities.find(city => city.name === 'Львів');
-  const east = cities.find(city => city.name === 'Харків');
+  const west = cities.find(city => city.name === sunText('Львів'));
+  const east = cities.find(city => city.name === sunText('Харків'));
   const westAngle = 220 + 93 * progress;
   const eastAngle = westAngle + east.lon - west.lon;
   byId('rotation-grid').setAttribute('transform', 'rotate(' + -westAngle + ' 178 83)');
@@ -917,13 +926,13 @@ function renderRotationDemo(progress) {
     const distance = 56 * Math.cos(city.lat * radians);
     marker.setAttribute('cx', 178 + distance * Math.cos(angle * radians));
     marker.setAttribute('cy', 83 - distance * Math.sin(angle * radians));
-    const phaseText = angle < 270 ? 'день' : 'після заходу';
+    const phaseText = angle < 270 ? sunText('день') : sunText('після заходу');
     if (phaseLabel.textContent !== phaseText) phaseLabel.textContent = phaseText;
     return phaseText;
   }
   const westPhase = drawCity(byId('rotation-lviv'), byId('rotation-west-phase'), west, westAngle);
   const eastPhase = drawCity(byId('rotation-kharkiv'), byId('rotation-east-phase'), east, eastAngle);
-  return 'Львів: ' + westPhase + '. Харків: ' + eastPhase;
+  return sunText('Львів')+': ' + westPhase + '. '+sunText('Харків')+': ' + eastPhase;
 }
 
 function renderTiltDemo(progress) {
@@ -932,12 +941,12 @@ function renderTiltDemo(progress) {
   const y = 81 - 39 * Math.sin(orbitAngle);
   const direction = Math.atan2(y - 81, x - 160);
   const declination = Math.asin(-Math.sin(23.44 * radians) * Math.cos(orbitAngle));
-  const latitude = cities.find(city => city.name === 'Київ').lat * radians;
+  const latitude = cities.find(city => city.name === sunText('Київ')).lat * radians;
   const cosH = (Math.sin(SUNSET * radians) - Math.sin(latitude) * Math.sin(declination))
     / (Math.cos(latitude) * Math.cos(declination));
   const dayMinutes = Math.round(8 * Math.acos(clamp(cosH, -1, 1)) * degrees);
-  const season = ['Зима', 'Весна', 'Літо', 'Осінь'][Math.round(progress * 4) % 4];
-  const duration = Math.floor(dayMinutes / 60) + ' год ' + String(dayMinutes % 60).padStart(2, '0') + ' хв';
+  const season = [sunText('Зима'), sunText('Весна'), sunText('Літо'), sunText('Осінь')][Math.round(progress * 4) % 4];
+  const duration = Math.floor(dayMinutes / 60) + sunText(' год ') + String(dayMinutes % 60).padStart(2, '0') + sunText(' хв');
 
   byId('tilt-earth').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
   byId('tilt-light').setAttribute('transform', 'rotate(' + direction * degrees + ')');
@@ -951,7 +960,7 @@ function renderTiltDemo(progress) {
   byId('tilt-season').textContent = season;
   byId('tilt-daylength').textContent = duration;
   byId('tilt-bar-day').style.width = (dayMinutes / 1440 * 100) + '%';
-  return season + '. ' + duration + ' світла в Києві';
+  return season + '. ' + duration + sunText(' світла в Києві');
 }
 
 function mixSkyColor(start, end, progress) {
@@ -964,7 +973,7 @@ function renderTwilightDemo(progress) {
   const geometricY = 53 - 11 * elevation;
   const afterSunset = elevation <= SUNSET;
   const afterTwilight = elevation <= TWILIGHT_END;
-  const status = afterTwilight ? 'Після цивільних сутінків' : afterSunset ? 'Цивільні сутінки' : 'До заходу Сонця';
+  const status = afterTwilight ? sunText('Після цивільних сутінків') : afterSunset ? sunText('Цивільні сутінки') : sunText('До заходу Сонця');
   const sunsetProgress = (2.4 - SUNSET) / 10.5;
   const twilightProgress = (2.4 - TWILIGHT_END) / 10.5;
   const fade = progress <= sunsetProgress
@@ -988,11 +997,11 @@ function renderTwilightDemo(progress) {
   const halo = byId('why-halo');
   halo.setAttribute('cx', x);
   halo.setAttribute('opacity', String(1 - .92 * clamp((progress - sunsetProgress) / (twilightProgress - sunsetProgress), 0, 1)));
-  const magnitude = (Math.round(Math.abs(elevation) * 10) / 10).toLocaleString('uk-UA', { minimumFractionDigits: 1 });
+  const magnitude = (Math.round(Math.abs(elevation) * 10) / 10).toLocaleString(sunsetLang, { minimumFractionDigits: 1 });
   const height = (elevation < -.05 ? '−' : elevation >= .05 ? '+' : '') + magnitude + '°';
   byId('why-sun-elevation').textContent = height;
   if (byId('twilight-phase').textContent !== status) byId('twilight-phase').textContent = status;
-  return status + '. Висота центра Сонця ' + height;
+  return status + '. '+sunText('Висота центра Сонця')+' ' + height;
 }
 
 function connectWhyDemo(figure, render, duration) {
@@ -1017,7 +1026,7 @@ function connectWhyDemo(figure, render, duration) {
     slider.setAttribute('aria-valuetext', description);
   }
   function updateButton() {
-    const action = running ? 'Пауза' : progress === 1 ? 'Повторити' : 'Відтворити';
+    const action = running ? sunText('Пауза') : progress === 1 ? sunText('Повторити') : sunText('Відтворити');
     label.textContent = action;
     button.setAttribute('aria-label', action + ' · ' + title);
     icon.classList.toggle('pause', running);
@@ -1068,7 +1077,7 @@ document.querySelector('#setup-toggle').onclick=function(){
  panel.hidden=!panel.hidden;
  panel.parentElement.classList.toggle('wide',panel.hidden);
  this.setAttribute('aria-expanded',String(!panel.hidden));
- this.textContent=(panel.hidden?'+':'−')+' Налаштування';
+ this.textContent=(panel.hidden?'+':'−')+sunText(' Налаштування');
 };
 </script></body>
 </html>

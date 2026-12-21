@@ -161,7 +161,12 @@ async function sync(){
  const key=lang+'/'+id;
  if(!id||!anchor||!bar||gravity?.hidden||energy?.hidden){current=null;return}
  if(current===key&&chapter?.isConnected&&shortcut?.isConnected)return;
- if(!books.has(lang))books.set(lang,import('./'+lang+'.js?v=vectors1').then(m=>m.default));
+ if(!books.has(lang)){
+  const book=sunset&&lang!=='uk'
+   ? import('../../light/earth-sky/sunset/lessons.js?v=1').then(m=>({sunset:m.default[lang]}))
+   : import('./'+lang+'.js?v=vectors1').then(m=>m.default);
+  books.set(lang,book);
+ }
  const book=await books.get(lang);
  if(request!==revision||!Object.hasOwn(book,id)||!anchor.isConnected||!bar.isConnected)return;
  chapter?.remove();shortcut?.remove();
