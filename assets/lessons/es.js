@@ -234,14 +234,16 @@ export default {
     "La diferencia es de unos 1,89 eV. Con los valores sin redondear del modelo se obtiene una longitud de onda en el vacío de 656,47 nm. Es la línea roja Hα. Al pasar de 3 a 2 el átomo emite un fotón. Al pasar de 2 a 3 absorbe un fotón de la misma energía."
   ],
   "molecule": [
-    "¿Por qué una molécula puede devolver otro color?",
-    "Dos átomos unidos pueden girar juntos o acercarse y alejarse. También los electrones pueden cambiar de estado. Una molécula puede transferir parte de la energía recibida a otros movimientos antes de volver a emitir luz. Esto puede ocurrir en la *fluorescencia*.",
-    "=Erot = BJ(J + 1)     ·     ΔErot = 2BJ",
-    "Para dos átomos a distancia fija J cuenta los niveles de rotación desde cero. B es una escala de energía que depende de sus masas y separación. Al restar la energía del nivel J − 1 de la del nivel J obtienes el salto 2BJ. En el modelo B = 0,00024 eV. Aquí J es el número cuántico rotacional. Identifica los niveles sin especificar una dirección del momento angular.",
-    "=Ein = Eout + ΔEother     ·     λ = hc/Eph",
-    "La energía entrante se reparte entre el fotón saliente y otros movimientos. Para hallar la longitud de onda λ divide el producto de la constante de Planck h y la velocidad de la luz c por la energía del fotón. Menos energía significa una onda más larga.",
-    ">Si entran 3,10 eV y otros movimientos reciben 0,70 eV, ¿qué luz sale?",
-    "Quedan 2,40 eV. Con hc ≈ 1240 eV·nm obtienes unos 517 nm, en el verde, frente a los 400 nm iniciales. Los valores corresponden a este ejemplo."
+    "¿Por qué una disolución iluminada con luz violeta brilla en verde?",
+    "Imagina una cubeta de vidrio con un colorante, la *fluoresceína*, disuelto en etanol. Ilumínala con un haz estrecho de luz violeta. Si miras desde un lado, verás un resplandor verde a lo largo del haz. ¿De dónde sale esa luz?",
+    "Una molécula absorbe un fotón y pasa a un estado de mayor energía. Cede parte de esa energía a las moléculas cercanas del disolvente. Al cambiar de nuevo su estado electrónico, puede emitir otro fotón. Esta rápida emisión tras la absorción se llama *fluorescencia*.",
+    "=E = hc/λ",
+    "E es la energía del fotón, h es la constante de Planck, c es la velocidad de la luz en el vacío y λ es la longitud de onda en el vacío. Cuanto menor es la energía, mayor es la longitud de onda. En el experimento de PhotochemCAD se iluminó la disolución a 425 nm, unos 2,917 eV por fotón.",
+    "Observa la gráfica. La transición puede terminar en distintos estados vibracionales. El entorno también influye en las energías moleculares. Por eso muchas moléculas juntas emiten una banda de longitudes de onda. El punto más alto de estas mediciones está en 515,5 nm, en la región verde.",
+    "=ΔE = E₁ − E₂",
+    "Considera una molécula que absorbe un fotón de energía E₁ y emite otro cerca del máximo de la banda, con E₂ ≈ 2,405 eV. La diferencia, unos 0,512 eV, pasa al movimiento de los átomos y del disolvente. Esto puede ocurrir tanto antes como después de la emisión.",
+    ">Si otra molécula absorbe la misma energía pero emite un fotón de 550 nm, ¿recibe el entorno más o menos energía?",
+    "Más, si la molécula vuelve al mismo estado inicial. El fotón de 550 nm lleva unos 2,254 eV. En el ciclo completo quedan unos 0,663 eV para otros movimientos. Busca 550 nm en la gráfica y compara la intensidad con la del máximo."
   ],
   "sky": [
     "¿Por qué ves luz lejos del disco de la estrella?",

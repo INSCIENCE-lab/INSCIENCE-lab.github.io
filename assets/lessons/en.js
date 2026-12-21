@@ -234,14 +234,16 @@ export default {
     "The gap is about 1.89 eV. Using unrounded values, the model gives a vacuum wavelength of 656.47 nm, the red Hα line. The atom emits a photon going from 3 to 2 and absorbs a photon of the same energy going from 2 to 3."
   ],
   "molecule": [
-    "How can a molecule store energy?",
-    "Picture two balls joined by a spring. Together they can rotate or vibrate. A molecule can also change electronic state. Each kind of motion has allowed energy levels.",
-    "=Erot = BJ(J + 1)     ·     ΔErot = 2BJ",
-    "For two atoms a fixed distance apart, J labels the rotational states starting at zero. The constant B sets their spacing. Subtract the energy at J − 1 from that at J to get 2BJ. Here B is 0.00024 eV. Here J is the rotational quantum number. It labels rotational levels without specifying a direction for angular momentum.",
-    "=Ein = Eout + ΔEother     ·     λ = hc/Eph",
-    "A molecule can absorb light, transfer some energy to other motion and emit light. This is *fluorescence*. The outgoing photon has less energy, hence a longer wavelength λ. Here h is Planck’s constant and c is the speed of light in vacuum.",
-    ">If 3.10 eV enters and 0.70 eV goes elsewhere, what colour comes out?",
-    "The remaining 2.40 eV gives about 517 nm instead of the incoming 400 nm. These values describe the example molecule only."
+    "Why does violet light make a solution glow green?",
+    "Imagine a glass cell filled with the dye *fluorescein* dissolved in ethanol. Shine a narrow beam of violet light through it. Seen from the side, the beam’s path glows green. Where did that green light come from?",
+    "A molecule absorbs a photon and enters a higher energy state. Some energy passes to nearby solvent molecules. As its electronic state changes again, the molecule can emit a new photon. This prompt glow following absorption is called *fluorescence*.",
+    "=E = hc/λ",
+    "E is photon energy, h is Planck’s constant, c is the speed of light in vacuum and λ is the vacuum wavelength. A lower photon energy means a longer wavelength. In the PhotochemCAD experiment the solution was illuminated at 425 nm, about 2.917 eV per photon.",
+    "Look at the graph. A transition can end in different vibrational states. The surroundings affect molecular energies too. Together, many molecules emit a band of wavelengths. The highest measured point here is at 515.5 nm, in the green.",
+    "=ΔE = E₁ − E₂",
+    "Take a single example. A molecule absorbs a photon of energy E₁ and emits one near the band maximum with E₂ ≈ 2.405 eV. The difference is about 0.512 eV. It goes into the motion of the atoms and the surrounding solvent. This can happen both before and after emission.",
+    ">If another molecule absorbs the same energy but emits a photon at 550 nm, does more or less energy reach its surroundings?",
+    "More, if the molecule returns to the same initial state. The 550 nm photon carries about 2.254 eV, leaving about 0.663 eV for other motion over the full cycle. Find 550 nm on the graph and compare the intensity with the peak."
   ],
   "sky": [
     "Why is there light away from the star?",

@@ -1,7 +1,8 @@
+import {drawDye,moleculeChart} from './molecular-view.js?v=1';
 import {skyCanvasCaption} from './sky-content.js?v=links1';
 import {sunCameraRay,sampleViewRGB as sampleSkyRGB,skyDisplay,solarRadius,solarColour,normalisedDensity,markSample,drawSolarView,horizonElevation,panoramaLabels,describeSkyView} from './sky-camera.js?v=mars3';
 import {atmosphere,selectedSky,exposureRGB,dayPosition,gasSigma,skyLinearRGB,displaySkyRGB,getTransfer} from './atmosphere.js';
-import * as P from './physics-en.js?v=red2';
+import * as P from './physics-en.js?v=mol1';
 export function art(id,hero=false){let content='',col='#FF4E29';if(id==='wave'||hero){for(let j=0;j<8;j++){let pts=Array.from({length:101},(_,i)=>{let x=30+i*4.4;return `${x},${145+Math.sin(i*.13+j*.22)*45+j*5}`}).join(' ');content+=`<polyline points="${pts}" fill="none" stroke="${j%2?'#FFB19D':col}" stroke-width="${j===0?2:1}" opacity="${1-j*.09}"/>`}content+='<circle cx="370" cy="135" r="5" fill="#f4d5ac"/><path d="M30 250H470" stroke="#6E4A3E"/><text x="30" y="70" fill="#FF4E29" font-size="13" letter-spacing="3">WAVE. PHOTON. DISCOVERY.</text><text x="30" y="280" fill="#E2C4B9" font-size="22">380 nm</text><text x="470" text-anchor="end" y="280" fill="#E2C4B9" font-size="22">780 nm</text>';for(let i=0;i<88;i++)content+=`<rect x="${30+i*5}" y="244" width="5" height="8" fill="hsl(${270-i*3.1} 65% 65%)"/>`}
 else if(id==='interference'||id==='diffraction'){for(let i=0;i<15;i++)content+=`<path d="M${160+i*10} 30 Q${210+i*10} 150 ${160+i*10} 270" fill="none" stroke="${col}" opacity="${.9-i*.045}"/>`;for(let i=0;i<17;i++)content+=`<rect x="430" y="${40+i*13}" width="8" height="${3+6*Math.cos(i*1.2)**2}" fill="${col}" opacity="${.3+.7*Math.cos(i*1.2)**2}"/>`;content+='<path d="M150 20V126M150 136V160M150 170V280" stroke="#A57C6E" stroke-width="5"/>'}
 else if(id==='atom'||id==='molecule'){for(let i=0;i<5;i++)content+=`<path d="M100 ${65+i*i*10}H300" stroke="${col}" opacity="${1-i*.12}"/>`;content+='<path d="M220 75V200l-8-15m8 15 8-15" fill="none" stroke="#f2cc98" stroke-width="3"/>';for(let i=0;i<6;i++)content+=`<path d="M${350+i*12} 90V230" stroke="hsl(${i*40+10} 65% 65%)" stroke-width="3"/>`}
@@ -34,36 +35,40 @@ if(e.id==='polarization')drawPolarization3D(c,w,h,p,t);
 if(e.id==='refraction'){if(!p.prism){let q=P.refraction(p),len=Math.min(w*.37,h*.38);c.fillStyle='#FF4E2933';c.fillRect(0,cy,w,h/2);line(c,[[0,cy],[w,cy]],'#BC8A79');c.setLineDash([5,5]);line(c,[[cx,40],[cx,h-25]],'#A57C6E');c.setLineDash([]);let a=P.rad(p.angle);arrow(c,cx-len*Math.sin(a),cy-len*Math.cos(a),cx,cy,col);arrow(c,cx,cy,cx+len*Math.sin(a),cy-len*Math.cos(a),'#FFD1C3');if(q.theta!==null){let b=P.rad(q.theta);arrow(c,cx,cy,cx+len*Math.sin(b),cy+len*Math.cos(b),col)}else text(c,'Total internal reflection',20,h-30,'#f2cc98');text(c,`n₁ = ${fmt(q.n1)}`,20,70);text(c,`n₂ = ${fmt(q.n2)}`,20,h-50);text(c,'Normal',cx+8,60)}else drawPrism(c,w,h,p);}
 if(e.id==='photoelectric'){let q=P.photo(p),x1=w*.25,x2=w*.78;line(c,[[x1,85],[x1,h-80]],'#EEAA94',7);line(c,[[x2,85],[x2,h-80]],'#FFD3C4',7);text(c,'Photocathode',x1-40,h-45);text(c,'Anode',x2-17,h-45);for(let j=0;j<Math.ceil(p.intensity*6/100);j++){let phase=(t*.7+j*.17)%1;line(c,[[15+phase*(x1-30),130+j*18],[30+phase*(x1-30),125+j*18]],col,2)}if(q.current>0){for(let i=0;i<Math.floor(q.current/8)+1;i++){let v=(t*.5+i*.19)%1;dot(c,x1+10+v*(x2-x1-20),cy+Math.sin(i*5)*60,3,'#7bcac4')}}else text(c,p.intensity===0?'Zero photon flux':q.e<=q.w?'Insufficient photon energy':'Electrons stopped by the field',20,h-64,'#f2cc98',w<450?10:12);text(c,`E = ${fmt(q.e)} eV`,20,50,col);text(c,`Kₘₐₓ = ${fmt(q.ke)} eV`,20,70,'#7bcac4');text(c,`U = ${fmt(p.voltage)} V`,w*.55,h-20);}
 if(e.id==='atom')drawAtomTransition(c,w,h,p,t);
-if(e.id==='molecule'&&p.view==='levels')drawMolecularLevels(c,w,h,p,t);
-if(e.id==='molecule'&&p.view!=='levels')drawMolecularMotion(c,w,h,p,t);
+if(e.id==='molecule'){
+ if(p.transition==='fluorescence')drawDye(c,w,h,p,t,P.molecule(p));
+ else if(p.view==='levels')drawMolecularLevels(c,w,h,p,t);
+ else drawMolecularMotion(c,w,h,p,t);
+}
 if(e.id==='sky'){drawAtmosphere(c,w,h,p);}
 if(e.id==='blackbody'){let q=P.star(p),schematic=p.starColourMode!=='calculated',rgb=schematic?P.stellarClassColours[q.cls]:`rgb(${q.rgb.join(',')})`,r=Math.min(h*.19,w*.15)*(0.65+.15*Math.sqrt(p.radius));c.shadowBlur=30;c.shadowColor=rgb;dot(c,w*.27,cy-15,r,rgb);c.shadowBlur=0;text(c,`${p.T} K`,w*.60,cy-40,'#ffffff',22);text(c,`Class ≈ ${q.cls}`,w*.60,cy-10,'#ffffff',16);text(c,schematic?P.stellarClassNames[q.cls]:'Blackbody',w*.60,cy+17,'#ffffff',12);text(c,`λₘₐₓ = ${fmt(q.peak,1)} nm`,20,h-86);text(c,q.peak>=380&&q.peak<=780?'Peak in the visible · the whole spectrum determines colour':q.peak>780?'Peak in the infrared':'Peak in the ultraviolet',20,h-62,'#ffffff',11);text(c,schematic?'Schematic class colour · not an exact perceived shade':'Blackbody colour · brightness normalised',20,h-24,'#ffffff',11);}
 }
 export function photonBand(nm){return nm<380?'Ultraviolet':nm<=780?'Visible light':nm<2500?'Near infrared':nm<25000?'Mid infrared':nm<1e6?'Far infrared / submillimetre':'Microwave'}
 function drawMolecularMotion(c,w,h,p,t){
- const q=P.molecule(p),cycle=t,event=3.2,after=cycle>=event,absorb=p.transition==='electronic',fluor=p.transition==='fluorescence',rot=p.transition==='rotation',vib=p.transition==='vibration',cx=w*.38,cy=h*.52,r0=Math.min(72,w*.22),shownJ=after?Math.max(0,p.J-1):p.J;
- const title=rot?`Rotation: J = ${p.J} → ${p.J-1}`:vib?`Vibration: v = 1 → 0; J = ${p.J} → ${p.J-1}`:fluor?'Fluorescence: absorption and emission':'Electronic transition: absorption';
- text(c,title,18,48,'white',11);
+ const q=P.molecule(p),cycle=t,event=3.2,after=cycle>=event,absorb=p.transition==='electronic',rot=p.transition==='rotation',vib=p.transition==='vibration',cx=w*.38,cy=h*.52,r0=Math.min(72,w*.22),shownJ=after?Math.max(0,p.J-1):p.J;
+ const title=rot?`Rotation: J = ${p.J} → ${p.J-1}`:vib?`Vibration: v = 1 → 0; J = ${p.J} → ${p.J-1}`:'Electronic transition: absorption';
+ text(c,'CO · '+title,18,48,'white',11);
  text(c,`E photon = ${fmt(absorb?q.inE:q.outE,5)} eV`,18,69,'white',11);
- text(c,rot?`Molecular state: J = ${shownJ}`:vib?`State: v = ${after?0:1}, J = ${shownJ}`:fluor?(cycle<1.5?'Absorption: 3.10 eV':cycle<event?'0,70 eV → surroundings':'Emission: 2.40 eV'):(after?`State: v = ${p.v}, J = ${p.J}`:`Initial state: v = 0, J = ${p.J-1}`),18,90,'white',11);
+ text(c,rot?`Molecular state: J = ${shownJ}`:vib?`State: v = ${after?0:1}, J = ${shownJ}`:(after?`State: v = ${p.v}, J = ${p.J}`:`Initial state: v = 0, J = ${p.J-1}`),18,90,'white',11);
  let angle=0,bond=r0;
  if(rot){let u=Math.sqrt(p.J*(p.J+1))*.55,l=Math.sqrt(Math.max(0,(p.J-1)*p.J))*.55;angle=u*Math.min(cycle,event)+l*Math.max(0,cycle-event)}
  if(vib){angle=.25*Math.sin(t*.5);bond=r0+(after?0:Math.min(18,w*.05)*Math.sin(cycle*6))}
- const dx=Math.cos(angle)*bond,dy=Math.sin(angle)*bond,pts=[[cx-dx*.6,cy-dy*.6],[cx+dx*.4,cy+dy*.4]];
+ const dx=Math.cos(angle)*bond,dy=Math.sin(angle)*bond,pts=[[cx-dx*4/7,cy-dy*4/7],[cx+dx*3/7,cy+dy*3/7]];
  line(c,pts,'#FF4E29',5);dot(c,...pts[0],13,'#FF8F73');dot(c,...pts[1],18,'#FFD1C3');
- c.setLineDash([3,4]);if(rot){c.beginPath();c.ellipse(cx,cy,r0*.6,r0*.6,0,0,Math.PI*2);c.strokeStyle='#ffffff55';c.stroke()}if(vib){for(let pt of pts){c.beginPath();c.ellipse(pt[0],pt[1],after?17:25,22,0,0,Math.PI*2);c.strokeStyle='#ffffff55';c.stroke()}}c.setLineDash([]);
- dot(c,cx,cy,2,'#fff');
- if(absorb||fluor){c.beginPath();c.ellipse(cx,cy,bond*.85,45,0,0,Math.PI*2);c.strokeStyle=after&&!fluor?'#f4d5ac':'#FF4E2977';c.lineWidth=2;c.stroke()}
+ c.setLineDash([3,4]);if(rot){c.beginPath();c.ellipse(cx,cy,r0*4/7,r0*4/7,0,0,Math.PI*2);c.strokeStyle='#ffffff55';c.stroke()}if(vib){for(let pt of pts){c.beginPath();c.ellipse(pt[0],pt[1],after?17:25,22,0,0,Math.PI*2);c.strokeStyle='#ffffff55';c.stroke()}}c.setLineDash([]);
+ c.save();c.fillStyle='#251719';c.font='bold 14px sans-serif';c.textAlign='center';
+ for(let i=0;i<2;i++)c.fillText(i?'O':'C',pts[i][0],pts[i][1]+5);
+ c.restore();dot(c,cx,cy,2,'#fff');
+ if(absorb){c.beginPath();c.ellipse(cx,cy,bond*.85,45,0,0,Math.PI*2);c.strokeStyle=after?'#f4d5ac':'#FF4E2977';c.lineWidth=2;c.stroke()}
  const photon=(progress,incoming,nm)=>{let x1=incoming?w-25:cx+bond*.5,x2=incoming?cx+bond*.5:w-22,y1=cy-45,y2=cy-45,x=x1+(x2-x1)*progress,y=y1+(y2-y1)*progress,col=nm>=380&&nm<=780?P.colour(nm):'#f4d5ac';let pulse=[];for(let k=0;k<=22;k++){let z=(k/22-.5)*28;pulse.push([x+z,y+Math.sin(k/22*4*Math.PI)*6*Math.exp(-z*z/220)])}line(c,pulse,col,2.5);arrow(c,x+(incoming?18:-18),y+17,x+(incoming?-5:5),y+17,col)};
  if(absorb&&cycle<event)photon(cycle/event,true,q.lambda);
- if(!absorb&&!fluor&&cycle>=event&&cycle<6.5)photon((cycle-event)/3.3,false,q.lambda);
- if(fluor){if(cycle<1.5)photon(cycle/1.5,true,P.H*P.C/(q.inE*P.EV)*1e9);if(cycle>=event&&cycle<6.5)photon((cycle-event)/3.3,false,q.lambda)}
+ if(!absorb&&cycle>=event&&cycle<6.5)photon((cycle-event)/3.3,false,q.lambda);
  text(c,absorb?'Photon → molecule':after?'Molecule → photon':'Molecule before the transition',18,h-104,'white',11);
  text(c,`λ = ${fmt(q.lambda,1)} nm`,18,h-82,'white',11);
  text(c,photonBand(q.lambda),18,h-60,'white',11);
  text(c,q.lambda>=380&&q.lambda<=780?'Photon-marker colour is approximate':'Invisible range: marker colour is illustrative',18,h-38,'white',11);
 }
-export function chartData(e,p,t){let pts=[],other=[],xlabel=e.axis[0],ylabel=e.axis[1],marker=null;const sample=(a,b,n,fn)=>Array.from({length:n+1},(_,i)=>{let x=a+(b-a)*i/n;return [x,fn(x)]});if(e.id==='wave'){pts=sample(0,1.65,660,x=>p.amp*Math.sin(2*Math.PI*(x*1000/p.lambda-.4*t*550/p.lambda)));xlabel='Position x, μm';ylabel='E / E₀,ref';}if(e.id==='interference'){let extent=.015;pts=sample(-extent*1e3,extent*1e3,600,x=>P.fringe(x/1e3,p))}if(e.id==='diffraction')pts=sample(-15,15,4000,x=>P.diffraction(P.rad(x),p));if(e.id==='polarization'){let key=Number(p.count||1)===1?'first':'angle';pts=sample(0,180,180,x=>P.polarization({...p,[key]:x}).intensity*(p.mode==='water'?100:1));marker=[p[key],P.polarization(p).intensity*(p.mode==='water'?100:1)];xlabel=Number(p.count||1)===1?'First-filter angle, °':'Last-filter angle, °';ylabel=p.mode==='water'?'Glare after filters, % of illumination':'Output intensity / initial intensity'}if(e.id==='refraction'){pts=sample(380,750,150,x=>P.index(x,p.material));if(!p.prism)marker=[p.lambda,P.index(p.lambda,p.material)]}if(e.id==='photoelectric'){let q=P.photo(p);pts=sample(0,7,180,x=>Math.max(0,x-q.w));marker=[q.e,q.ke]}if(e.id==='atom'){let q=P.atom(p),width=q.lambda*.003;pts=sample(q.lambda*.8,q.lambda*1.2,700,x=>p.kind==='emission'?Math.exp(-(((x-q.lambda)/width)**2)):1-.8*Math.exp(-(((x-q.lambda)/width)**2)));xlabel='Wavelength, nm · zoomed around the selected line'}if(e.id==='molecule'){let lines=P.molecularLines(p),centers=lines.map(q=>Math.log10(q[0])),min=Math.min(...centers)-.015,max=Math.max(...centers)+.015,sigma=p.transition==='electronic'?.0005:p.transition==='vibration'?.0002:.001;pts=sample(min,max,1000,x=>lines.reduce((a,[l,v])=>a+v*Math.exp(-(((x-Math.log10(l))/sigma)**2)),0));xlabel='log₁₀(λ / nm)';ylabel=p.transition==='electronic'?'Absorption lines · illustrative strengths':'Emission lines · illustrative strengths'}if(e.id==='sky'){let q=p.mode==='simulation'?selectedSky(p):P.sky(p);if(p.mode==='simulation'&&p.skyPlot==='tau'){pts=q.skySamples.map(([x])=>[x,q.q.f.reduce((a,f,k)=>a+f*gasSigma(x,k),0)*q.q.pressure/(q.q.mass*q.q.g)]);ylabel='Vertical gas optical depth'}else if(p.mode==='simulation'&&p.skyPlot!=='shape'){pts=q.skySamples;pts=q.skySamples.map(([x,y],i)=>[x,y/(q.binWidths?.[i]||q.binWidth||10)]);ylabel='Sky radiance, relative/sr/nm'}else{pts=normalisedDensity(q.skySamples,q);other=normalisedDensity(q.direct,q);ylabel='Normalised spectra: sky / star'}}if(e.id==='blackbody'){let max=P.planck(P.star(p).peak,p.T);pts=sample(100,2500,600,x=>p.normal?P.planck(x,p.T)/max:P.planck(x,p.T)*1e-9);marker=[P.star(p).peak,p.normal?1:max*1e-9];ylabel=p.normal?'Bλ / Bλ,ₘₐₓ':'Bλ, W·m⁻²·sr⁻¹·nm⁻¹'}return {pts,other,xlabel,ylabel,marker,visibleBand:e.id==='blackbody',fixedY:e.id==='wave'?[-2.1,2.1]:null};}
+export function chartData(e,p,t){let pts=[],other=[],xlabel=e.axis[0],ylabel=e.axis[1],marker=null;const sample=(a,b,n,fn)=>Array.from({length:n+1},(_,i)=>{let x=a+(b-a)*i/n;return [x,fn(x)]});if(e.id==='wave'){pts=sample(0,1.65,660,x=>p.amp*Math.sin(2*Math.PI*(x*1000/p.lambda-.4*t*550/p.lambda)));xlabel='Position x, μm';ylabel='E / E₀,ref';}if(e.id==='interference'){let extent=.015;pts=sample(-extent*1e3,extent*1e3,600,x=>P.fringe(x/1e3,p))}if(e.id==='diffraction')pts=sample(-15,15,4000,x=>P.diffraction(P.rad(x),p));if(e.id==='polarization'){let key=Number(p.count||1)===1?'first':'angle';pts=sample(0,180,180,x=>P.polarization({...p,[key]:x}).intensity*(p.mode==='water'?100:1));marker=[p[key],P.polarization(p).intensity*(p.mode==='water'?100:1)];xlabel=Number(p.count||1)===1?'First-filter angle, °':'Last-filter angle, °';ylabel=p.mode==='water'?'Glare after filters, % of illumination':'Output intensity / initial intensity'}if(e.id==='refraction'){pts=sample(380,750,150,x=>P.index(x,p.material));if(!p.prism)marker=[p.lambda,P.index(p.lambda,p.material)]}if(e.id==='photoelectric'){let q=P.photo(p);pts=sample(0,7,180,x=>Math.max(0,x-q.w));marker=[q.e,q.ke]}if(e.id==='atom'){let q=P.atom(p),width=q.lambda*.003;pts=sample(q.lambda*.8,q.lambda*1.2,700,x=>p.kind==='emission'?Math.exp(-(((x-q.lambda)/width)**2)):1-.8*Math.exp(-(((x-q.lambda)/width)**2)));xlabel='Wavelength, nm · zoomed around the selected line'}if(e.id==='molecule')return moleculeChart(p,P.molecularLines(p));if(e.id==='sky'){let q=p.mode==='simulation'?selectedSky(p):P.sky(p);if(p.mode==='simulation'&&p.skyPlot==='tau'){pts=q.skySamples.map(([x])=>[x,q.q.f.reduce((a,f,k)=>a+f*gasSigma(x,k),0)*q.q.pressure/(q.q.mass*q.q.g)]);ylabel='Vertical gas optical depth'}else if(p.mode==='simulation'&&p.skyPlot!=='shape'){pts=q.skySamples;pts=q.skySamples.map(([x,y],i)=>[x,y/(q.binWidths?.[i]||q.binWidth||10)]);ylabel='Sky radiance, relative/sr/nm'}else{pts=normalisedDensity(q.skySamples,q);other=normalisedDensity(q.direct,q);ylabel='Normalised spectra: sky / star'}}if(e.id==='blackbody'){let max=P.planck(P.star(p).peak,p.T);pts=sample(100,2500,600,x=>p.normal?P.planck(x,p.T)/max:P.planck(x,p.T)*1e-9);marker=[P.star(p).peak,p.normal?1:max*1e-9];ylabel=p.normal?'Bλ / Bλ,ₘₐₓ':'Bλ, W·m⁻²·sr⁻¹·nm⁻¹'}return {pts,other,xlabel,ylabel,marker,visibleBand:e.id==='blackbody',fixedY:e.id==='wave'?[-2.1,2.1]:null};}
 export function drawChart(canvas,data,hover=null){let {c,w,h}=setup(canvas),{pts,other=[],xlabel='',ylabel='',marker=null}=data;if(!pts.length){text(c,'Record at least two measurements to compare.',20,80,'#71635D');return null}let all=pts.concat(other).filter(q=>q.every(Number.isFinite));if(!all.length)return null;let xmin=Math.min(...all.map(q=>q[0])),xmax=Math.max(...all.map(q=>q[0])),ymin=Math.min(0,...all.map(q=>q[1])),ymax=Math.max(...all.map(q=>q[1]));if(data.fixedY){[ymin,ymax]=data.fixedY;}if(xmin===xmax){xmin-=1;xmax+=1}if(ymax===ymin)ymax=ymin+1;const fontSize=w>=640?16:14;
  c.font=fontSize+'px NAMU, sans-serif';
  const measure=value=>c.measureText(String(value)).width;
@@ -72,7 +77,19 @@ export function drawChart(canvas,data,hover=null){let {c,w,h}=setup(canvas),{pts
 if(data.visibleBand){for(let l=380;l<780;l+=4){c.fillStyle=P.colour(l);c.globalAlpha=.13;c.fillRect(X(l),top,Math.max(1,X(l+4)-X(l)),hh);c.globalAlpha=1;}text(c,'Visible: 380–780 nm',left,top+14,'#51413A',10);}
 for(let i=0;i<=4;i++){let x=left+i*ww/4,y=top+i*hh/4;line(c,[[x,top],[x,top+hh]],'#EAD8D1');line(c,[[left,y],[left+ww,y]],'#EAD8D1');const tick=fmt(xmin+i*(xmax-xmin)/4,2);
  if(ww>=300||i%2===0)text(c,tick,Math.min(x-measure(tick)/2,w-measure(tick)-4),h-36,'#71635D',14);
- text(c,ticks[i],3,y+3,'#71635D',14)}text(c,ylabel,4,15,'#FF4E29',10);text(c,xlabel,Math.max(4,w-measure(xlabel)-12),h-9,'#71635D',9);line(c,pts.filter(q=>q.every(Number.isFinite)).map(([x,y])=>[X(x),Y(y)]),'#FF4E29',2);if(other.length)line(c,other.map(([x,y])=>[X(x),Y(y)]),'#be7b35',1.5);if(data.scatter)for(let [x,y]of pts)if(Number.isFinite(x)&&Number.isFinite(y))dot(c,X(x),Y(y),4,'#FF4E29');if(marker)dot(c,X(marker[0]),Y(marker[1]),4,'#bd7839');if(hover!==null){let value=xmin+(hover-left)/ww*(xmax-xmin),nearest=pts.reduce((a,b)=>Math.abs(b[0]-value)<Math.abs(a[0]-value)?b:a);if(nearest.every(Number.isFinite)){line(c,[[X(nearest[0]),top],[X(nearest[0]),top+hh]],'#D6876D');dot(c,X(nearest[0]),Y(nearest[1]),4,'#FF4E29');return nearest}}return null;}
+ if(!data.sticks)text(c,ticks[i],3,y+3,'#71635D',14)}text(c,ylabel,4,15,'#FF4E29',10);text(c,xlabel,Math.max(4,w-measure(xlabel)-12),h-9,'#71635D',9);if(data.sticks){
+ for(const [x,y] of pts)line(c,[[X(x),Y(0)],[X(x),Y(y)]],y===1?'#e44e29':'#a68d82',y===1?3:1.5);
+}else if(data.measured){
+ const color=c.createLinearGradient(left,0,left+ww,0);
+ for(const [l,col] of [[435,'#6544be'],[475,'#185cb0'],[515.5,'#088743'],[565,'#779222'],[620,'#c44727'],[750,'#74343f']])
+   color.addColorStop((l-435)/315,col);
+ line(c,pts.map(([x,y])=>[X(x),Y(y)]),color,2.75);
+}else line(c,pts.filter(q=>q.every(Number.isFinite)).map(([x,y])=>[X(x),Y(y)]),'#FF4E29',2);if(other.length)line(c,other.map(([x,y])=>[X(x),Y(y)]),'#be7b35',1.5);if(data.scatter)for(let [x,y]of pts)if(Number.isFinite(x)&&Number.isFinite(y))dot(c,X(x),Y(y),4,'#FF4E29');if(data.measured){
+ const px=X(marker[0]);
+ c.setLineDash([3,4]);line(c,[[px,Y(0)],[px,Y(1)]],'#08874366');c.setLineDash([]);
+ text(c,fmt(marker[0],1)+' nm',px+10,top+4,'#087043',13);
+}
+if(marker)dot(c,X(marker[0]),Y(marker[1]),4,data.measured?'#088743':data.sticks?'#e44e29':'#bd7839');if(hover!==null){let value=xmin+(hover-left)/ww*(xmax-xmin),nearest=pts.reduce((a,b)=>Math.abs(b[0]-value)<Math.abs(a[0]-value)?b:a);if(nearest.every(Number.isFinite)){line(c,[[X(nearest[0]),top],[X(nearest[0]),top+hh]],'#D6876D');dot(c,X(nearest[0]),Y(nearest[1]),4,'#FF4E29');return nearest}}return null;}
 
 // Orthographic projection of transverse fields. B = k-hat cross E / c.
 export function polarizationField(p,x,t,stage=0){
@@ -187,7 +204,7 @@ function drawAtomTransition(c,w,h,p,t){
 }
 
 function drawMolecularLevels(c,w,h,p,t){
- const q=P.molecule(p),small=w<450,ox=22,ow=small?w-44:w*.31,ot=100,ob=small?250:h-88,dx=small?22:w*.43,dy=small?300:100,dw=small?w-44:w*.53,dh=small?h-375:h-175,emission=p.transition!=='electronic',fluor=p.transition==='fluorescence',event=fluor?3:1.5,after=t>=event;
+ const q=P.molecule(p),small=w<450,ox=22,ow=small?w-44:w*.31,ot=100,ob=small?250:h-88,dx=small?22:w*.43,dy=small?300:100,dw=small?w-44:w*.53,dh=small?h-375:h-175,emission=p.transition!=='electronic',event=1.5,after=t>=event;
  text(c,'Overview → magnified region',18,48);
  text(c,emission?'Photon emission':'Photon absorption',18,69);
  // Overview: groups are schematic, with magnification chosen by transition type.
@@ -204,12 +221,10 @@ function drawMolecularLevels(c,w,h,p,t){
  let startLabel,endLabel;
  if(p.transition==='rotation'){startLabel=`J = ${p.J}`;endLabel=`J = ${Math.max(0,p.J-1)}`}
  else if(p.transition==='vibration'){startLabel=`v = 1; J = ${p.J}`;endLabel=`v = 0; J = ${Math.max(0,p.J-1)}`}
- else if(fluor){startLabel='3,10 eV';endLabel='0 eV'}
  else{startLabel=`v = ${p.v}; J = ${p.J}`;endLabel=`v = 0; J = ${p.J-1}`}
  text(c,startLabel,x1,top-9,'#fff',11);text(c,endLabel,x1,bottom+20,'#fff',11);
  let finalY=emission?bottom:top,startY=emission?top:bottom;
- if(fluor){const middle=top+(bottom-top)*.7/3.1;line(c,[[x1,middle],[x2,middle]],'#FFD1C3',2);arrow(c,x,top,x,middle,'#FF4E29');text(c,'−0,70 eV',dx+dw*.60,top+14,'#fff',10);text(c,'to surroundings',dx+dw*.60,top+31,'#fff',10);startY=middle;arrow(c,x1+3,bottom,x1+3,top,'#E2C4B9');text(c,'2,40 eV',x2+8,middle+10,'#fff',10)}
- arrow(c,x,startY,x,finalY,'#FF4E29');dot(c,x+(fluor?8:0),fluor?(t<1?bottom:t<2?top:t<3?startY:bottom):(after?finalY:startY),5,'#FF4E29');
+ arrow(c,x,startY,x,finalY,'#FF4E29');dot(c,x,(after?finalY:startY),5,'#FF4E29');
  // A packet is an illustrative photon glyph, not an electron trajectory.
  const show=emission?t>=event:t<event,progress=emission?P.clamp((t-event)/2.5,0,1):1-P.clamp(t/event,0,1),px=x2+12+progress*(dw*.34-20),py=(startY+finalY)/2+22,visible=q.lambda>=380&&q.lambda<=780,col=visible?P.colour(q.lambda):'#FFD1C3',spacing=visible?20*q.lambda/550:18;
  if(show){let packet=[];for(let i=0;i<=80;i++){let z=(i/80-.5)*Math.min(58,dw*.3);packet.push([px+z,py+9*Math.exp(-z*z/350)*Math.sin(2*Math.PI*z/spacing)])}line(c,packet,col,2.5)}

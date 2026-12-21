@@ -234,14 +234,16 @@ export default {
     "Il salto è di circa 1,89 eV. Con i valori non arrotondati del modello, la lunghezza d’onda nel vuoto è 656,47 nm. È la riga rossa Hα. Nel passaggio da 3 a 2 l’atomo emette un fotone. Da 2 a 3 assorbe un fotone della stessa energia."
   ],
   "molecule": [
-    "Perché una molecola può restituire un colore diverso?",
-    "Due atomi legati possono ruotare insieme o avvicinarsi e allontanarsi. Anche gli elettroni possono cambiare stato. Una molecola può trasferire parte dell’energia ricevuta ad altri movimenti prima di riemettere luce. È un possibile percorso della *fluorescenza*.",
-    "=Erot = BJ(J + 1)     ·     ΔErot = 2BJ",
-    "Per due atomi a distanza fissa J conta i livelli di rotazione a partire da zero. B è una scala di energia che dipende dalle masse e dalla loro distanza. Sottraendo il livello J − 1 da J ottieni il salto 2BJ. Nel modello B = 0,00024 eV. Qui J è il numero quantico rotazionale. Distingue i livelli senza specificare una direzione del momento angolare.",
-    "=Ein = Eout + ΔEother     ·     λ = hc/Eph",
-    "L’energia in ingresso si divide tra fotone uscente e altri movimenti. Per trovare la lunghezza d’onda λ dividi la costante di Planck h per l’energia del fotone e moltiplica per la velocità della luce c. Meno energia significa onda più lunga.",
-    ">Se entrano 3,10 eV e 0,70 eV vanno ad altri movimenti, che luce esce?",
-    "Restano 2,40 eV. Con hc ≈ 1240 eV·nm ottieni circa 517 nm, nel verde, rispetto ai 400 nm iniziali. I numeri valgono per questo esempio."
+    "Perché una soluzione illuminata con luce viola si illumina di verde?",
+    "Immagina una cuvetta di vetro con un colorante, la *fluoresceina*, disciolto in etanolo. Illuminala con un fascio sottile di luce viola. Se guardi di lato, lungo il percorso del fascio vedi un bagliore verde. Da dove viene?",
+    "Una molecola assorbe un fotone e passa a uno stato di energia maggiore. Cede parte dell’energia alle molecole vicine del solvente. Quando cambia di nuovo stato elettronico, può emettere un nuovo fotone. Questa rapida emissione dopo l’assorbimento si chiama *fluorescenza*.",
+    "=E = hc/λ",
+    "E è l’energia del fotone, h la costante di Planck, c la velocità della luce nel vuoto e λ la lunghezza d’onda nel vuoto. A un’energia minore corrisponde una lunghezza d’onda maggiore. Nell’esperimento di PhotochemCAD la soluzione è stata illuminata a 425 nm, circa 2,917 eV per fotone.",
+    "Osserva il grafico. La transizione può terminare in stati vibrazionali diversi. Anche l’ambiente influisce sulle energie molecolari. Tante molecole insieme emettono così una banda di lunghezze d’onda. Il punto più alto misurato è a 515,5 nm, nel verde.",
+    "=ΔE = E₁ − E₂",
+    "Considera una molecola che assorbe un fotone di energia E₁ e ne emette uno vicino al massimo della banda, con E₂ ≈ 2,405 eV. La differenza, circa 0,512 eV, si trasforma in movimento degli atomi e del solvente. Questo può avvenire sia prima sia dopo l’emissione.",
+    ">Se un’altra molecola assorbe la stessa energia ma emette un fotone a 550 nm, l’ambiente riceve più o meno energia?",
+    "Di più, se la molecola torna allo stesso stato iniziale. Il fotone a 550 nm trasporta circa 2,254 eV. Per gli altri moti restano circa 0,663 eV nell’intero ciclo. Trova 550 nm sul grafico e confronta l’intensità con quella del picco."
   ],
   "sky": [
     "Perché vedi luce anche lontano dal disco della stella?",

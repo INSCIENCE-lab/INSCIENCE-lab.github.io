@@ -11,6 +11,11 @@ const volume = n => ['OpenStax · University Physics '+n,'https://openstax.org/d
 const relativity = ['David Tong · General Relativity','https://www.davidtong.org/teaching/general-relativity/'];
 const trajectories = ['NASA · Trajectories','https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/'];
 const refs = {
+ molecule:[
+  ['PhotochemCAD · 010', 'https://omlc.org/spectra/PhotochemCAD/html/010.html'],
+  ['NIST · ¹²C¹⁶O', 'https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000#Diatomic'],
+  ['LAMDA · CO', 'https://home.strw.leidenuniv.nl/~moldata/CO.html']
+ ],
  sunset:[['NOAA · Solar Calculation Details','https://gml.noaa.gov/grad/solcalc/calcdetails.html']],
  sky:[['NASA · Earth','https://spaceplace.nasa.gov/blue-sky/en/'],['NASA · Mars','https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/']],
  pn:[relativity,['MPIfR · Periastron shift','https://www.mpifr-bonn.mpg.de/1416928/eckart_lec1.pdf#page=89']],
@@ -164,7 +169,7 @@ async function sync(){
  if(!books.has(lang)){
   const book=sunset&&lang!=='uk'
    ? import('../../light/earth-sky/sunset/lessons.js?v=1').then(m=>({sunset:m.default[lang]}))
-   : import('./'+lang+'.js?v=vectors1').then(m=>m.default);
+   : import('./'+lang+'.js?v='+ (id==='molecule'?'molecules1':'vectors1')).then(m=>m.default);
   books.set(lang,book);
  }
  const book=await books.get(lang);

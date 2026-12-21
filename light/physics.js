@@ -1,3 +1,4 @@
+import {emission,peak,excitation,coWavelength,coLines} from './molecular-data.js?v=1';
 import {selectedSky} from './atmosphere.js';
 export const C=299792458,H=6.62607015e-34,K=1.380649e-23,EV=1.602176634e-19,SIGMA=5.670374419e-8;
 export const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -45,8 +46,17 @@ export const atomicSpecies={
 export function atomSource(species){const a=atomicSpecies[species];return a?.source?'https://physics.nist.gov/PhysRefData/Handbook/Tables/'+a.source+'table3'+(species==='Fe'?'_a':'')+'.htm':null;}
 export const HYDROGEN_E0 = H*C*10973731.568157/EV/(1+1/1836.152673426);
 export function atom(p){if(p.species&&p.species!=='H'&&atomicSpecies[p.species]){const species=atomicSpecies[p.species],l=species.lines.find(x=>x[0]===p.atomicLine)||species.lines[0],de=(l[3]-l[2])*100*H*C/EV;return {upper:2,lower:1,de,lambda:1e7/(l[3]-l[2]),lambdaTable:l[1],medium:l[1]<200?'вакуум':'повітря',lowerCm:l[2],upperCm:l[3],eLower:l[2]*100*H*C/EV,eUpper:l[3]*100*H*C/EV,lowerLabel:l[4],upperLabel:l[5],species,tabled:true}}let upper=Math.max(2,Math.round(p.upper)),lower=clamp(Math.round(p.lower),1,upper-1),de=HYDROGEN_E0*(1/lower**2-1/upper**2);return {upper,lower,de,lambda:de>0?H*C/(de*EV)*1e9:Infinity};}
-export function molecule(p){const vib=.22,rot=.00024,el=3.1,fluor=p.transition==='fluorescence',absorb=p.transition==='electronic',de=p.transition==='rotation'?2*rot*p.J:p.transition==='vibration'?vib+2*rot*p.J:fluor?2.4:el+vib*p.v+2*rot*p.J;return {de,inE:fluor?3.1:absorb?de:0,outE:absorb?0:de,loss:fluor?.7:0,lambda:H*C/(de*EV)*1e9};}
-export function molecularLines(p){let vals=[];if(p.transition==='fluorescence')return [[H*C/(2.4*EV)*1e9,1]];if(p.transition==='rotation')for(let j=1;j<=10;j++)vals.push([H*C/(2*.00024*j*EV)*1e9,j===p.J?1:.45]);else if(p.transition==='vibration')for(let j=1;j<=10;j++)for(let sign of [-1,1])vals.push([H*C/((.22+sign*2*.00024*j)*EV)*1e9,j===p.J&&sign===1?1:.4]);else for(let v=0;v<=4;v++)for(let j=1;j<=10;j++)vals.push([H*C/((3.1+.22*v+2*.00024*j)*EV)*1e9,v===p.v&&j===p.J?1:.22]);return vals;}
+export function molecule(p){
+ const fluor=p.transition==='fluorescence',absorb=p.transition==='electronic';
+ const lambda=fluor?peak:coWavelength(p.transition,p.J,p.v);
+ const hc=H*C/EV*1e9,de=hc/lambda;
+ const inE=fluor?hc/excitation:absorb?de:0,outE=absorb?0:de;
+ return {de,lambda,inE,outE,loss:fluor?inE-outE:0};
+}
+export function molecularLines(p){
+ return p.transition==='fluorescence'?emission:coLines(p);
+}
+
 export const stellarClassColours={O:'#9BB5FF',B:'#BACDFF',A:'#F2F3FF',F:'#FFF4DC',G:'#FFE5A0',K:'#FFA252',M:'#F05238'};
 export const stellarClassNames={O:'блакитна',B:'блакитно-біла',A:'біла',F:'жовтувато-біла',G:'жовта',K:'помаранчева',M:'червона'};
 export function star(p){let samples=[];for(let l=380;l<=780;l+=2)samples.push([l,planck(l,p.T)]);return {rgb:spectralRGB(samples),peak:2.897771955e6/p.T,flux:SIGMA*p.T**4,lum:4*Math.PI*(p.radius*6.957e8)**2*SIGMA*p.T**4,cls:p.T>=30000?'O':p.T>=10000?'B':p.T>=7500?'A':p.T>=6000?'F':p.T>=5200?'G':p.T>=3700?'K':'M'};}

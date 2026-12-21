@@ -1,5 +1,5 @@
 import {english} from './english-labels.js?v=uk-copy1';
-import {exps,defaults} from './content.js?v=links1';import {enhance} from './enhancements.js?v=links1';import {theories,notes,tasks,limits,observe} from './english-theory.js?v=models1';enhance(exps);
+import {exps,defaults} from './content.js?v=mol1';import {enhance} from './enhancements.js?v=mol1';import {theories,notes,tasks,limits,observe} from './english-theory.js?v=mol1';enhance(exps);
 export const groups=['Wave optics','Photons and matter','Light in the Universe'];
 const canonicalTitles=Object.fromEntries(exps.map(e=>[e.id,e.title]));
 const fieldKeys=new Map();
@@ -19,10 +19,10 @@ const paperName=url=>({
  'https://physics.nist.gov/PhysRefData/ASD/Html/lineshelp.html':'NIST · Atomic Spectra Database',
  'https://lco.global/spacebook/light/black-body-radiation/':'Las Cumbres Observatory · Black-body Radiation'
 })[url]||url;
-for(const e of exps){const links=[...JSON.stringify(e.theory).matchAll(/https?:[^"\\<> ]+/g)].map(m=>m[0]);[e.title,e.sub,e.short]=titles[e.id];e.fields.forEach((f,i)=>{const oldKey=f.label.replace(/<[^>]+>/g,'')+(f.unit?' ('+f.unit+')':'');f.label=labels[e.id][i];if(!f.label)throw Error('Missing label '+e.id+'.'+f.key);f.unit=units[f.unit]??f.unit;fieldKeys.set(oldKey,f.label.replace(/<[^>]+>/g,'')+(f.unit?' ('+f.unit+')':''));if(f.options){const o=options[e.id+'.'+f.key];if(!o||o.length!==f.options.length)throw Error('Missing options '+e.id+'.'+f.key);f.options=f.options.map(([v],j)=>[v,o[j]]);}});e.axis=axes[e.id];for(const[k,d]of Object.entries({note:notes,observe,task:tasks,limit:limits,theory:theories}))e[k]=d[e.id];if(links.length)e.theory.push(['Research references',[...new Set(links)].map(url=>`<p><a href="${url}" target="_blank" rel="noopener">${paperName(url)} ↗</a></p>`).join('')]);}
+for(const e of exps){const links=[...JSON.stringify(e.theory).matchAll(/https?:[^"\\<> ]+/g)].map(m=>m[0]);[e.title,e.sub,e.short]=titles[e.id];e.fields.forEach((f,i)=>{const oldKey=f.label.replace(/<[^>]+>/g,'')+(f.unit?' ('+f.unit+')':'');f.label=labels[e.id][i];if(!f.label)throw Error('Missing label '+e.id+'.'+f.key);f.unit=units[f.unit]??f.unit;fieldKeys.set(oldKey,f.label.replace(/<[^>]+>/g,'')+(f.unit?' ('+f.unit+')':''));if(f.options){const o=options[e.id+'.'+f.key];if(!o||o.length!==f.options.length)throw Error('Missing options '+e.id+'.'+f.key);f.options=f.options.map(([v],j)=>[v,o[j]]);}});e.axis=axes[e.id];if(e.id==='molecule')continue;for(const[k,d]of Object.entries({note:notes,observe,task:tasks,limit:limits,theory:theories}))e[k]=d[e.id];if(links.length)e.theory.push(['Research references',[...new Set(links)].map(url=>`<p><a href="${url}" target="_blank" rel="noopener">${paperName(url)} ↗</a></p>`).join('')]);}
 export {exps,defaults};
 
-import * as originalPhysics from './physics.js';
+import * as originalPhysics from './physics.js?v=mol1';
 for(const e of exps){const p=Object.fromEntries(e.fields.map(f=>[f.key,f.value]));for(const k of Object.keys(originalPhysics.outputs(e.id,p,0)))fieldKeys.set(k,english(k));}
 export function readEnglishRecords(records){return records.map(r=>({...r,title:titles[r.experiment]?.[0]??english(r.title),values:Object.fromEntries(Object.entries(r.values).map(([k,v])=>[fieldKeys.get(k)??english(k),v]))}));}
 export function canonicalRecords(records){const reverse=new Map([...fieldKeys].map(([a,b])=>[b,a]));return records.map(r=>({...r,title:canonicalTitles[r.experiment]??r.title,values:Object.fromEntries(Object.entries(r.values).map(([k,v])=>[reverse.get(k)??k,v]))}));}
