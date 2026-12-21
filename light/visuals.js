@@ -1,5 +1,5 @@
-import {skyCanvasCaption} from './sky-content.js?v=mars2';
-import {sunCameraRay,sampleSkyRGB,skyDisplay,solarRadius,solarColour,normalisedDensity,markSample,drawSolarView,horizonElevation,panoramaLabels,describeSkyView} from './sky-camera.js?v=mars2';
+import {skyCanvasCaption} from './sky-content.js?v=mars3';
+import {sunCameraRay,sampleViewRGB as sampleSkyRGB,skyDisplay,solarRadius,solarColour,normalisedDensity,markSample,drawSolarView,horizonElevation,panoramaLabels,describeSkyView} from './sky-camera.js?v=mars3';
 import {atmosphere,selectedSky,exposureRGB,dayPosition,gasSigma,skyLinearRGB,displaySkyRGB,getTransfer} from './atmosphere.js';
 import * as P from './physics.js?v=red2';
 export function art(id,hero=false){let content='',col='#FF4E29';if(id==='wave'||hero){for(let j=0;j<8;j++){let pts=Array.from({length:101},(_,i)=>{let x=30+i*4.4;return `${x},${145+Math.sin(i*.13+j*.22)*45+j*5}`}).join(' ');content+=`<polyline points="${pts}" fill="none" stroke="${j%2?'#FFB19D':col}" stroke-width="${j===0?2:1}" opacity="${1-j*.09}"/>`}content+='<circle cx="370" cy="135" r="5" fill="#f4d5ac"/><path d="M30 250H470" stroke="#6E4A3E"/><text x="30" y="70" fill="#FF4E29" font-size="13" letter-spacing="3">ХВИЛЯ. ФОТОН. ВІДКРИТТЯ.</text><text x="30" y="280" fill="#E2C4B9" font-size="22">380 нм</text><text x="470" text-anchor="end" y="280" fill="#E2C4B9" font-size="22">780 нм</text>';for(let i=0;i<88;i++)content+=`<rect x="${30+i*5}" y="244" width="5" height="8" fill="hsl(${270-i*3.1} 65% 65%)"/>`}

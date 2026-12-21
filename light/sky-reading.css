@@ -1,0 +1,34 @@
+.skyTools [hidden]{display:none!important}
+#marsTools{grid-column:1/-1;min-width:0;line-height:1.45}
+.marsToolsRow,.marsTimes,.marsReadout,#marsTools label{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.marsToolsRow,.marsReadout{justify-content:space-between;column-gap:1rem}
+#marsTools label{cursor:pointer;font-size:.95rem;min-height:40px}
+#marsTools input{width:1.15rem;height:1.15rem;accent-color:#ff622e;margin:0}
+#marsTools p{color:#d9c7ba;margin:.5rem 0 .75rem;font-size:.93rem}
+.marsReadout{font-size:.94rem;color:#ffcfb1;font-variant-numeric:tabular-nums;gap:.2rem 1rem}
+#marsTools button{min-width:0;padding:.55em .92em;min-height:42px;font-size:.95rem}
+#marsTools button[aria-pressed=true]{background:#ffceb1;color:#321c11;border-color:#ffceb1}
+#marsTools :focus-visible{outline:2px solid #ffcea9;outline-offset:3px}
+@media(max-width:540px){
+ .marsTimes{width:100%;gap:.32rem}
+ #marsTools button{padding:.5em .42em;font-size:.91rem;flex:1 1 auto}
+ #marsTools p{margin-top:0}
+}
+.skyLayout .skyEquations{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+ padding:.85rem .5rem;gap:1rem 1.65rem;margin:1rem 0;
+ color:#42281c;background:#fbf3ea;border-radius:12px;
+ font-size:clamp(1.12rem,1.02rem + .45vw,1.4rem);
+}
+.skyEquations math{font-family:math,"Cambria Math","STIX Two Math",serif;line-height:normal}
+.skyLayout .skyStep{min-width:0}
+.skyLayout .skyStep h3{line-height:1.3;text-wrap:balance}
+.skyLayout .skyStep p{text-wrap:pretty}
+@media(max-width:490px){
+ .skyLayout .skyEquations{font-size:clamp(.9rem,4.25vw,1.18rem);padding:.85rem .2rem}
+}
+#marsTools #marsExplain{display:inline;padding:2px 0;border:none;border-radius:0;min-height:0;background:transparent;font:inherit;color:#ffb698;text-decoration:underline;text-underline-offset:.2em;white-space:normal;text-align:start}
+#marsTools #marsExplain:hover{color:white}
+.skyLayout .model-notes .skyStep:first-of-type math:last-child{font-size:min(1em,3.85vw)}
+.skyLayout .skyEquations math{flex:0 0 auto}
+@media(max-width:540px){.skyLayout .skyEquations{gap:.9em 1.6em;font-size:clamp(1.02rem,4.5vw,1.16rem)}}

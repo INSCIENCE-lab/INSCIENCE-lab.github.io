@@ -13,6 +13,69 @@ export function sampleSkyRGB(q,p,elevation,azimuth){
  const [i,u]=bracket(q.xs,a),[j,v]=bracket(q.ys,elevation),g=q.grid;
  return [0,1,2].map(k=>(g[j][i][k]*(1-u)+g[j][i+1][k]*u)*(1-v)+(g[j+1][i][k]*(1-u)+g[j+1][i+1][k]*u)*v);
 }
+// The solar image is much brighter than the adjacent patch of sky. Approximate
+// the photopic glare from that source only. This is a display layer, never
+// applied to the spectral solver, chart, auto-exposure metering or notebook.
+// Spencer et al. (1995), eq. 5, doi:10.1145/218380.218466. Angles in degrees.
+// The narrow f0 core is rendered as the resolved disc by the two cameras.
+let glare = true;
+export function setSolarGlare(on){glare=!!on}
+export function solarGlareEnabled(){return glare}
+function wings(angle){
+ const x=angle+.02;
+ return (.478*20.91/x+.138*72.37)/(x*x);
+}
+// Average the wings over the finite disc in its local tangent plane near the
+// limb. At larger separations the point approximation is sufficient.
+const profiles=new Map();
+function solarProfile(r){
+ if(profiles.has(r))return profiles.get(r);
+ const table=new Float64Array(201);
+ for(let k=0;k<table.length;k++){
+  const theta=k/100;
+  let sum=0;
+  for(let j=0;j<24;j++){
+   const b=r*Math.sqrt((j+.5)/24);
+   for(let i=0;i<64;i++){
+    const d=Math.sqrt(theta*theta+b*b-2*theta*b*Math.cos((i+.5)*Math.PI/32));
+    sum+=wings(d);
+   }
+  }
+  table[k]=sum/(24*64);
+ }
+ profiles.set(r,table);
+ return table;
+}
+const sources=new WeakMap();
+function projectedSun(q,p){
+ let star=sources.get(q);
+ if(!star){
+  const r=solarRadius(p), h=p.sun*D;
+  // Approximate a clipped source by its visible area at the centre radiance.
+  const z=clamp((p.sun-horizonElevation(p))/r,-1,1);
+  const fraction=(Math.acos(-z)+z*Math.sqrt(1-z*z))/Math.PI;
+  star={flux:skyLinearRGB(q.direct).map(x=>x*fraction),s:Math.sin(h),c:Math.cos(h),profile:solarProfile(r)};
+  sources.set(q,star);
+ }
+ return star;
+}
+export function sampleViewRGB(q,p,elevation,azimuth){
+ const sky=sampleSkyRGB(q,p,elevation,azimuth);
+ if(!glare||p.planet!=='mars')return sky;
+ const star=projectedSun(q,p),h=elevation*D;
+ const mu=star.s*Math.sin(h)+star.c*Math.cos(h)*Math.cos((azimuth-(p.sunAz||0))*D);
+ if(mu<=0)return sky;
+ const angle=Math.acos(Math.min(1,mu))/D;
+ let weight=wings(angle);
+ if(angle<2){
+  const x=angle*100,j=Math.min(199,Math.floor(x)),u=x-j;
+  const disc=star.profile[j]*(1-u)+star.profile[j+1]*u;
+  weight+=(disc-weight)*Math.min(1,2-angle);
+ }
+ for(let k=0;k<3;k++)sky[k]+=star.flux[k]*weight;
+ return sky;
+}
+
 export function skyDisplay(q,p){
  let total=0,area=0;for(let j=0;j<q.ys.length;j++)for(let i=0;i<q.xs.length;i++){const rgb=q.grid[j][i],weight=Math.cos(q.ys[j]*D)*(q.xs[Math.min(i+1,q.xs.length-1)]-q.xs[Math.max(0,i-1)])*(q.ys[Math.min(j+1,q.ys.length-1)]-q.ys[Math.max(0,j-1)]);total+=weight*Math.log(1e-9+.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]);area+=weight;}
  const average=Math.exp(total/area),gain=p.displayMode==='fixed'?10**p.exposure:Math.max(.01,Math.min(1e6,.35/Math.max(average,1e-9)))*10**(p.exposure-2.5);
@@ -30,9 +93,13 @@ export function solarColour(q,p,display){
  // Direct irradiance on a plane normal to the beam is L π sin²(radius)
  // for a uniform circular source. Diffuse radiance also reaches this pixel.
  const area=Math.PI*Math.sin(solarRadius(p)*D)**2;
- const sky=sampleSkyRGB(q,p,p.sun,p.sunAz||0);
- const rgb=skyLinearRGB(q.direct).map((v,i)=>v/area+sky[i]);
- return 'rgb('+display(rgb).join(',')+')';
+ const sky=sampleViewRGB(q,p,p.sun,p.sunAz||0);
+ const core=glare&&p.planet==='mars' ? .384 : 1;
+ const rgb=skyLinearRGB(q.direct).map((v,i)=>core*v/area+sky[i]);
+ // Render the bright core with the same exposure and a per-channel
+ // highlight roll-off so it remains distinguishable from its own glare.
+ const pixels=core===1?display(rgb):rgb.map(x=>display([x,x,x])[0]);
+ return 'rgb('+pixels.join(',')+')';
 }
 export function normalisedDensity(samples,q){
  // Trapezoidal integration gives each endpoint half of a wavelength bin.
