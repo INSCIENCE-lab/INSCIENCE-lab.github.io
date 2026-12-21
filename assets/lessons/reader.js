@@ -8,7 +8,7 @@ const words = {
  es:['¿Por qué ocurre?','Haz una predicción','Comprueba tu razonamiento','Volver al experimento','Fuentes','Paso']
 };
 const volume = n => ['OpenStax · University Physics '+n,'https://openstax.org/details/books/university-physics-volume-'+n];
-const relativity = ['David Tong · General Relativity','https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S1.html'];
+const relativity = ['David Tong · General Relativity','https://www.davidtong.org/teaching/general-relativity/'];
 const trajectories = ['NASA · Trajectories','https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/'];
 const refs = {
  sunset:[['NOAA · Solar Calculation Details','https://gml.noaa.gov/grad/solcalc/calcdetails.html']],
@@ -172,6 +172,7 @@ async function sync(){
  chapter?.remove();shortcut?.remove();
  current=key;
  write(id,lang,book[id],anchor,bar);
+ if(theme==='light'&&!sunset)anchor.dispatchEvent(new Event('lessonready',{bubbles:true}));
 }
 function schedule(){
  if(pending)return;

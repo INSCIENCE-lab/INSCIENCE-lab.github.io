@@ -30,7 +30,7 @@
   const ua=navigator.userAgent.match(/(?:EdgA?|OPR|Firefox|FxiOS|CriOS)\/[\d.]+/)||navigator.userAgent.match(/Chrome\/[\d.]+|Version\/[\d.]+.*Safari/);
   const title=[...document.querySelectorAll('#labTitle,#experimentTitle,.exphead h1,h1')].find(visible)?.innerText.trim().replace(/\s+/g,' ')||document.title;
   const experiment=new URLSearchParams(location.search).get('experiment');
-  const path=location.pathname+(experiment&&/^[a-z]{1,25}$/.test(experiment)?'?experiment='+experiment:'')+(location.hash.match(/^#lab\/[a-z]+$/)?.[0]||'');
+  const path=location.pathname+(experiment&&/^[a-z]{1,25}$/.test(experiment)?'?experiment='+experiment:'')+(location.hash.match(/^#lab\/[a-z]+(?=\/|$)/)?.[0]||'');
   return {title,path,lang:language(),config,browser:ua?.[0].replace(/Version\/([\d.]+).*Safari/,'Safari/$1')||'—',viewport:innerWidth+' × '+innerHeight,screen:screen.width+' × '+screen.height};
  }
  async function jpeg(file){

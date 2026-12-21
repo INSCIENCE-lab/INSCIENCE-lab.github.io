@@ -1,4 +1,4 @@
-import {skyCanvasCaption} from './sky-content.js?v=mars3';
+import {skyCanvasCaption} from './sky-content.js?v=links1';
 import {sunCameraRay,sampleViewRGB as sampleSkyRGB,skyDisplay,solarRadius,solarColour,normalisedDensity,markSample,drawSolarView,horizonElevation,panoramaLabels,describeSkyView} from './sky-camera.js?v=mars3';
 import {atmosphere,selectedSky,exposureRGB,dayPosition,gasSigma,skyLinearRGB,displaySkyRGB,getTransfer} from './atmosphere.js';
 import * as P from './physics.js?v=red2';

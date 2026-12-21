@@ -33,6 +33,7 @@ function update() {
     }
   }
   document.querySelectorAll('details.model-notes').forEach(label);
+  openGravityNotes();
 }
 const energy = document.getElementById('modelHeading');
 if (energy) {
@@ -42,6 +43,19 @@ if (energy) {
   reveal();
   window.addEventListener('hashchange', reveal);
   document.querySelector('[data-home-section="modelHeading"]')?.addEventListener('click', () => { energy.open = true; });
+}
+function openGravityNotes() {
+  if (!['#satelliteTheory','#transferTheory'].includes(location.hash)) return;
+  const panel=document.getElementById(location.hash.slice(1));
+  if (!panel?.matches('details.model-notes') || panel.open) return;
+  panel.open=true;
+  requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}));
+}
+if(document.querySelector('#lab.lab-layout')){
+  window.addEventListener('hashchange',openGravityNotes);
+  document.getElementById('theoryLink')?.addEventListener('click',event=>{
+    if(event.currentTarget.hash===location.hash)openGravityNotes();
+  });
 }
 const observer = new MutationObserver(update);
 observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

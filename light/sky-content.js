@@ -3,26 +3,26 @@ const languages=['uk','en','it','es'];
 const references={
  geometry:['USNO · Computing Altitude and Azimuth','https://aa.usno.navy.mil/faq/alt_az'],
  structure:['Catling & Kasting · The Structure of Planetary Atmospheres, ch. 1','https://sseh.uchicago.edu/doc/Catling_and_Kasting_Chapter_1.pdf'],
- glare:['Spencer et al. (1995) · Physically-Based Glare Effects for Digital Images','https://doi.org/10.1145/218380.218466'],
+ glare:['Spencer et al. (1995) · Physically-Based Glare Effects for Digital Images','https://www.froyok.fr/blog/2021-12-ue4-custom-bloom/resources/papers/physically-based_glare_effects_for_digital_images.pdf'],
  nasa:['NASA Space Place · Why Is the Sky Blue?','https://spaceplace.nasa.gov/blue-sky/en/'],
- noaa:['NOAA / National Weather Service · Why Is the Sky Blue?','https://www.weather.gov/fgz/SkyBlue'],
+ metOffice:['Met Office · Why the sky is blue and sunsets red','https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/why-is-the-sky-blue'],
  aerosol:['NASA Earth Observatory · Aerosols: Tiny Particles, Big Impact','https://science.nasa.gov/earth/earth-observatory/aerosols/'],
- aeronet:['Schuster, Dubovik & Holben (2006) · Ångström exponent and aerosol size','https://doi.org/10.1029/2005JD006328'],
+ aeronet:['Schuster, Dubovik & Holben (2006) · Ångström exponent and aerosol size','https://ntrs.nasa.gov/citations/20080015843'],
  ozone:['NASA Ozone Watch · Dobson Unit','https://ozonewatch.gsfc.nasa.gov/facts/dobson_SH.html'],
  mars:['NASA/JPL · Pathfinder sunset observations','https://www.jpl.nasa.gov/images/pia00917-color-variations-in-the-sky-at-sunset/'],
  solarSize:['NASA GISS · Mars24 — apparent solar radius','https://www.giss.nasa.gov/tools/mars24/help/faq.html'],
  marsPhoto:['NASA/JPL · Curiosity sunset at Gale Crater','https://www.jpl.nasa.gov/images/pia19400-sunset-in-mars-gale-crater/'],
  lifting:['NASA · Dust Lifting and Dust Cycle Modeling','https://www.nasa.gov/general/dust-lifting-and-dust-cycle-modeling/'],
- depth:['Montabone et al. (2015) · Eight-year climatology of dust optical depth on Mars','https://doi.org/10.1016/j.icarus.2014.12.034'],
- composition:['Berger et al. (2016) · Martian dust composition from Curiosity','https://doi.org/10.1002/2015GL066675'],
- mie:['Schneegans et al. (2024) · Physically Based Real-Time Rendering of Atmospheres using Mie Theory','https://doi.org/10.1111/cgf.15010'],
- blue:['Ehlers, Chakrabarty & Moosmüller (2014) · Blue moons and Martian sunsets','https://doi.org/10.1364/AO.53.001808'],
+ depth:['Montabone et al. (2015) · Eight-year climatology of dust optical depth on Mars','https://arxiv.org/abs/1409.4841'],
+ composition:['Berger et al. (2016) · Martian dust composition from Curiosity · OpenAlex','https://openalex.org/works/W2222082876'],
+ mie:['Schneegans et al. (2024) · Physically Based Real-Time Rendering of Atmospheres using Mie Theory','https://elib.dlr.de/204028/1/v43i2_15_15010.pdf'],
+ blue:['Ehlers, Chakrabarty & Moosmüller (2014) · Blue moons and Martian sunsets','https://www.researchgate.net/publication/261068312_Blue_moons_and_Martian_sunsets'],
  ice:['Khayat et al. (2023) · Mars water-ice aerosol climatology','https://ntrs.nasa.gov/citations/20240003611'],
- marsOzone:['Perrier et al. (2006) · Total ozone on Mars from Mars Express','https://doi.org/10.1029/2006JE002681'],
+ marsOzone:['Perrier et al. (2006) · Total ozone on Mars from Mars Express · OpenAlex','https://openalex.org/works/W2052693215'],
  optical:['NASA Goddard · Planetary Spectrum Generator: atmospheric scattering','https://psg.gsfc.nasa.gov/helpatm.php'],
  light:['OpenStax · University Physics: blackbody radiation','https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation'],
  flux:['OpenStax · Astronomy: the inverse-square law','https://openstax.org/books/astronomy-2e/pages/5-1-the-behavior-of-light'],
- chemistry:['Moses (2014) · Chemical kinetics on extrasolar planets','https://doi.org/10.1098/rsta.2013.0073'],
+ chemistry:['Moses (2014) · Chemical kinetics on extrasolar planets','https://arxiv.org/abs/1307.5450'],
  transport:['Pharr, Jakob & Humphreys · Light Transport II: Volume Rendering','https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/The_Equation_of_Transfer'],
 };
 
@@ -32,12 +32,12 @@ const modes={
  note:['Опусти Сонце до горизонту. Порівняй колір прямого сонячного світла й неба осторонь від Сонця.','Lower the Sun toward the horizon. Compare direct sunlight with sky light away from the Sun.','Abbassa il Sole verso l’orizzonte. Confronta la luce diretta con quella del cielo lontano dal Sole.','Baja el Sol hacia el horizonte. Compara la luz solar directa con la del cielo lejos del Sol.'],
  task:['Порівняй полудень і захід. Потім за тієї самої висоти Сонця зміни оптичну товщину земної димки. Для порівняння яскравості обери сталу експозицію.','Compare noon and sunset. Then hold the Sun’s elevation fixed and vary the Earth haze optical depth. Use fixed exposure to compare brightness.','Confronta mezzogiorno e tramonto. Poi, alla stessa altezza del Sole, varia lo spessore ottico della foschia terrestre. Per confrontare la luminosità usa un’esposizione fissa.','Compara mediodía y atardecer. Luego, a la misma altura del Sol, cambia el espesor óptico de la bruma terrestre. Usa exposición fija para comparar el brillo.'],
  limit:['Склад сухого повітря й температура сталі. Димка — спрощена суміш в одному шарі, озон має фіксований земний профіль. Хмари, вологість, метеорологію й заломлення біля горизонту не моделюємо.','Dry-air composition and temperature are fixed. Haze is a simplified single layer, and ozone follows a fixed Earth profile. The model omits clouds, humidity, weather and refraction near the horizon.','La composizione dell’aria secca e la temperatura sono fisse. La foschia è uno strato semplificato e l’ozono segue un profilo terrestre fisso. Il modello omette nubi, umidità, meteo e rifrazione all’orizzonte.','La composición del aire seco y la temperatura son fijas. La bruma es una capa simplificada y el ozono sigue un perfil terrestre fijo. El modelo omite nubes, humedad, meteorología y refracción en el horizonte.'],
- links:['nasa','noaa','aerosol','aeronet','ozone'],
+ links:['nasa','metOffice','aerosol','aeronet','ozone'],
  chapters:[
   [['Чому вдень небо блакитне?','Why is the daytime sky blue?','Perché di giorno il cielo è azzurro?','¿Por qué el cielo diurno es azul?'],
    ['Сонячне світло містить багато кольорів. Молекули повітря, переважно азоту й кисню, змінюють напрям частини світла. Короткі хвилі, як-от блакитні, розсіюються сильніше за довгі, червоні. Тому навіть осторонь від Сонця до ока надходить блакитне світло з різних ділянок неба.','Sunlight contains many colours. Air molecules, mainly nitrogen and oxygen, redirect some of that light. Short blue wavelengths scatter more strongly than long red ones. Blue light therefore reaches your eyes from patches of sky away from the Sun.','La luce solare contiene molti colori. Le molecole dell’aria, soprattutto azoto e ossigeno, deviano parte della luce. Le onde corte, come quelle azzurre, si diffondono più delle onde rosse. Perciò la luce azzurra arriva all’occhio anche lontano dal Sole.','La luz solar contiene muchos colores. Las moléculas del aire, sobre todo de nitrógeno y oxígeno, desvían parte de esa luz. Las ondas cortas azules se dispersan más que las rojas. Así llega luz azul desde regiones alejadas del Sol.'],'σ<sub>R</sub>(λ) ∝ λ<sup>−4</sup>',['nasa','optical']],
   [['Що змінюється на заході?','What changes at sunset?','Che cosa cambia al tramonto?','¿Qué cambia al atardecer?'],
-   ['Коли Сонце низько, його світло йде до нас довшим шляхом крізь повітря. Більше коротких хвиль виходить із прямого пучка через розсіювання. У світлі, яке дійшло прямо, зростає частка помаранчевого й червоного. Димка може змінити насиченість і яскравість. Дуже густі аерозолі можуть і приглушити захід.','When the Sun is low, its light takes a longer path through air. More short wavelengths scatter out of the direct beam, leaving it relatively richer in orange and red. Haze can change the colour and brightness. Very thick aerosol layers can also dim the sunset.','Quando il Sole è basso, la sua luce percorre più aria. Più onde corte vengono deviate dal fascio diretto, che si arricchisce di arancio e rosso. La foschia può cambiare colori e luminosità. Uno strato molto denso può anche attenuare il tramonto.','Cuando el Sol está bajo, su luz atraviesa más aire. Se dispersan más ondas cortas fuera del haz directo, que queda relativamente enriquecido en naranja y rojo. La bruma modifica el color y el brillo. Una capa muy densa también puede apagar el atardecer.'],null,['nasa','noaa']],
+   ['Коли Сонце низько, його світло йде до нас довшим шляхом крізь повітря. Більше коротких хвиль виходить із прямого пучка через розсіювання. У світлі, яке дійшло прямо, зростає частка помаранчевого й червоного. Димка може змінити насиченість і яскравість. Дуже густі аерозолі можуть і приглушити захід.','When the Sun is low, its light takes a longer path through air. More short wavelengths scatter out of the direct beam, leaving it relatively richer in orange and red. Haze can change the colour and brightness. Very thick aerosol layers can also dim the sunset.','Quando il Sole è basso, la sua luce percorre più aria. Più onde corte vengono deviate dal fascio diretto, che si arricchisce di arancio e rosso. La foschia può cambiare colori e luminosità. Uno strato molto denso può anche attenuare il tramonto.','Cuando el Sol está bajo, su luz atraviesa más aire. Se dispersan más ondas cortas fuera del haz directo, que queda relativamente enriquecido en naranja y rojo. La bruma modifica el color y el brillo. Una capa muy densa también puede apagar el atardecer.'],null,['nasa','metOffice']],
   [['Звідки беруться земні аерозолі?','Where do Earth aerosols come from?','Da dove vengono gli aerosol terrestri?','¿De dónde vienen los aerosoles terrestres?'],
    ['Аерозолі — дрібні тверді частинки або рідкі краплі, завислі в повітрі. Вітер піднімає мінеральний пил із сухого ґрунту. Морські бризки залишають частинки солі після випаровування. Пожежі й спалювання палива дають дим і сажу, вулкани — попіл та гази, з яких можуть утворитися сульфатні частинки. У досліді один повзунок змінює загальну оптичну товщину умовної земної димки. Окремі види частинок тут не відтворюємо.','Aerosols are tiny solid particles or liquid droplets suspended in air. Wind lifts mineral dust from dry soil. Evaporating sea spray leaves salt particles. Fires and burning fuel produce smoke and soot. Volcanoes emit ash and gases that can form sulfate particles. One slider varies the optical depth of a simplified Earth haze, without treating each particle type separately.','Gli aerosol sono piccole particelle solide o goccioline sospese. Il vento solleva polvere minerale dai suoli aridi. Gli spruzzi marini evaporano lasciando sale. Incendi e combustione producono fumo e fuliggine. I vulcani emettono cenere e gas da cui si possono formare solfati. Il cursore varia lo spessore ottico di una foschia terrestre semplificata.','Los aerosoles son partículas sólidas o gotitas suspendidas. El viento levanta polvo mineral del suelo seco. Al evaporarse, las salpicaduras marinas dejan sal. Los incendios y la combustión producen humo y hollín. Los volcanes emiten ceniza y gases que pueden formar sulfatos. Un solo control cambia el espesor óptico de una bruma terrestre simplificada.'],null,['aerosol','aeronet']],
  ],
@@ -160,15 +160,9 @@ function addParameterHelp(doc,languageIndex){
  if(!heading||doc.querySelector('.skyParameterHelp'))return;
  const link=doc.createElement('a');
  link.className='skyParameterHelp';
- link.href='#sky-parameters';
+ link.href='#lab/sky/sky-parameters';
  link.setAttribute('data-brand-managed','');
  link.textContent=parameterHelp[languageIndex];
- link.addEventListener('click',event=>{
-  event.preventDefault();
-  const target=doc.getElementById('sky-parameters-title');
-  target.focus({preventScroll:true});
-  target.scrollIntoView({behavior:'instant',block:'start'});
- });
  heading.after(link);
 }
 

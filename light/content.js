@@ -905,7 +905,7 @@ export const exps=[
       "haze": 0
     },
     "limit": "Сферична спектральна модель має скінченну сітку й обмежену кількість траєкторій Монте-Карло.",
-    "source": "https://www.weather.gov/fgz/SkyBlue"
+    "source": "https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/why-is-the-sky-blue"
   },
   {
     "id": "blackbody",

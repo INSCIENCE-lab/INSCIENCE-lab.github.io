@@ -32,6 +32,7 @@ function setLanguage(lang){
  document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=data[el.dataset.t].replace('{law}',secondLaw)});
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===lang)));
  document.title=data.pageTitle;document.querySelector('meta[name="description"]').content=data.description;
+ document.querySelectorAll('a.brand, a.footer-brand').forEach(a=>a.href='?lang='+lang);
  document.getElementById('gravityLink').href='https://inscience-lab.github.io/gravity-lab/?lang='+lang;
  document.getElementById('lightLink').href='./light/?lang='+lang;
  document.getElementById('energyLink').href='https://inscience-lab.github.io/energy/?lang='+lang;
